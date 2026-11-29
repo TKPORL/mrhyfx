@@ -921,3 +921,9 @@
 7. 只 `git add` 自己要改的源文件；生成物交给 CI 重生
 
 **副作用提醒**：第 5 步会把本地 `AGENTS.md`、`*.md` 文档一起还原成远端版本 —— 本地没推的文档增量会丢，追加完记得再写一遍。
+
+## 2026-11-29 APP 公告添加链接按钮
+
+后台 `Tsinhoht.html` → APP 管理 → 公告新增/编辑表单支持添加多个「正文下方的跳转按钮」，字段为 `{text,url}`：按钮文字 + 完整 http(s) 网址。可增删；修改旧公告会载入已有 `buttons`，不会清掉；空白组跳过，半填组或格式错误会提示并中止保存。保存到 APP 仓库 `announcements.json` 每条公告的 `buttons` 数组。
+
+APP 前台 `mrhyfx-app/lib/ui/announce.dart`（首页铃铛）和 `lib/ui/me_page.dart`（我的→公告）已支持该字段并用外部浏览器打开，因此本次无需动 APP 代码。普通网站公告 `site.json.announcement` 与生成器固定帮助入口 `ANN_TOOLS` 不受影响。无 `buttons` 的旧公告继续照常显示。
