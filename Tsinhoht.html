@@ -699,13 +699,10 @@ body.gate-pending main{display:none!important}
           <textarea id="apBody" rows="5" placeholder="支持换行；一行一个要点更清楚" style="flex:1"></textarea></div>
         <div class="row" style="margin-top:10px;align-items:flex-start"><span class="hint" style="width:64px">图片</span>
           <textarea id="apImgs" rows="3" placeholder="一行一个图片地址（用后台图床上传后粘过来）" style="flex:1"></textarea></div>
-        <div style="margin-top:12px">
-          <div class="row" style="justify-content:space-between;gap:10px">
-            <span class="hint" style="font-weight:600">正文下方的跳转按钮</span>
-            <button type="button" class="btn btn-s" id="apAddLink">＋ 添加链接按钮</button>
-          </div>
-          <p class="hint" style="margin:4px 0 8px">给按钮填写显示文字和网址；APP 公告里会显示成可点击的按钮。旧公告不填也不受影响。</p>
-          <div id="apLinkRows"></div>
+        <div class="hint" style="margin:10px 0 0 72px;padding:10px 12px;background:#fff8ed;border:1px solid #f1dfc3;border-radius:8px;line-height:1.7">
+          链接按钮写在正文原位置，格式：<code>【按钮文字】(https://完整网址)</code><br>
+          例如：<code>【新手指南】(https://tkporl.github.io/mrhyfx/guide.html)</code><br>
+          保存后 APP 会在这里显示可点击按钮，网址不会重复显示在正文或底部。
         </div>
         <div class="row" style="margin-top:10px;gap:18px">
           <label class="hint"><input type="checkbox" id="apPinned"> 置顶</label>
@@ -5397,33 +5394,11 @@ document.addEventListener('input', function (e) {
     $id('appAnnStat').textContent = '共 ' + list.length + ' 条 · 前台显示 ' + vis + ' 条';
   }
 
-  function renderLinkRows(buttons) {
-    const box = $id('apLinkRows');
-    box.innerHTML = (buttons || []).map((b, i) =>
-      '<div class="ap-link-row" style="display:grid;grid-template-columns:minmax(120px,1fr) minmax(180px,2fr) auto;gap:8px;align-items:center;margin-top:8px">'
-      + '<input type="text" data-link-text placeholder="按钮文字，例如：新手指南" value="' + escapeHtml(b.text || '') + '">'
-      + '<input type="url" data-link-url placeholder="完整网址，例如：https://example.com" value="' + escapeHtml(b.url || '') + '">'
-      + '<button type="button" class="btn btn-s" data-link-remove="' + i + '" aria-label="删除此链接按钮">删除</button>'
-      + '</div>'
-    ).join('');
-    box.querySelectorAll('[data-link-remove]').forEach(btn => btn.onclick = () => {
-      const rows = readLinkRows();
-      rows.splice(Number(btn.dataset.linkRemove), 1);
-      renderLinkRows(rows);
-    });
-  }
-  function readLinkRows() {
-    return Array.from($id('apLinkRows').querySelectorAll('.ap-link-row')).map(row => ({
-      text: row.querySelector('[data-link-text]').value.trim(),
-      url: row.querySelector('[data-link-url]').value.trim()
-    }));
-  }
   function openEditor(item) {
     editing = item ? item.id : null;
     $id('apTitle').value = item ? item.title : '';
     $id('apBody').value = item ? item.body : '';
     $id('apImgs').value = item && item.imgs ? item.imgs.join('\n') : '';
-    renderLinkRows(item && Array.isArray(item.buttons) ? item.buttons : []);
     $id('apPinned').checked = item ? !!item.pinned : false;
     $id('apVisible').checked = item ? item.visible !== false : true;
     $id('apDate').textContent = item ? '发布于 ' + (item.date || '') : '保存时自动写入今天';
@@ -5433,13 +5408,6 @@ document.addEventListener('input', function (e) {
   function closeEditor() { $id('appAnnEditor').style.display = 'none'; editing = null; }
 
   $id('appAnnNew').onclick = () => openEditor(null);
-  $id('apAddLink').onclick = () => {
-    const rows = readLinkRows();
-    rows.push({ text: '', url: '' });
-    renderLinkRows(rows);
-    const inputs = $id('apLinkRows').querySelectorAll('[data-link-text]');
-    if (inputs.length) inputs[inputs.length - 1].focus();
-  };
   $id('apCancel').onclick = closeEditor;
   $id('apConfirm').onclick = () => {
     const title = $id('apTitle').value.trim();
@@ -5447,15 +5415,6 @@ document.addEventListener('input', function (e) {
     // 标题可以留空：APP 里只显示正文，避免标题和弹层标题重复
     if (!bodyText) { say('appSt', '正文不能为空', 'err'); return; }
     const imgs = $id('apImgs').value.split(/\n+/).map(x => x.trim()).filter(Boolean);
-    const rawButtons = readLinkRows();
-    for (let i = 0; i < rawButtons.length; i++) {
-      const b = rawButtons[i];
-      if (!b.text && !b.url) continue;
-      if (!b.text || !b.url) { say('appSt', '第 ' + (i + 1) + ' 个链接按钮还缺文字或网址', 'err'); return; }
-      if (!/^https?:\/\//i.test(b.url)) { say('appSt', '第 ' + (i + 1) + ' 个网址请以 http:// 或 https:// 开头', 'err'); return; }
-      try { new URL(b.url); } catch (e) { say('appSt', '第 ' + (i + 1) + ' 个网址格式不正确', 'err'); return; }
-    }
-    const buttons = rawButtons.filter(b => b.text && b.url);
     const today = new Date().toISOString().slice(0, 10);
     if (editing) {
       const it = ANN.items.find(x => x.id === editing);
@@ -5463,7 +5422,6 @@ document.addEventListener('input', function (e) {
         it.title = title;
         it.body = $id('apBody').value;
         it.imgs = imgs;
-        it.buttons = buttons;
         it.pinned = $id('apPinned').checked;
         it.visible = $id('apVisible').checked;
         it.updated = today;
@@ -5471,7 +5429,7 @@ document.addEventListener('input', function (e) {
     } else {
       ANN.items.unshift({
         id: 'a' + Date.now(),
-        title, body: $id('apBody').value, imgs, buttons,
+        title, body: $id('apBody').value, imgs,
         pinned: $id('apPinned').checked,
         visible: $id('apVisible').checked,
         date: today, updated: today

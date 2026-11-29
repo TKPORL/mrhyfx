@@ -922,8 +922,12 @@
 
 **副作用提醒**：第 5 步会把本地 `AGENTS.md`、`*.md` 文档一起还原成远端版本 —— 本地没推的文档增量会丢，追加完记得再写一遍。
 
-## 2026-11-29 APP 公告添加链接按钮
+## 2026-11-29 APP 公告：正文内联链接按钮（定稿口径）
 
-后台 `Tsinhoht.html` → APP 管理 → 公告新增/编辑表单支持添加多个「正文下方的跳转按钮」，字段为 `{text,url}`：按钮文字 + 完整 http(s) 网址。可增删；修改旧公告会载入已有 `buttons`，不会清掉；空白组跳过，半填组或格式错误会提示并中止保存。保存到 APP 仓库 `announcements.json` 每条公告的 `buttons` 数组。
+**写法**：公告正文里任意位置写 `【按钮文字】(https://完整网址)`，APP 就在**原位置**渲染成可点击的小按钮，网址本身不显示、也不在正文底部重复列一遍。
 
-APP 前台 `mrhyfx-app/lib/ui/announce.dart`（首页铃铛）和 `lib/ui/me_page.dart`（我的→公告）已支持该字段并用外部浏览器打开，因此本次无需动 APP 代码。普通网站公告 `site.json.announcement` 与生成器固定帮助入口 `ANN_TOOLS` 不受影响。无 `buttons` 的旧公告继续照常显示。
+- 后台 `Tsinhoht.html` → APP 管理 → 公告：编辑器里只给格式说明，**没有独立按钮输入区**（2026-11-29 第一版做的「正文下方跳转按钮」表单已撤掉——站长要求按钮跟着正文位置走，不要底部再堆一遍）。
+- APP 解析在 `mrhyfx-app/lib/ui/announcement_body.dart` 的 `buildAnnouncementBody()`，由 `announce.dart`（首页铃铛）与 `me_page.dart`（我的→公告）共用，保证两处一致。
+- ★**带标记时必须用 `Text.rich`**：`SelectableText` 不支持 `WidgetSpan`，会直接抛错。无标记时仍用 `SelectableText` 保留长按复制。
+- ★底部自动链接列表的正则已改成 `https?://[^\s\u4e00-\u9fa5)】]+`，排掉 `)` `】`，否则标记里的网址会被二次抓取、变成两个链接。
+- **兼容**：旧公告的 `buttons` 字段仍会渲染（与内联标记同址时自动去重）；`site.json.announcement` 与生成器 `ANN_TOOLS` 三胶囊完全不受影响。
