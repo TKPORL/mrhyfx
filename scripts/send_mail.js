@@ -12,7 +12,7 @@ function buildHtml({ siteName, adminNick, toNick, postTitle, reply, url, logo })
   <div style="text-align:center;padding:8px 0 24px;">
     <img src="${esc(logo)}" alt="${esc(siteName)}" width="100" style="display:block;margin:0 auto;width:100px;height:100px;border-radius:22px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.18);">
     <div style="margin-top:12px;font-size:18px;font-weight:700;color:#1d1d1f;">${esc(siteName)}</div>
-    <div style="margin-top:3px;font-size:14px;color:#86868b;">站长回复了你的评论</div>
+    <div style="margin-top:3px;font-size:14px;color:#86868b;">${esc(adminNick)} 回复了你的评论</div>
   </div>
   <div style="background:#ffffff;border-radius:20px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06);overflow:hidden;">
     <div style="padding:24px 22px 0;">
