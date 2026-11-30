@@ -509,6 +509,25 @@ function relTime(iso){
     var mz = _pickCode(_RE_C1, _RE_C2);
     var zb = _pickCode(_RE_B1, _RE_B2);
     var zz = _pickCode(_RE_Z1, _RE_Z2);
+    // 2026-11-30：解压码可能一主一备（game→aPassword、摸摸鱼ACG→CC），渲染成两个按钮。
+    // 与 copycode.js 同一套规则；只精确匹配，正文已写「A 或 B」则就地拆开。
+    function _splitCodes(code) {
+      var s = String(code || '').trim();
+      if (!s) return [];
+      var seps = [' 或者 ', '或者', ' 或 ', '或', ' | ', '|', '｜'];
+      for (var si = 0; si < seps.length; si++) {
+        var at = s.indexOf(seps[si]);
+        if (at > 0) {
+          var a = s.slice(0, at).trim();
+          var b = s.slice(at + seps[si].length).trim();
+          if (a && b) return [a, b];
+        }
+      }
+      var alias = { 'game': 'aPassword', '摸摸鱼acg': 'CC' };
+      var alt = Object.prototype.hasOwnProperty.call(alias, s.toLowerCase()) ? alias[s.toLowerCase()] : '';
+      return alt ? [s, alt] : [s];
+    }
+    var _mzParts = mz ? _splitCodes(mz) : [];
     var introTxt = raw
       .replace(/(?:解压码|解压密码|作弊码|赞助码)\s*[:：][ \t]*([^\n<]*)/g, function (m0, rest) { return _cleanCode(rest) ? '' : m0; })
       .replace(new RegExp('(?:解压码|解压密码|作弊码|赞助码)[ \t]*' + _NC + '([^\s<：:，。；、（）()【】「」]{2,40})', 'g'), function (m0, rest) { return _cleanCode(rest) ? '' : m0; })
@@ -518,7 +537,8 @@ function relTime(iso){
       return '<a class="' + cls + '" href="' + esc(l.url) + '" target="_blank" rel="noreferrer">' + ic + esc(l.label) + '</a>';
     }).join('') +
       // 2026-10-20：mz/zb/zz 是清洗后的字符串（不是 match 数组），旧写法 [1] 只取到码的第 2 个字符——之前提取恒为空掩盖了它
-      (mz ? '<button type="button" class="mrhx-unzip" data-code="' + esc(mz) + '">解压码</button>' : '') +
+      (_mzParts.length ? '<button type="button" class="mrhx-unzip" data-code="' + esc(_mzParts[0]) + '">解压码</button>' : '') +
+      (_mzParts.length > 1 ? '<button type="button" class="mrhx-unzip" data-code="' + esc(_mzParts[1]) + '">备用码</button>' : '') +
       (zb ? '<button type="button" class="mrhx-cheat" data-code="' + esc(zb) + '">作弊码</button>' : '') +
       (zz ? '<button type="button" class="mrhx-sponsor" data-code="' + esc(zz) + '">赞助码</button>' : '');
     return '<div class="result' + (isExact ? ' exact' : '') + (g._partial ? ' skel' : '') + '"><div class="rt"><span class="name">' + esc(g.title) + '</span><span class="src">' + (g.plat ? '<em class="src-plat">' + esc(g.plat) + '</em>' : '') + relTime(g.d) + '</span>' +
@@ -984,7 +1004,26 @@ function relTime(iso){
         cd.innerHTML = '';
         var _u = im.getAttribute('data-u'), _c = im.getAttribute('data-c'), _z = im.getAttribute('data-z');
         var escA = function (v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
-        if (_u) cd.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(_u) + '">解压码</button>');
+        // 2026-11-30：与搜索卡/copycode.js 同一套备用码规则（game→aPassword、摸摸鱼ACG→CC）
+        var _splitCodes2 = function (code) {
+          var s = String(code || '').trim();
+          if (!s) return [];
+          var seps = [' 或者 ', '或者', ' 或 ', '或', ' | ', '|', '｜'];
+          for (var si = 0; si < seps.length; si++) {
+            var at = s.indexOf(seps[si]);
+            if (at > 0) {
+              var a = s.slice(0, at).trim();
+              var b = s.slice(at + seps[si].length).trim();
+              if (a && b) return [a, b];
+            }
+          }
+          var alias = { 'game': 'aPassword', '摸摸鱼acg': 'CC' };
+          var alt = Object.prototype.hasOwnProperty.call(alias, s.toLowerCase()) ? alias[s.toLowerCase()] : '';
+          return alt ? [s, alt] : [s];
+        };
+        var _uParts = _u ? _splitCodes2(_u) : [];
+        if (_uParts.length) cd.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(_uParts[0]) + '">解压码</button>');
+        if (_uParts.length > 1) cd.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(_uParts[1]) + '">备用码</button>');
         if (_c) cd.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-cheat" data-code="' + escA(_c) + '">作弊码</button>');
         if (_z) cd.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-sponsor" data-code="' + escA(_z) + '">赞助码</button>');
       }
@@ -997,6 +1036,6 @@ function relTime(iso){
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePop(); });
 })();
 </script>
-<script src="assets/js/copycode.js?v=92f30ad6"></script>
+<script src="assets/js/copycode.js?v=a8300343"></script>
   </body>
 </html>
