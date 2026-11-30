@@ -759,6 +759,10 @@
   正文已写「A 或 B」也规范化成三行；**只精确匹配**（`game123` 不补），数据层不改，存量帖子刷新即生效。
   逻辑集中在 `assets/js/copycode.js` 的 `splitCodes()` + `codeText()`；`gen.js` 搜索卡/详情弹窗只输出单按钮
   与原始 `data-code`，点击统一由 copycode.js 处理。新增备用码只改 copycode.js 的 alias 表。
+  ⚠️ **历史坏数据（2026-11-30 核对）**：本地 qzt 旧副本里「美少女万华镜异闻 雪女」合集曾被旧正则
+  （`[A-Za-z0-9]+` 遇 `_` 即断）写成 `雪女_Slpeey` + `解压码：Bilibili`；**线上 main 一直是完整的
+  `Bilibili_Slpeey`**，站长看到的截断是旧页面/本地文件缓存。本地副本已用 `git show FETCH_HEAD:qzt.html`
+  对齐线上。全站再无「码后半跑到上一行」的条目；`1435` 那 18 处是正常简写（原文 `1435.kt 或 1435`），不要当截断去改。
 - **赞助页**（`sponsor.html`）存在但不进导航顺序首位之外的特殊处理；工具页含「解压专家」
 
 - **图片骨架屏（2026-10-14）**：全站图片加「浅灰底 + 流光 shimmer」占位（`img.mrhx-img-loading`），图片没到之前显示灰块而不是白屏；遵循 `prefers-reduced-motion`（关动画只留灰底）。⚠️ **首页自带内联 `<style>`、不引用 `site.css`**，所以首页的骨架屏由 gen.js **单独注入**（CSS + `IntersectionObserver` 脚本），改首页须同步改两处
