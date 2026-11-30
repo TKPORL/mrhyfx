@@ -19,6 +19,13 @@
     var alt = Object.prototype.hasOwnProperty.call(CODE_ALIAS, s.toLowerCase()) ? CODE_ALIAS[s.toLowerCase()] : '';
     return alt ? [s, alt] : [s];
   }
+  // 2026-11-30（站长定稿）：只保留一个「解压码」按钮，点击直接复制三行——
+  // 主：xxx / 备：yyy / 该游戏有两个解压码 请自测；单码维持原样，不额外加字。
+  function codeText(code) {
+    var parts = splitCodes(code);
+    if (parts.length < 2) return String(code || '').trim();
+    return '主：' + parts[0] + '\n备：' + parts[1] + '\n该游戏有两个解压码 请自测';
+  }
   function enhance(scope) {
     (scope || document).querySelectorAll('.note.mm-editor, .result .intro').forEach(function (nt) {
       if (nt.getAttribute('data-codedone')) return;
@@ -72,9 +79,7 @@
         return String(v == null ? '' : v)
           .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       };
-      var mzParts = mz ? splitCodes(mz) : [];
-      if (mzParts.length) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(mzParts[0]) + '" data-label="解压码">解压码</button>');
-      if (mzParts.length > 1) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(mzParts[1]) + '" data-label="备用码">备用码</button>');
+      if (mz) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(mz) + '" data-label="解压码">解压码</button>');
       if (zb) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-cheat" data-code="' + escA(zb) + '" data-label="作弊码">作弊码</button>');
       if (zz) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-sponsor" data-code="' + escA(zz) + '" data-label="赞助码">赞助码</button>');
     });
@@ -86,7 +91,7 @@
     st.textContent = '.mrhx-code-tip{position:fixed;z-index:100000;display:none;max-width:78vw;background:#1f1d1b;color:#fff;'
       + 'border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;box-shadow:0 8px 28px rgba(0,0,0,.28)}'
       + '.mrhx-code-tip b{display:block;font-size:11px;font-weight:600;color:#ffd9a8;margin-bottom:4px}'
-      + '.mrhx-code-tip span{-webkit-user-select:all;user-select:all;word-break:break-all;font-family:ui-monospace,Menlo,monospace}';
+      + '.mrhx-code-tip span{-webkit-user-select:all;user-select:all;word-break:break-all;white-space:pre-line;font-family:ui-monospace,Menlo,monospace}';
     document.head.appendChild(st);
   }
   var tipEl = null, tipTimer = null;
@@ -112,6 +117,8 @@
     if (!b) return;
     e.preventDefault();
     var code = b.getAttribute('data-code') || '';
+    // 一主一备时把三行说明一起复制/展示；单码原样返回
+    code = codeText(code);
     // 用 data-label 而不是 textContent：多个脚本副本时，后一个监听会读到前一个刚写的「已复制 ✓」，
     //   1.6 秒后把它写回去 → 按钮永久卡在「已复制 ✓」（2026-10-14 实测 qzt 有 21 个脚本副本）
     var label = b.getAttribute('data-label') || b.textContent;

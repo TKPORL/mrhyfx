@@ -753,10 +753,12 @@
   `解压码：xxx`，`gameHtml` 拼接前会清旧标记保证幂等）→ 前台脚本（`gen.js` 的 `nodeExpandScript`）把该标记
   渲染成**金黄虚线按钮「复制解压码：xxx」**（点击复制到剪贴板，失败回退 prompt）。存量帖子无此标记 → 零影响。
   `parseCollectionDoc` 会从介绍里提取解压码回填表单（编辑旧帖不丢）
-- **一主一备两个解压码（2026-11-30，站长）**：部分游戏主码之外还有备用码，主码可能失效。前台加映射
-  `CODE_ALIAS = { game→aPassword, 摸摸鱼ACG→CC }`，命中就渲染「解压码」+「备用码」两个按钮，各自一键复制；
-  正文已写「A 或 B」也自动拆开。**只精确匹配**（`game123` 不补），数据层不改，存量帖子刷新即生效。
-  实现分散三处、必须同步：`assets/js/copycode.js`（帖子页）、`gen.js` 搜索卡、`gen.js` 详情弹窗。新增备用码只改这三处的 alias 表。
+- **一主一备两个解压码（2026-11-30，站长定稿）**：部分游戏主码之外还有备用码，主码可能失效。前台映射
+  `CODE_ALIAS = { game→aPassword, 摸摸鱼ACG→CC }`；**只保留一个「解压码」按钮**，点击直接复制并展示三行：
+  `主：xxx` / `备：yyy` / `该游戏有两个解压码 请自测`。单码维持原样（只复制码，不加字）。
+  正文已写「A 或 B」也规范化成三行；**只精确匹配**（`game123` 不补），数据层不改，存量帖子刷新即生效。
+  逻辑集中在 `assets/js/copycode.js` 的 `splitCodes()` + `codeText()`；`gen.js` 搜索卡/详情弹窗只输出单按钮
+  与原始 `data-code`，点击统一由 copycode.js 处理。新增备用码只改 copycode.js 的 alias 表。
 - **赞助页**（`sponsor.html`）存在但不进导航顺序首位之外的特殊处理；工具页含「解压专家」
 
 - **图片骨架屏（2026-10-14）**：全站图片加「浅灰底 + 流光 shimmer」占位（`img.mrhx-img-loading`），图片没到之前显示灰块而不是白屏；遵循 `prefers-reduced-motion`（关动画只留灰底）。⚠️ **首页自带内联 `<style>`、不引用 `site.css`**，所以首页的骨架屏由 gen.js **单独注入**（CSS + `IntersectionObserver` 脚本），改首页须同步改两处
