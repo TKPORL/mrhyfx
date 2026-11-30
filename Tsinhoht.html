@@ -2291,7 +2291,36 @@ function impPruneEmpty() {
   });
 }
 
-// 打开时定位到「上次最后勾选的那一款」，不用自己再滑半天（2026-11-03 站长）
+// 2026-11-30（站长实测：编辑求助帖载入全量后再导入，会多出 4-5 张一模一样的卡）：
+// 导入只删空卡（impPruneEmpty），不与编辑区已有卡片查重。这里按「链接路径」比对——
+// 去掉 pwd/public 等查询参数与末尾斜杠，同一网盘文件不同提取码也认成同一款。
+// 已有卡片一张不动，只在导入时跳过重复项；发布前的 validateCards 仍作最后一道拦截。
+function _dupKey(u) {
+  try {
+    const x = new URL(String(u || '').trim());
+    if (x.protocol !== 'http:' && x.protocol !== 'https:') return '';
+    return (x.host + x.pathname).toLowerCase().replace(/\/+$/, '');
+  } catch (e) { return ''; }
+}
+function _existingCardKeys() {
+  const set = {};
+  [...$('gameBox').children].forEach(el => {
+    ['.g-linkB', '.g-linkM'].forEach(sel => {
+      const f = el.querySelector(sel);
+      const k = f ? _dupKey(f.value) : '';
+      if (k) set[k] = 1;
+    });
+    const cu = el.querySelector('.g-customUrl');
+    if (cu) {
+      cu.value.split(/\r?\n/).forEach(line => {
+        const k = _dupKey((line.split(/[|｜]/)[0] || '').trim());
+        if (k) set[k] = 1;
+      });
+    }
+  });
+  return set;
+}
+
 function impScrollToAnchor() {
   const a = Number(IMP.anchor);
   if (!(a >= 0)) return;
@@ -2470,7 +2499,8 @@ $('impGo').onclick = async () => {
   const idx = [...IMP.checked].sort((a, b) => a - b);
   if (!idx.length) return;
   impPruneEmpty();
-  let n = 0, first = null;
+  const existKeys = _existingCardKeys();
+  let n = 0, skipped = 0, first = null;
   // 批量模式：addGameCard 内部跳过 renum / 聚焦 / 滚动，否则 100+ 张会 O(n²) 卡死
   window.__mrhxBulk = true;
   const goBtn = $('impGo');
@@ -2479,6 +2509,10 @@ $('impGo').onclick = async () => {
   for (let k = 0; k < total; k++) {
     const g = IMP.games[idx[k]];
     if (!g) continue;
+    // 编辑区已有同一款（链接路径相同）→ 跳过，不重复插卡；已有卡本身不动
+    const gKeys = [_dupKey(g.linkB), _dupKey(g.linkM)].filter(Boolean);
+    if (gKeys.some(k => existKeys[k])) { skipped++; IMP.done.add(impKey(g)); continue; }
+    gKeys.forEach(k => { existKeys[k] = 1; });
     const name = pickName(g.title) || g.title.slice(0, 40);
     const intro = g.title + (g.intro ? '\n' + g.intro : '');
     const card = addGameCard({
@@ -2518,7 +2552,7 @@ $('impGo').onclick = async () => {
   } catch (e) {}
   impAfterImport();
   impClose();
-  toast('已导入 ' + n + ' 款，图片已存好，刷新不会丢');
+  toast('已导入 ' + n + ' 款' + (skipped ? '，跳过 ' + skipped + ' 款（帖子里已有，未重复插入）' : '') + '，图片已存好，刷新不会丢');
   // 滚动放到关窗之后再做：弹窗关掉的瞬间布局会重排（body 溢出/滚动条恢复），
   // 之前同步滚动会被这次重排吃掉，表现成「只滑了一下，没到新卡片」（2026-11-02 修）
   if (first) setTimeout(() => { scrollCardIntoView(first); first.classList.add('newcard-focus'); }, 90);

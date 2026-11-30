@@ -1,6 +1,24 @@
 /* 解压码/作弊码：把介绍文本里的「解压码：xxx」「作弊码：xxx」移除，
    在下载按钮行（.mrhx-dl）末尾渲染成「解压码」「作弊码」按钮——点击即复制。 */
 (function () {
+  // 2026-11-30：一个游戏可能有两组解压码（主码 + 备用码）。只做精确匹配，
+  // game123 / game攻略 之类不会被误补；正文若已写「A 或 B」就地拆开，不重复追加。
+  var CODE_ALIAS = { 'game': 'aPassword', '摸摸鱼acg': 'CC' };
+  function splitCodes(code) {
+    var s = String(code || '').trim();
+    if (!s) return [];
+    var seps = [' 或者 ', '或者', ' 或 ', '或', ' | ', '|', '｜'];
+    for (var i = 0; i < seps.length; i++) {
+      var at = s.indexOf(seps[i]);
+      if (at > 0) {
+        var a = s.slice(0, at).trim();
+        var b = s.slice(at + seps[i].length).trim();
+        if (a && b) return [a, b];
+      }
+    }
+    var alt = Object.prototype.hasOwnProperty.call(CODE_ALIAS, s.toLowerCase()) ? CODE_ALIAS[s.toLowerCase()] : '';
+    return alt ? [s, alt] : [s];
+  }
   function enhance(scope) {
     (scope || document).querySelectorAll('.note.mm-editor, .result .intro').forEach(function (nt) {
       if (nt.getAttribute('data-codedone')) return;
@@ -54,7 +72,9 @@
         return String(v == null ? '' : v)
           .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       };
-      if (mz) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(mz) + '" data-label="解压码">解压码</button>');
+      var mzParts = mz ? splitCodes(mz) : [];
+      if (mzParts.length) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(mzParts[0]) + '" data-label="解压码">解压码</button>');
+      if (mzParts.length > 1) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-unzip" data-code="' + escA(mzParts[1]) + '" data-label="备用码">备用码</button>');
       if (zb) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-cheat" data-code="' + escA(zb) + '" data-label="作弊码">作弊码</button>');
       if (zz) dl.insertAdjacentHTML('beforeend', '<button type="button" class="mrhx-sponsor" data-code="' + escA(zz) + '" data-label="赞助码">赞助码</button>');
     });
