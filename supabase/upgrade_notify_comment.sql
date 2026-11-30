@@ -65,7 +65,7 @@ begin
           'content', new.content,
           'url', new.url
         )
-      )::text
+      )
     );
   exception when others then
     null;

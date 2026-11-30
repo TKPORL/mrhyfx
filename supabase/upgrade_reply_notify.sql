@@ -57,7 +57,7 @@ begin
           'postTitle', coalesce(nullif(new.url, ''), ''),
           'url', new.url
         )
-      )::text
+      )
     );
   exception when others then
     null;  -- 通知失败绝不影响评论入库
