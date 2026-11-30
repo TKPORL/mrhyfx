@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://tkporl.github.io/mrhyfx/guide.html">
 <link rel="stylesheet" href="assets/css/site.css?v=19891cb4">
 <style>
+
 :root{
   --bg:#fbfaf7; --card:#fff; --line:#eeece7; --ink:#2b2b2b; --ink2:#5f5b55; --ink3:#9b968d;
   --red:#e5484d; --red-soft:#fdf3f3; --red-line:#f0b4b6; --amber:#b26a00; --amber-soft:#fff6e8;
@@ -29,7 +30,9 @@ body{background:var(--bg);color:var(--ink2);font:14.5px/1.78 -apple-system,Blink
 h1{font-size:26px;line-height:1.32;color:var(--ink);font-weight:750;margin:10px 0 8px;letter-spacing:.2px}
 .lead{font-size:14px;color:var(--ink2);max-width:32em}
 
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:20px 0 2px}
+/* 2026-11-30：7 格塞进 repeat(5,1fr) 会破版（第二行只剩 2 格、右边空 3 格）。
+   改成「主流程 4 格一行 + 辅助入口 2 格一行」：两行不同列数，语义不同、视觉也不同 */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0 0}
 .st{display:block;text-align:center;padding:10px 4px;background:var(--card);border:1px solid var(--line);border-radius:11px;text-decoration:none;color:var(--ink2);transition:.16s}
 .st:hover{border-color:var(--red-line);background:var(--red-soft);color:var(--red)}
 .st b{display:block;font-size:13px;color:var(--ink);font-weight:650}
@@ -37,7 +40,15 @@ h1{font-size:26px;line-height:1.32;color:var(--ink);font-weight:750;margin:10px 
 .st span{display:block;font-size:11.5px;color:var(--ink3);margin-top:1px}
 .st i{display:block;font-style:normal;font-size:10.5px;color:#cfcabf;letter-spacing:.08em}
 
-section{margin-top:26px}
+/* 辅助入口：虚线、无编号，明确区别于上面那排流程步骤 */
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
+.qk{display:block;padding:9px 12px;border-radius:11px;border:1px dashed var(--line);background:#f7f6f2;text-decoration:none;transition:.16s}
+.qk b{display:block;font-size:13px;color:var(--ink);font-weight:650;line-height:1.5}
+.qk span{display:block;font-size:11px;color:var(--ink3);line-height:1.5}
+.qk:hover{border-color:var(--red-line);background:var(--red-soft)}
+.qk:hover b,.qk:hover span{color:var(--red)}
+
+section{margin-top:32px}
 .head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .badge{flex:0 0 auto;font:700 11px/1 -apple-system,sans-serif;color:var(--red);background:var(--red-soft);border:1px solid var(--red-line);border-radius:6px;padding:4px 7px;letter-spacing:.06em}
 .head h2{font-size:17.5px;color:var(--ink);font-weight:700}
@@ -48,6 +59,8 @@ li{position:relative;padding-left:17px;margin-bottom:8px;font-size:14.5px;color:
 li:last-child{margin-bottom:0}
 li::before{content:"";position:absolute;left:3px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--red);opacity:.5}
 li b{color:var(--ink);font-weight:650}
+.card li,.card p{scroll-margin-top:calc(var(--hdh, 68px) + 14px)}
+ul.tight li{margin-bottom:6px}
 a.l{color:var(--red);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(229,72,77,.28);margin:0 .22em}/* 2026-11-26（站长）：跳转红字前后要留空，否则贴着前后汉字 */
 a.l:hover{border-bottom-color:var(--red)}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#f6f4f0;border:1px solid var(--line);padding:0 5px;border-radius:4px;color:var(--ink)}
@@ -55,9 +68,18 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;backgrou
 .fig{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
 .fig .box{background:#f7f6f2;border:1px solid var(--line);border-radius:10px;padding:10px}
 .fig svg{display:block;width:100%;height:auto}
+/* 2026-11-30：3.6 放的是站内评论截图（不是画的示意图），走真图，点开看大图 */
+.fig a{display:block;position:relative}
+.fig img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--line);background:#fff}
+.fig .shot-tip{display:none;position:absolute;right:8px;bottom:8px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;line-height:1.5;pointer-events:none}
 .fig .cap{font-size:11.5px;color:var(--ink3);margin-top:7px;text-align:center}
 
 .tip{margin-top:11px;padding:10px 12px;border-radius:9px;background:var(--amber-soft);border:1px solid #f2ddb8;color:var(--amber);font-size:13.5px;line-height:1.7}
+.card .tip:first-child{margin-top:0}
+/* 说明句：正文前的引导语，比正文轻一档 */
+.note{margin:0 0 10px;font-size:13px;color:var(--ink2);line-height:1.7}
+/* 视频入口行：跟在某个小节末尾，不上浮成独立卡片 */
+.vrow{margin-top:10px;font-size:13px;color:var(--ink2)}
 
 details{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:0 15px;margin-bottom:8px;box-shadow:var(--sh)}
 details summary{list-style:none;cursor:pointer;padding:12px 0;font-size:14.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:9px}
@@ -79,28 +101,64 @@ details .ans b{color:var(--ink);font-weight:650}
 .pill b{font-weight:600;color:inherit}
 .pill.hot b{font-weight:700;color:var(--red)}
 .pill span{font-size:11px;color:var(--ink3)}
+/* 步骤标题（01-04 内部的小节）：红条 + 实心，页面里的二级标题 */
 .gt{font-size:15px;color:var(--ink);font-weight:700;margin:26px 0 10px;padding-left:9px;border-left:3px solid var(--red);line-height:1.45;letter-spacing:0}/* 2026-11-27（站长）：子标题太弱看不出分组，改成带红条的实心标题 */
 .gt:first-child{margin-top:0}
+/* 2026-11-30（v7 重构）：解压一节 7 个小节 + 3 张表，顶部给一条横向快速跳转，
+   否则一屏里根本找不到"手机解压"在哪。手机上横向滚动，不换行堆两排 */
+.secnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.secnav a{font-size:12.5px;padding:5px 11px;border-radius:99px;background:#f6f4f0;border:1px solid var(--line);color:var(--ink2);text-decoration:none;transition:.16s;white-space:nowrap;line-height:1.5}
+.secnav a:hover{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+@media (max-width:520px){
+  /* 2026-11-30：手机不换行，改横向滚动；右侧加 22px 渐隐，提示"还能往右滑"，
+     否则第四个胶囊被硬切，看着像截断而不是可滚动 */
+  .secnav{
+    flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    padding-right:26px; /* 滚到底时最后一项停在渐隐区之外，不会一直发灰 */
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+  }
+  .secnav::-webkit-scrollbar{display:none}
+}
+/* 2026-11-30（v7 重构）：报错不再单独成节，挂到每个阶段末尾。
+   灰底 + 去阴影，把"问答组"和操作步骤在视觉上分开，轻一档 */
+.errbox{margin-top:4px}
+.errbox details{box-shadow:none;background:#fdfcfa}
+.errbox details summary{font-size:14px;padding:11px 0}
+.errbox details .ans{padding-bottom:12px}
+/* 2026-11-30（v7）：.fixgrp 随"独立排错区"一起退役，报错已并入各阶段末尾 */
+/* 2026-11-30：工具区的组标签降为三级——工具区原来 6 个红条子标题和 01-04 的步骤标题同级，
+   层层都在喊"我是新章节"，等于没有层级。这里改成无色小字 + 细分隔线 */
+.tg{font-size:12.5px;color:var(--ink3);font-weight:650;letter-spacing:.04em;margin:22px 0 9px;padding-top:14px;border-top:1px solid var(--line)}
+.tg:first-of-type{margin-top:2px;padding-top:0;border-top:0}
+.tg.sub{margin:9px 0 8px;padding-top:0;border-top:0;font-weight:600;color:#b8b2a8;letter-spacing:.02em}
 /* 2026-11-26：对照表（密码表 / 后缀表）。窄屏可横向滑动，不撑破卡片 */
 .sfx{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;margin:2px 0 6px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .sfx th,.sfx td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .sfx th{font-size:12px;font-weight:650;color:var(--ink3);background:#faf9f6;white-space:nowrap}
 .sfx tr:last-child td{border-bottom:none}
 .sfx td:first-child{white-space:nowrap;color:var(--ink)}
+.sfx td a.l{margin:0;white-space:nowrap}
 @media (max-width:520px){.sfx td:first-child{white-space:normal}}
 
 footer{margin-top:26px;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);font-size:13.5px;color:var(--ink2);box-shadow:var(--sh)}
 footer b{color:var(--ink)}
 footer a{color:var(--red);text-decoration:none;font-weight:600}
+/* 2026-11-30：免责与版权从"出问题怎么办"里移出——它不是报错，是法务，挂在页脚 */
+footer .law{margin-top:11px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.7}
 
 @media (max-width:640px){
   h1{font-size:22px}
-  /* 2026-11-26（站长）：9 格铺成三行会把手机首屏占满，改成单行横向滑动 */
-  .steps{display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-  .steps::-webkit-scrollbar{display:none}
-  .st{flex:0 0 auto;width:82px;scroll-snap-align:start;padding:8px 3px}
+  /* 2026-11-30：4 格在 390px 下铺满，不必再横向滑动（7 格时代才需要滑） */
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+  .st{padding:8px 2px}
   .st b{font-size:12.5px}
-  .st span{font-size:11px;margin-top:0}
+  .st span{font-size:10.5px;margin-top:0}
+  .st i{font-size:10px}
+  .quick{gap:6px;margin-top:6px}
+  .qk{padding:8px 10px}
+  /* 手机上截图整体缩小后字太小，标一个"点开看大图"的角标 */
+  .fig .shot-tip{display:block}
 }
 
 /* 2026-11-24 动效：区块入场错峰（≤400ms）+ pill 按压/悬浮 */
@@ -119,26 +177,46 @@ section:nth-of-type(n+4){animation-delay:120ms}
 
 /* 2026-11-24 锚点定位与闪烁（v2） */
 /* 偏移量由 --hdh（顶栏实测高度）推导，nav-h.js 会在加载/缩放/旋转时回写；
-   回退值 78px 只在脚本失效时生效，避免写死数值在手机上算错 */
-.gt,.pill{scroll-margin-top:calc(var(--hdh, 68px) + 10px)}
+   回退值 68px 只在脚本失效时生效，避免写死数值在手机上算错 */
+.gt,.tg,.pill,section,.errbox details{scroll-margin-top:calc(var(--hdh, 68px) + 10px)}
 /* 萌系提示：粉色柔光呼吸 + 果冻轻弹 + 阴影浮动，无硬边框 */
-.pill.flash{animation:pillFlash 1.2s ease-in-out 5;z-index:1;border-color:transparent}
+/* 2026-11-30：闪烁次数 5 → 3（站长：5 次太久） */
+.pill.flash{animation:pillFlash 1.2s ease-in-out 3;z-index:1;border-color:transparent}
 @keyframes pillFlash{
   0%,100%{box-shadow:0 1px 3px rgba(0,0,0,.04);transform:scale(1)}
   35%{transform:scale(1.045)}
   50%{box-shadow:0 6px 22px rgba(229,72,77,.30),0 0 34px rgba(255,182,193,.45);transform:scale(1.03)}
   65%{transform:scale(.995)}
 }
-.gt.flash{animation:gtFlash2 1.1s ease-in-out 5}
+.gt.flash{animation:gtFlash2 1.1s ease-in-out 3}
 @keyframes gtFlash2{0%,100%{color:var(--ink3)}50%{color:var(--red);text-shadow:0 0 8px rgba(229,72,77,.5)}}
+/* 2026-11-30：报错卡片可被单独点亮——点「2.3 第 1 条」要闪那张卡，不是上面的大标题 */
+.errbox details.flash{animation:boxFlash 1.1s ease-in-out 3;border-color:var(--red-line)}
+@keyframes boxFlash{
+  0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,0);background:#fdfcfa}
+  50%{box-shadow:0 0 0 4px rgba(229,72,77,.20),0 8px 24px -14px rgba(229,72,77,.5);background:var(--red-soft)}
+}
+/* 2026-11-30：兜底——内容卡 / 列表项 / 空 span 这类没有专属 keyframes 的锚点目标，
+   点进去也要有反馈，否则「见第 2 步」这种跳转看着像没生效。
+   只动 background-color，不碰 box-shadow，避免把卡片原本的投影顶掉 */
+.flash{animation:mrhxFlash 1.05s ease-in-out 3}
+@keyframes mrhxFlash{
+  0%,100%{background-color:transparent}
+  50%{background-color:#fbe8e8}
+}
 @media (max-width:600px){
   .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .pill{padding:8px 10px;font-size:13px}
-  .pill span{font-size:10px}
-  .pill .icw{width:30px;height:30px;flex-basis:30px}
+  /* 2026-11-30：两列时「自动解压工具 + 无需设置」会把工具名挤成两行（"自动解压工/具"）。
+     改成两行栅格：左图标竖跨两行，名字一行、副标一行并缩进到名字下面——
+     比 flex 换行可预测，六个胶囊高度一致 */
+  .pill{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:6px;align-items:center;padding:8px 10px;font-size:13px}
+  .pill .icw{grid-row:1/3;grid-column:1;width:30px;height:30px;flex-basis:30px}
+  .pill b{grid-column:2;white-space:nowrap;line-height:1.45}
+  .pill span{grid-column:2;margin:0;font-size:10px;line-height:1.4}
   .pill .icw img,.pill .icw svg{width:19px;height:19px}
 }
-@media (prefers-reduced-motion: reduce){.pill.flash,.gt.flash{animation:none}}
+@media (prefers-reduced-motion: reduce){.pill.flash,.gt.flash,.errbox details.flash{animation:none}}
+
 </style>
 </head>
 <body>
@@ -254,17 +332,18 @@ section:nth-of-type(n+4){animation-delay:120ms}
 
 <div class="hero">
   <h1>怎么用这个站</h1>
-  <p class="lead">游戏都放百度网盘。顺序是找到、转存、下载、解压、运行。卡在哪一步，就翻到哪一节。</p>
+  <p class="lead">游戏都放百度网盘。顺序是：找到 → 转存 → 下载 → 解压 → 运行。卡在哪一步就翻哪一节，每节末尾都写了这个阶段会出的错。</p>
 
-  <nav class="steps">
-    <a class="st" href="#a1"><i>01</i><b>找到游戏</b><span>搜索</span></a>
-    <a class="st" href="#a2"><i>02</i><b>弄到本机</b><span>转存+下载</span></a>
-    <a class="st" href="#a4"><i>03</i><b>解开压缩包</b><span>密码+改后缀</span></a>
-    <a class="st" href="#a5"><i>04</i><b>跑起来</b><span>转区/模拟器</span></a>
-    <a class="st" href="#fix"><i>05</i><b>出问题</b><span>报错对照</span></a>
-    <a class="st" href="#tools"><i>工具</i><b>下载区</b><span>解压/模拟器</span></a>
-    <a class="st" href="#vtut"><i>视频</i><b>视频教程</b><span>7 个专题</span></a>
+  <nav class="steps" aria-label="四步上手">
+    <a class="st" href="#a1"><i>01</i><b>找到游戏</b><span>搜索 / 求助</span></a>
+    <a class="st" href="#a2"><i>02</i><b>转存与下载</b><span>转存 + 原画</span></a>
+    <a class="st" href="#a3"><i>03</i><b>解开压缩包</b><span>密码 + 改后缀</span></a>
+    <a class="st" href="#a4"><i>04</i><b>跑起来</b><span>转区 / 模拟器</span></a>
   </nav>
+  <div class="quick">
+    <a class="qk" href="#phone-unzip"><b>手机怎么解压</b><span>mp4 改 zip 三步</span></a>
+    <a class="qk" href="#tools"><b>游戏工具</b><span>解压 / 模拟器 / 运行库</span></a>
+  </div>
 </div>
 
 <section id="a1">
@@ -274,7 +353,9 @@ section:nth-of-type(n+4){animation-delay:120ms}
       <li>首页每天更新，往下翻是往期合集</li>
       <li>右上角搜索不用打全名，「特工17」「特工十七」「特工 17」都能搜到</li>
       <li>搜不到就写进<a class="l" href="qzt.html">求游戏帖</a>，站长看到会补</li>
+      <li>用电脑的 <b>Chrome</b>、手机的 <b>Via</b> 或 <b>X 浏览器</b>打开。系统自带浏览器和 UC 会把本站拦掉，<b>进不来不是本站的问题</b></li>
     </ul>
+    <div class="tip">页面打不开或加载很慢，多半是网络：可以在站里下一个<a class="l" href="https://yun.139.com/shareweb/#/w/i/2sNZYCq0tEPqe" target="_blank" rel="noreferrer">梯子</a>，以后站点换了入口也能进，图片加载速度也会变快。</div>
     <div class="fig">
       <div class="box">
         <svg viewBox="0 0 300 78" role="img" aria-label="右上角搜索框">
@@ -293,13 +374,13 @@ section:nth-of-type(n+4){animation-delay:120ms}
 </section>
 
 <section id="a2">
-  <div class="head"><span class="badge">02</span><h2>弄到本机</h2></div>
+  <div class="head"><span class="badge">02</span><h2>转存与下载</h2></div>
   <div class="card">
     <p class="gt">2.1 先转存，别直接下</p>
     <ul>
       <li>点帖子里的<b>「百度网盘」</b>按钮</li>
       <li>先点<b>保存到我的网盘</b>，不要直接下载</li>
-      <li>打开链接发现里面全是「学习资料」别懵，那就是游戏：<b>认准里面的视频文件</b>，只下视频，其余不用管</li>
+      <li>打开链接发现里面全是「学习资料」别懵，那就是游戏：<b>认准里面的视频文件</b>，只下视频，其余不用管（<a class="l" href="https://pan.baidu.com/s/1kSLEtxp0a6J-um3uu9jLaw?pwd=839m" target="_blank" rel="noreferrer">看视频</a>）</li>
     </ul>
     <div class="fig">
       <div class="box">
@@ -317,12 +398,12 @@ section:nth-of-type(n+4){animation-delay:120ms}
     </div>
     <div class="tip">不要在网盘里直接下载，也不要在网盘里解压，这两步省掉，后面八成会报错。</div>
 
-    <p class="gt">2.2 下载到本机</p>
+    <p class="gt">2.2 下载到本机<span id="mp4"></span></p>
     <ul>
       <li>从<b>自己的网盘</b>下到本机，别在网盘里点开看</li>
-      <li><b>mp4 类型的资源用手机下</b>，电脑下容易解压失败</li>
+      <li><b>mp4 类型的资源用手机下</b>，电脑下容易解压失败；下完按 <a class="l" href="#phone-unzip">3.6</a> 用 <a class="l" href="https://pan.baidu.com/s/1tulRSEinRFpJe_1NSzIVIA?pwd=839m" target="_blank" rel="noreferrer">MT 管理器</a> 改后缀再用 <a class="l" href="https://pan.baidu.com/s/1HyfLA_9uu0fREYoI6eYqFg?pwd=839m" target="_blank" rel="noreferrer">RAR</a> 解</li>
       <li>下载时<b>清晰度必须选「原画」</b>，选了别的文件会被转码，密码就对不上</li>
-      <li>嫌慢看<a class="l" href="https://pan.baidu.com/s/1OyxyEx7iR5nAAsK9FrYSIw?pwd=839m" target="_blank" rel="noreferrer">百度不限速教程</a></li>
+      <li>嫌慢看<a class="l" href="download.html" target="_blank" rel="noreferrer">百度网盘不限速教程</a></li>
     </ul>
     <div class="fig">
       <div class="box">
@@ -338,22 +419,46 @@ section:nth-of-type(n+4){animation-delay:120ms}
       </div>
       <p class="cap">有 mp4 的资源一定要选原画</p>
     </div>
+
+    <p class="gt">2.3 下载阶段会出的错</p>
+    <p class="note">这三条都发生在还没解压的时候，先把这一层排掉，再去下一节。</p>
+    <div class="errbox">
+      <details open id="fix"><summary>提示密码错误，但复制的就是解压码</summary>
+        <div class="ans"><p>多数是 <b>mp4 类型</b>的资源：换<b>手机</b>下载，清晰度必须选<b>原画</b>。被转码过的文件，密码对也解不开，只能重新下载。<a class="l" href="#mp4">看 2.2</a></p></div>
+      </details>
+      <details open><summary>提示文件损坏 / CRC 校验失败</summary>
+        <div class="ans"><p>文件<b>没下载完整</b>，不是解压码问题。重下出错的那个分卷就好；没会员下载慢，看<a class="l" href="download.html" target="_blank" rel="noreferrer">不限速教程</a>。</p></div>
+      </details>
+      <details open><summary>下载下来是一张图片 / 打不开的视频</summary>
+        <div class="ans"><p>后缀被故意改过，内容还是压缩包：把 jpg、mp4、psd 这些改成 <code>.zip</code> 或 <code>.rar</code> 再解。解完还不是游戏就继续改，可能套了好几层。<a class="l" href="#a3">后缀对照表</a></p></div>
+      </details>
+    </div>
   </div>
 </section>
 
-<section id="a4">
+<section id="a3">
   <div class="head"><span class="badge">03</span><h2>解开压缩包</h2></div>
   <div class="card">
-    <p class="gt">3.1 先找解压码</p>
+    <nav class="secnav" aria-label="解压一节快速跳转">
+      <a href="#pwd">找解压码</a>
+      <a href="#pwdtable">文件名认密码</a>
+      <a href="#prep">装工具显后缀</a>
+      <a href="#sfxtable">后缀对照</a>
+      <a href="#enc-how">.enc 专解</a>
+      <a href="#phone-unzip">手机解压</a>
+      <a href="#repair">坏包修复</a>
+    </nav>
+    <p class="gt" id="pwd">3.1 先找解压码</p>
     <ul>
       <li>卡片下载按钮旁边有<b>「解压码」按钮</b>，点一下自动复制，别手打</li>
       <li>没这个按钮的游戏：<b>点一下游戏封面图</b>会弹出「介绍」，密码写在介绍里，拉到最下面看</li>
       <li>复制了还提示密码错误：多半把<b>备注一起复制</b>了，或者末尾带了空格。手动只留密码本身再试一次</li>
-      <li>密码是<b>「悦悦」</b>的那种，在电脑上解经常报密码错误或缺文件：<b>换手机解</b>。手机下载 → 手机 RAR 解压 → 要电脑玩再传过去</li>
+      <li>密码是<b>「悦悦」</b>的那种，在电脑上解经常报密码错误或缺文件：<b>换手机解</b>。手机下载 → <a class="l" href="https://pan.baidu.com/s/1tulRSEinRFpJe_1NSzIVIA?pwd=839m" target="_blank" rel="noreferrer">MT 管理器</a> 解压 → 要电脑玩再传过去</li>
+      <li>复制、手打都对，还是解不开：文件可能被网盘转过码，回 <a class="l" href="#fix">2.3 第 1 条</a> 看</li>
     </ul>
 
-    <p class="gt">3.2 看文件名认密码</p>
-    <p style="margin:6px 0 10px">网盘里的文件名常常就是线索，对上了直接试，不用到处问人。</p>
+    <p class="gt" id="pwdtable">3.2 看文件名认密码</p>
+    <p class="note">网盘里的文件名常常就是线索，对上了直接试，不用到处问人。</p>
     <table class="sfx">
       <thead><tr><th>文件名 / 特征</th><th>解压码</th></tr></thead>
       <tbody>
@@ -362,154 +467,151 @@ section:nth-of-type(n+4){animation-delay:120ms}
         <tr><td>带「hh」</td><td><code>1435.kt</code></td></tr>
         <tr><td>带「第DEEE节」</td><td><code>摸摸鱼ACG</code></td></tr>
         <tr><td>文件夹「动画免责声明」，或分卷以 <code>LXNDGP691</code> 开头</td><td><code>LXNDLXND</code>（同一批分卷用的是同一个密码）</td></tr>
-        <tr><td>后缀是 <code>.enc</code></td><td><code>ykacg</code>（先用 enc 工具解密出 zip，再解压）</td></tr>
+        <tr><td>后缀是 <code>.enc</code></td><td><code>ykacg</code>（先用 <a class="l" href="#tool-enc解压工具">enc 工具</a>解密出 zip，再解压）</td></tr>
       </tbody>
     </table>
 
-    <p class="gt">3.3 装好工具，让后缀露出来</p>
+    <p class="gt" id="prep">3.3 装好工具，让后缀露出来</p>
     <ul>
-      <li><b>千万别在百度网盘里解压</b>（那叫线上解压）：网盘只能用来存，解压一定下载到本机再做，在网盘里解基本都会出错</li>
-      <li><b>必装</b>：电脑装 <a class="l" href="#tool-WinRAR">WinRAR</a>，手机装 <a class="l" href="#tool-RAR">RAR</a>。不装它们就打不开下载的文件。主用这两个，别用手机自带的文件管理，也别用 UC 之类的浏览器解压</li>
-      <li><b>改后缀之前</b>，先让系统把后缀显示出来，否则你改的不是真后缀（会变成 <code>xxx.mp4.txt</code>）。<br>Win10：文件资源管理器 → 顶部「查看」→ 勾「文件扩展名」<br>Win11：「查看」→「显示」→ 勾「文件扩展名」<br>手机不用设置，RAR 里长按文件 → 重命名即可</li>
+      <li><b>先装工具再动手</b>：电脑装 <a class="l" href="#tool-WinRAR">WinRAR</a>，手机装 <a class="l" href="#tool-RAR">RAR</a>。不装它们打不开下载的文件；别用手机自带的文件管理，也别用 UC 之类的浏览器解压</li>
+      <li><b>改后缀之前</b>，先让系统把后缀显示出来，否则你改的不是真后缀（会变成 <code>xxx.mp4.txt</code>）。<br>Win10：文件资源管理器 → 顶部「查看」→ 勾「文件扩展名」<br>Win11：「查看」→「显示」→ 勾「文件扩展名」<br>手机不用设置，长按文件 → 重命名即可（安卓用 <a class="l" href="https://pan.baidu.com/s/1tulRSEinRFpJe_1NSzIVIA?pwd=839m" target="_blank" rel="noreferrer">MT 管理器</a>，见<a class="l" href="#phone-unzip">3.6</a>）</li>
+      <li>解压一律<b>下载到本机</b>再做。为什么不能在网盘里解，见<a class="l" href="#a2">第 2 步</a></li>
     </ul>
 
-    <p class="gt">3.4 后缀对照表</p>
+    <p class="gt" id="sfxtable">3.4 后缀对照表</p>
+    <p class="note">表里带「看视频」的行，点开就是对应的操作录像。</p>
     <table class="sfx">
       <thead><tr><th>看到的后缀</th><th>怎么处理</th></tr></thead>
       <tbody>
         <tr><td><code>.exe</code></td><td>多数直接双击就是自解压包；个别是伪装后缀，改成 <code>.zip</code> / <code>.rar</code> 再解</td></tr>
         <tr><td><code>.tar</code></td><td>直接解压</td></tr>
-        <tr><td><code>.jpg</code> <code>.png</code> <code>.psd</code> <code>.txt</code> <code>.00</code></td><td>改成 <code>.zip</code> 或 <code>.rar</code> 再解</td></tr>
-        <tr><td><code>.mp4</code> <code>.mkv</code> <code>.pack</code></td><td>改成 <code>.zip</code> 或 <code>.rar</code> 再解（视频/封装后缀只是伪装）</td></tr>
+        <tr><td><code>.jpg</code> <code>.png</code> <code>.psd</code> <code>.txt</code> <code>.00</code></td><td>改成 <code>.zip</code> 或 <code>.rar</code> 再解 <a class="l" href="https://pan.baidu.com/s/1E-hjKVJKwHUap40k-SnBOg?pwd=839m" target="_blank" rel="noreferrer">看视频</a></td></tr>
+        <tr><td><code>.mp4</code> <code>.mkv</code> <code>.pack</code></td><td>改成 <code>.zip</code> 或 <code>.rar</code> 再解（手机用 MT 管理器改，见 <a class="l" href="#phone-unzip">3.6</a>）<a class="l" href="https://pan.baidu.com/s/1fLJ_RRBdgkij-QBVZEl1Tw?pwd=839m" target="_blank" rel="noreferrer">看视频</a></td></tr>
         <tr><td><code>.tif</code></td><td>改成 <code>.7z</code>，用 <a class="l" href="#tool-7-Zip">7-Zip</a> 解</td></tr>
-        <tr><td><code>.7z</code></td><td>WinRAR 能开；打不开就装 <a class="l" href="#tool-7-Zip">7-Zip</a></td></tr>
-        <tr><td>分卷 <code>part1</code> / <code>.001</code></td><td>全部下载放同一个文件夹，只解 <b>part1</b></td></tr>
-        <tr><td><code>.lz4</code></td><td>用 <a class="l" href="#tool-lz4解压工具">lz4 解压工具</a>，普通解压软件打不开</td></tr>
-        <tr><td><code>.enc</code></td><td>先用 <a class="l" href="#tool-enc解压工具">enc 解压工具</a>解出 zip，再解那个 zip</td></tr>
+        <tr><td><code>.7z</code></td><td>WinRAR 能开；打不开就装 <a class="l" href="#tool-7-Zip">7-Zip</a> <a class="l" href="https://pan.baidu.com/s/1U_xoMHoYYkwDV6VLIImzuA?pwd=839m" target="_blank" rel="noreferrer">看视频</a></td></tr>
+        <tr><td>分卷 <code>part1</code> / <code>.001</code></td><td>全部下载放同一个文件夹，只解 <b>part1</b> <a class="l" href="https://pan.baidu.com/s/1CJyejoWkMRAvVzXKnoVdKA?pwd=839m" target="_blank" rel="noreferrer">看视频</a></td></tr>
+        <tr><td><code>.lz4</code></td><td>用 <a class="l" href="#tool-lz4解压工具">lz4 解压工具</a>，普通解压软件打不开 <a class="l" href="https://pan.baidu.com/s/1vKTQt2fMe10Ee0Vhp9grHA?pwd=839m" target="_blank" rel="noreferrer">看视频</a></td></tr>
+        <tr><td><code>.enc</code></td><td>先用 <a class="l" href="#tool-enc解压工具">enc 解压工具</a>解出 zip，再解那个 zip <a class="l" href="#enc-how">看 3.5</a></td></tr>
       </tbody>
     </table>
-    <ul style="margin-top:12px">
+    <ul class="tight">
       <li>解完还不是游戏：<b>继续看后缀继续改</b>，可能套了好几层，一直改到出现游戏文件夹为止</li>
-      <li>分卷少一卷都解不了：全部卷都要下载，放同一个文件夹</li>
     </ul>
 
-    <p class="gt">3.5 .enc 加密文件怎么解</p>
+    <p class="gt" id="enc-how">3.5 .enc 加密文件怎么解</p>
     <ul>
       <li>下载 <a class="l" href="#tool-enc解压工具">enc 解压工具</a>，解压出来直接运行，不用安装</li>
       <li>把 <code>.enc</code> 文件拖进程序窗口（或点按钮手动选）</li>
       <li>等它跑完，会在同一个文件夹里生成一个 zip</li>
       <li>再按上面的方法正常解压那个 zip；加密出来的只是 zip，不是游戏本体，别漏了最后一步</li>
     </ul>
+    <div class="vrow">enc解压教程：<a class="l" href="https://pan.baidu.com/s/110tpRMTwfv1u93LA61H1AA?pwd=839m" target="_blank" rel="noreferrer">enc 加密文件怎么解</a></div>
 
-    <p class="gt">3.6 手机（安卓）怎么解压</p>
+    <p class="gt" id="phone-unzip">3.6 手机（安卓）怎么解压</p>
+    <p class="note">mp4 类型的资源必须用手机下载 + 解压，电脑上的解压软件基本都打不开。</p>
     <ul>
-      <li>装 <a class="l" href="#tool-RAR">RAR</a> 或 <a class="l" href="#tool-ZArchiverPro">ZArchiver Pro</a>，改后缀、解分卷都在里面做</li>
-      <li>长按文件 → 重命名 → 改后缀；再点开压缩包 → 解压到当前文件夹</li>
+      <li>用手机下载视频，清晰度必须选<b>「原画」</b></li>
+      <li>下载后用 <a class="l" href="https://pan.baidu.com/s/1tulRSEinRFpJe_1NSzIVIA?pwd=839m" target="_blank" rel="noreferrer">MT 管理器</a>长按文件 → 重命名 → 把 <code>.mp4</code> 改成 <code>.zip</code> → 确定</li>
+      <li>用 <a class="l" href="#tool-RAR">RAR</a> 打开改好的 zip → 解压到当前文件夹</li>
+      <li>分卷也要用 <a class="l" href="https://pan.baidu.com/s/1HyfLA_9uu0fREYoI6eYqFg?pwd=839m" target="_blank" rel="noreferrer">RAR</a></li>
     </ul>
+    <div class="fig">
+      <a href="assets/guide/mt-mp4-to-zip.png" target="_blank" rel="noreferrer">
+        <img src="assets/guide/mt-mp4-to-zip.png" alt="站内评论区实例：站长说明先用手机下载、选原画，再用 MT 管理器把 mp4 改成 zip，最后用 RAR 解压；用户照做后确认电脑解不开的，手机上就能解" width="719" height="311" decoding="async">
+        <span class="shot-tip">点开看大图</span>
+      </a>
+      <p class="cap">站内评论区的真实对话：电脑上 7z、Bandizip 都解不开的包，按这三步在手机上就能解</p>
+    </div>
 
-    <p class="gt">3.7 压缩包坏了怎么修</p>
+    <p class="gt" id="repair">3.7 压缩包坏了怎么修</p>
     <ul>
       <li>选中坏的压缩包，用 <a class="l" href="#tool-WinRAR">WinRAR</a> 打开 → 点上方「工具」→ 选「修复压缩文件」</li>
       <li>弹窗里选格式（RAR 或 ZIP）和修复后文件放哪，点「确定」开始</li>
       <li>跑到 100% 后去那个文件夹，会多出一个 <code>fixed.</code> 开头的包，解它就行</li>
     </ul>
     <div class="tip">提示压缩包损坏时：先在 WinRAR 里把包<b>打开看看</b>。能正常打开、看到里面的文件，就别修了，直接把文件拖出来解；一打开就报错，才去重新下载。</div>
-    <p style="margin:14px 0 0;font-size:13.5px;color:var(--ink3)">每种格式都有视频，包括 enc / lz4 / 7z / mp4 / 分卷 —— 见页面最下面<a class="l" href="#vtut">视频教程</a></p>
+
+    <p class="gt">3.8 解压阶段会出的错</p>
+    <p class="note">下面五条都是"文件已经在本机、但解不开"，对号入座。</p>
+    <div class="errbox">
+      <details open><summary>直接在百度网盘里解压，一直出错</summary>
+        <div class="ans"><p>网盘内的在线解压必出错。先转存到自己网盘 → 下载到本机 → 用 <a class="l" href="#tool-WinRAR">WinRAR</a> / <a class="l" href="#tool-RAR">RAR</a> 解。<a class="l" href="#a2">看第 2 步</a></p></div>
+      </details>
+      <details open><summary>解到一半提示需要下一卷 / 缺少分卷</summary>
+        <div class="ans"><p>带 part1 / 001 的是分卷，<b>全部卷都要下载</b>、放同一个文件夹，再解第一个。少一卷都解不了。</p></div>
+      </details>
+      <details open><summary>.lz4 / .enc 后缀，解压软件不认</summary>
+        <div class="ans"><p>这两种是专用格式，普通解压软件打不开：用 <a class="l" href="#tool-lz4解压工具">lz4 解压工具</a> 或 <a class="l" href="#tool-enc解压工具">enc 解压工具</a>。<a class="l" href="#enc-how">enc 具体步骤</a></p></div>
+      </details>
+      <details open><summary>解压出来的文件名全是乱码</summary>
+        <div class="ans"><p>不是文件坏了，是编码问题：在 WinRAR 解压窗口里把<b>文件名编码选成日文（Shift-JIS）</b>再解；还乱就先<a class="l" href="#tool-转区工具">转区</a>再解压。</p></div>
+      </details>
+      <details open><summary>解压到一半提示路径太长 / 失败</summary>
+        <div class="ans"><p>压缩包放太深了。把它挪到短路径再解，比如 <code>D:\game\</code>，别放在桌面里套好几层文件夹。</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
-<section id="a5">
+<section id="a4">
   <div class="head"><span class="badge">04</span><h2>跑起来</h2></div>
   <div class="card">
     <ul>
       <li>电脑直接双击 <code>.exe</code>；报缺 dll 就装<a class="l" href="#tool-VCx64">VC++</a> / <a class="l" href="#tool-DirectX">DirectX</a></li>
-      <li>日文游戏乱码：<a class="l" href="#tool-转区工具">转区工具</a>里以日文模式启动，别改系统语言</li>
+      <li id="mojibake">日文游戏乱码、文字是方框：<a class="l" href="#tool-转区工具">转区工具</a>里以日文模式启动，别改系统语言</li>
       <li>手机玩电脑游戏：装 <a class="l" href="#tool-Winlator">Winlator</a>。吉里吉里 / ONS / Tyranor 这类按游戏类型在<a class="l" href="#g-sim">模拟器组</a>里挑</li>
       <li>提示缺 RTP：<a class="l" href="#tool-rpg三件套">rpg 三件套</a>装一遍就好</li>
       <li>安卓包打不开：解压完的 <code>.apk</code> 直接装；<code>.exe</code> 手机玩不了，得用<a class="l" href="#g-sim">模拟器</a></li>
     </ul>
+
+    <p class="gt">4.1 运行阶段会出的错</p>
+    <p class="note">游戏已经能双击了、但进不去，看这四条。</p>
+    <div class="errbox">
+      <details open><summary>打开游戏提示缺少 xxx.dll / 0xc000007b</summary>
+        <div class="ans"><p>缺运行库：装 <a class="l" href="#tool-VCx64">VC++ x64</a> 和 <a class="l" href="#tool-VCx86">x86</a>，老游戏再补 <a class="l" href="#tool-DirectX">DirectX</a>。两个 VC++ 建议都装。</p></div>
+      </details>
+      <details open><summary>游戏全是乱码 / 文字是方框 / 存档找不到</summary>
+        <div class="ans"><p>日文游戏编码问题：用<a class="l" href="#tool-转区工具">转区工具</a>以日文模式启动，别去改系统区域设置。存档多数在游戏自己文件夹里，找不到就用转区工具打开存档目录看一眼。<a class="l" href="#mojibake">看第 4 步</a></p></div>
+      </details>
+      <details open><summary>提示 RPGVXAce RTP is required</summary>
+        <div class="ans"><p>缺 RPG 素材包：装 <a class="l" href="#tool-rpg三件套">rpg 三件套</a>里那个 RTP，装完重开游戏。</p></div>
+      </details>
+      <details open><summary>杀毒软件把游戏文件删了</summary>
+        <div class="ans"><p>破解补丁常被误报：<b>把游戏文件夹加入杀毒白名单</b>再解压，否则文件会被悄悄删掉、表现为打不开。<br>Windows 自带的「安全中心」也会拦：<b>病毒和威胁防护 → 实时保护</b>，解压和进游戏前先关掉，玩完再开。</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
-<section id="fix">
-  <div class="head"><span class="badge">05</span><h2>出问题怎么办</h2></div>
-  <div class="card">
-    <p class="gt">5.1 常见报错</p>
-    <details open><summary>提示密码错误，但复制的就是解压码</summary>
-      <div class="ans"><p>多数是 <b>mp4 类型</b>的资源：换<b>手机</b>下载，下载前清晰度必须选<b>原画</b>，选清晰度低的会被网盘转码，密码对也解不开。</p><p>转码过的文件只能重新下载。</p></div>
-    </details>
-    <details open><summary>提示文件损坏 / CRC 校验失败</summary>
-      <div class="ans"><p>文件<b>没下载完整</b>，不是解压码问题。重下出错的那个分卷就好；没会员下载慢，看<a class="l" href="download.html" target="_blank" rel="noreferrer">百度不限速下载教程</a>。</p></div>
-    </details>
-    <details open><summary>解到一半提示需要下一卷 / 缺少分卷</summary>
-      <div class="ans"><p>带 part1 / 001 的是分卷，<b>全部卷都要下载</b>、放同一个文件夹，再解第一个。少一卷都解不了。</p></div>
-    </details>
-    <details open><summary>下载下来是一张图片 / 打不开的视频</summary>
-      <div class="ans"><p>后缀被故意改过，内容其实还是压缩包。把 jpg、mp4、psd 这些后缀改成 <code>.zip</code> 或 <code>.rar</code> 再解。</p><p>解完还不是游戏，就继续改后缀，可能套了好几层。</p></div>
-    </details>
-    <details open><summary>直接在百度网盘里解压，一直出错</summary>
-      <div class="ans"><p>网盘内的在线解压必出错：<b>必须先转存到自己网盘</b>，再下载到本机，用<a class="l" href="#g-unzip">WinRAR</a> / <a class="l" href="#g-unzip">RAR</a> 解压。</p></div>
-    </details>
-    <details open><summary>打开游戏提示缺少 xxx.dll / 0xc000007b</summary>
-      <div class="ans"><p>缺运行库。装<a class="l" href="#tool-VCx64">VC++ x64</a> 和 <a class="l" href="#tool-VCx86">x86</a>，老游戏再补 <a class="l" href="#tool-DirectX">DirectX</a>。两个 VC++ 建议都装。</p></div>
-    </details>
-    <details open><summary>游戏全是乱码</summary>
-      <div class="ans"><p>日文游戏编码问题。用<a class="l" href="#tool-转区工具">转区工具</a>以日文模式启动，不要改系统区域设置。</p></div>
-    </details>
-    <details open><summary>提示 RPGVXAce RTP is required</summary>
-      <div class="ans"><p>缺 RPG 素材包。装<a class="l" href="#tool-rpg三件套">rpg 三件套</a>里那个 RTP，装完重开游戏。</p></div>
-    </details>
-    <details open><summary>杀毒软件把游戏文件删了</summary>
-      <div class="ans"><p>破解补丁常被误报。<b>把游戏文件夹加入杀毒白名单</b>再解压，否则文件会被悄悄删掉，表现为打不开。<br>Windows 自带的「安全中心」也会拦：<b>病毒和威胁防护 → 实时保护</b>，解压和进游戏前先关掉，玩完再开。</p></div>
-    </details>
-    <details open><summary>.lz4 / .enc 后缀，解压软件不认</summary>
-      <div class="ans"><p>这两种是加密格式，要用各自的专用工具：<a class="l" href="#tool-lz4解压工具">lz4 解压工具</a>、<a class="l" href="#tool-enc解压工具">enc 解压工具</a>，普通解压软件打不开。</p></div>
-    </details>
-    <details open><summary>改了后缀还是解不开</summary>
-      <div class="ans"><p>多层压缩包：<b>每解出一层就再看一次后缀</b>，还是图片就继续改 zip，一直改到出现游戏文件夹为止。</p></div>
-    </details>
-    <details open><summary>解压出来的文件名全是乱码</summary>
-      <div class="ans"><p>不是文件坏了，是编码问题。在 WinRAR 解压窗口里把<b>文件名编码选成日文（Shift-JIS）</b>再解；还乱就先<a class="l" href="#tool-转区工具">转区</a>再解压。</p></div>
-    </details>
-    <details open><summary>解压到一半提示路径太长 / 失败</summary>
-      <div class="ans"><p>压缩包放太深了。把它挪到短路径再解，比如 <code>D:\game\</code>，别放在桌面里套好几层文件夹。</p></div>
-    </details>
-    <details open><summary>进游戏文字全是方框 / 存档找不到</summary>
-      <div class="ans"><p>用<a class="l" href="#tool-转区工具">转区工具</a>以日文模式启动，别去改系统区域设置。存档多数在游戏自己文件夹里，找不到就用转区工具打开存档目录看一眼。</p></div>
-    </details>
-    <p class="gt">5.2 浏览器与梯子</p>
-    <ul>
-      <li><b>浏览器</b>：电脑用谷歌 Chrome，手机用 Via 或 X 浏览器。系统自带浏览器和 UC 容易<b>进不来本站</b>——会被直接拦截，不是文件出问题</li>
-      <li><b>进不来或加载慢</b>：建议自备梯子，以后站子换了入口也能进（<a class="l" href="https://yun.139.com/shareweb/#/w/i/2sNZYCq0tEPqe" target="_blank" rel="noreferrer">破解版梯子推荐</a>）</li>
-    </ul>
-    <p class="gt">5.3 下载之后</p>
-    <ul>
-      <li><b>别在网盘里在线解压</b>：很容易把资源弄没，务必转存后下载到本机再解</li>
-      <li>资源来自网络，仅供个人学习交流，请在下载后 <b>24 小时内删除</b></li>
-      <li>禁止转载到社交、直播、视频类平台；禁止直接搬运原始文件，转载需重新压制，严禁商用</li>
-      <li>发现侵权内容可邮件联系 <b>Tsinhos@qq.com</b>，核实后会及时删除</li>
-    </ul>
-  </div>
-</section>
 
 <section id="tools">
-  <div class="head"><span class="badge">工具</span><h2>游戏工具</h2></div>
+  <div class="head"><span class="badge">05</span><h2>游戏工具</h2></div>
   <div class="card">
-    <p class="gt" id="g-unzip">解压工具</p>
+    <div class="tip">只装两个就够：电脑装 <a class="l" href="#tool-WinRAR">WinRAR</a>，手机装 <a class="l" href="#tool-RAR">RAR</a>。其余按下面分组按需取。</div>
+
+    <p class="tg" id="g-unzip">解压 · 电脑</p>
     <div class="pills">
       <a id="tool-WinRAR" class="pill hot" href="https://pan.baidu.com/s/11dfLh1SqSUqJD4oDQaj6tg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,UklGRvoJAABXRUJQVlA4WAoAAAAQAAAARwAARwAAQUxQSGEBAAABCjna/imSUut2BFcs5AQcwlOLuII70UZkXMWyDYl9PcW1+hmqsp5fP1UMEv1+/39ETAB/g0Nj41R7SiOdDMEDdggdSBPcMEIbxQ4v37hy/UbrKzf8OOHjnFr2JQeuHPYTXzPwkfth79/cpwLPbdkLQ25vHWTkV7Ptrf5fmJ0LNzYz/lds2F5khm96FvFJwF5ES1LCC0q0FF1VdOq/4VQLRq+DU9Xcfiel0ijZ9uEHUlNak2UMJ6WfpblkPPxAakprsozb76RUGiXbVjVjrw7OpEpS/w1Hr4NTA+e9x1lemkuPGc5n/SzNJWM97j3O6pXm0mPmgTN6HZz6bzjVgtHr4JTIhlglhEdoQ2ZtfVaHCSi4bS1vdNCLQNzGcjh2w6/cQN72hxn53P2293/lhh8L48TPPLMXb631C7NLAT4+1AFnl5e8vbnP4IbCyDh4TMMBOq4xQS10OSSkhSKHkGGABgBWUDggcggAAJAlAJ0BKkgASAA+MRSIQyIhIRZpnqggAwS2AE6coKue8T6N+Rf5R/JjUv6n+I/3J5K0lnX9+s+4f4C/7L2R/mL2AP1U6YHmO/l/9h/6v+R96L+9f4D+q+579Y/2A+AD9afSA9hj0DP1w9NH9yfhR/t3/O/ar2iP/FemP4/wh8bfyT235OLO/9X+T3J3wAvxv+ieXnBd4z/S+M9fuawF6d/nOTwMl6Ufqr/terJ/yeBAHIkLZgCnQva9gQS3baWz6EADk00PnXcmx+hbRFjk+KOV9HuGBwo73RcABXOaufkrpY4SPAJPxDH2jkF3MlqPMaC4+zGMRQC1MD0ff7e/hNu0IQUaSe2geLfh+6JATSB8G+M3OZ1hRgN10p9KU6VE0nnJ0ezKZR6VXRATkr0EBmztq/87cAD+/ZEhd91KXJkMpxzw5jCylN2ZNc7YwJeiFRU146ueLV0GQM5hZyVOCMc07aWZy3AUWRJ9PzSma3ZL7phjHFvybGG2gYYvYnLzlpyMryV/rkSyDH0OEiZhOr/TAN+sR/VZMDTrQFA1ycyZxuF9hKixxLTYtyziZHfD8B9SdCwxzmHfEGn3Npy86DT3T9pfCYP3CTt5UqPMYfXgw7Rub5rGiyS8sw2f9UnngI0+q/dGm5owl5JcVp6h9aqN+7/p7sy1uQRl5oBhJbhxxiBC34wl3eSrmMzo3P+FphO1W3+3khLG9UUGjPAKtzxoqw6rntHlyIfYYyjLkbp+BE7FpFOoNxECXU7g5J8iuMkXLngc9JOJkQ5qpP/4zjrRWa4Ws8jpcyUP2FjGwur9xjp/fm1Df/ggQCKoM2VaJAFMinzg4XmfKiFN/Iri7jV/4c5+5dcfQ+LPpyuW4KlOi7srz/cBEZX1uTHT882eFgAjpZVM0/MyhwlvBFcgiHZ/xAnVVT/0ebwuTztYC3LL9aNawSwJQvzHqcq3G07OSVSk2IEiLYSx/KAeiwkSWiz/whESk72WEJ1yrnic/nqi39eqnQrsdCT0ZIqV1CeFyz5Bfs+m6IBnXQVhE0QCszxo437kKzGsJ8cUg9froYhBnq3Yl4wKeVBncbbGooVcE0RF40H18p6X8Jz+zM6hTNH/v7eU8PFp4Em44dcxVBOEB82y/3xnP9FZ8oe/bqf/7r195aLlf+kJJ0UDQk9tH91hkbIHgChC3nhrQ1W9C4lRsd5UhbzFTPOCfHT557FrqQodGV0hetS2EaB8goaheXzMKeEwlkIIUkYuGKe1i92iHeI4cx22BNnZDpwJt+G4uzdSya97dJHmkSVqitZ7klGHhMgp86xbI4stLC8685CsorhH51RGFXu5P34yF8XHyTVx7BTghBcvurJNnDX7njjirWoqQD20NhLVbhYgmclDZbUI6tI3K1Kk970Usvk0/zl3QUE30HOck5lnqIh+UVPg1Q9RL76kC8VoE3EIiEpeqvsnBsPcFwSQglrWSL2dWZbRHThYvrk6cihGv1e1fPGmWynGVk0ttp1JX7WCaEd1R3k+qmS9wADM2fVVa+1ghyCXug9l7Wlc645clmV6axwTv2thv2p5++S1VPGm/j9jU2i3X5uHC88tUEUBJlZyXBZghXWiESgsWpTuD2dTI2P19x83DL4dSebMSH4bRp5cUUHxK9hvYCKmftNEpKTAk1+ewsd0enIeW4XwSj5KfjhmjSSh3/zZrkSvzoM74RF1XrPorSHVJudl+n6+yTZIf/t7MU9+u84rHx72xqyVHtpIekSAgC/8sN3bCXX+icGS6Eoxp47Be+smWoYffqNVyuXgDwk2IU5Ou1pm6Tdw1IGYjbfVZjdtm+uM/r2vDwZPHLDfHFKST+2f6kk+oifF1Lwzd6vmQJ6qCvD5SWkTBedVX304QHVmyQtzKVVewnqZulO8CApA6PppcD2ZRNXBeEix5+gfvBk1yWl+lT8M74j4Hjsrp5Kl1KLny8YVXzm4B9kTwA3XP2EFOLFo9IwCV0WJpKtrpj/3DT/oCQZ5a9fdtz/h5bDeBpKBYLhoGTwS7j/aYcyDYoXZc2ng6Rh7abZ06yG/hUU8kKTc9yQwvOsTS/3CXBK23YWfYiTxGBsNDNxOMf/WzIxEuqQuzmapfbAjlRDw2uinF7tZhCUVU2qFu9aJ3niYHaIP74E7yi2X7y/f7+f5yQSzUPzBiDir5gUSNwJEL6qm8y2r21U3VkaJISiPMz3tx0inaSciA8xWtoMaWFADrIb/Rbl7jxNeNFuOiKpL9jAcm8Paqjb6pWE4829MVlYmhhpipu/PfFNniKQtIY9rGXQYSkgBIbtT85AjzdNtCkOe9cgUKkaZN2tw6cJXAuMuDY060ln1jYTg1LCLtT99Omfr3cmKw///kFiNODgoijADuXs1cn/A1S6eOA6s8QbGK8mCtX1k+EgAY65B15av6y+h04ATz5leQpu2ZzsrPcvIS+S8oN7RFkWbi6tuH1sD1bcTP1AA2t5MEJTE3Upx0kqNBrkziXD7pDvyn201pN8h4wmARYrsKw8DofsT97232tD3Ojp2ROAb3X1EK7SSxb/6X0MwM8VaS6HaAbQ8rnUbDOLhKjIUmT5hcx5KMkYj0rkDCQUESmr0UFaq1+xBZO4ZK3DfGcIqwrfso/wRjOVfwCtQVSLkEHwPcQQ6qMDKHWy3e0nDh+1+xgqqP1vJBOhFcpdRBtfaGpq3c7d0emUPMdLi+gI7D+LZE/TldiASmTaENp1czGn+QvF74x096oQsqGeZy0HWek+ETf9pJM4fZAvFRRYLPbU6wEf/3/IKqlB/and77Kg6r7QF/fYPziYlwKZNK/KES1YBMiuGXDA2FsNDA/0Ri94Y61vvywOLBtWHdGrpbT2aW5p4E2q+8lB4BkIa5wrgAAAA"></span><b>WinRAR</b><span>电脑</span></a>
-      <a id="tool-RAR" class="pill hot" href="https://pan.baidu.com/s/1HyfLA_9uu0fREYoI6eYqFg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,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"></span><b>RAR</b><span>手机</span></a>
       <a id="tool-自动解压工具" class="pill" href="https://pan.baidu.com/s/1o6-7b_d1TEc7kPjVpP24Yw?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9"/><path d="M2 9h20"/><path d="M12 4v7"/><path d="M9.5 8.5 12 11l2.5-2.5"/></svg></span><b>自动解压工具</b><span>无需设置</span></a>
       <a id="tool-自动解压工具-通用" class="pill" href="https://pan.baidu.com/s/1QvV97b4z0JeXe_pQeZVVPg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9"/><path d="M2 9h20"/><path d="M12 4v7"/><path d="M9.5 8.5 12 11l2.5-2.5"/></svg></span><b>自动解压工具</b><span>通用</span></a>
-      <a id="tool-解压专家" class="pill" href="https://pan.baidu.com/s/1b3risHYxV_E4OZDuDyOeJQ?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,UklGRjQEAABXRUJQVlA4WAoAAAAQAAAARwAARwAAQUxQSBIAAAABUJC2AVP/pifiRkRid90L7A5WUDgg/AMAABAXAJ0BKkgASAA+MRKHQqIhDM3fZhABglkANGvzyq/of3ryYuqr6gPtV9SLpc+Zj9Tf2c94D0I+gB/Zf7x1hvoAfrt6Vf7l/CD+1/7Qe0Fmnf8z/CDwI47w/C/OcLfpG8jGQlfSP83xgaTWZD9M3ut+kFHXXFmxwWwvdv3/tLh/WPxjMwg8Lubft7QtGEvxr4zMb6P6nuWSV5BMbdlJHTtm5cYOk48gXxmkQ3oO41Z62JW2ufTltCh+fKRDjYYgTAAA/pwf///L6tJUJIad9+seHEfpYwmkDGxSJEdzb9L4K/alpVgmBG56YEUH+P61155o7/ZtkI5CMqCF4/ioT1RuEtHSkPHgxfxVshDBoTzQrq3n7g8fSPvsnsgUfxnGGHOXjFvSpLhKmXy+1LLZWyAaIUncY+fOMyuKNTfTL7CRnfb4pptIC5RUk3OZdbob6X7MzVRv90z91ZA2vWyOyzNYb/OezLxWQjL5WD+hngHkKRg1MhcVcySCAAuebV51u26Fgrdg8w7FCijHn2g6zZ/rLPPBhrKGl3+JWYMf/w/UYgtn2f/nzKWwJb1RBVZVr60ToNE8SFeDj/2AnFX1VH89h0GSPNuikI6mjMVQk2gk99IIi5PCRt6eYBsX+35b8GRSEXw+tqAREmZa5iOMpM1xTWSeihBZ+uFA7orojPUncMNYkdTZw2hbKo5hDZBSPbGOdtrYX/9xCAuflf3xiH/KhMjI0G/y7lWxapFUJlse2C1X2duL4w9wpg35PX/8/uk8+hWdyJvfA5qfxyj4JdrarjqgXhNHtiG2CvJp/tYBZ9o8oqJ2f6wKLMasiJOo7+WV5biU2ZRddNH8Mi+gsLpMIszwL+3ehsYxIdFxz7zrHc+aYIUBvMOveBp6rBVpk7lsIdJaf/lcX92X3EfwyZQ+x/f47P5eFnxUjngpHPAu3y/5uz2PvtGoUB5jJmQLhUpUP9R/za/RzZtgHf5SD0sFK8A6nFvfbcgbsrOB5FZoScLWaUyi5z7c9+z+w9Vn+N5H77KoIA8aHjr+PBcQMHTZ7QnnjP+C1d+aEd+HXx4ad/wLd7+cp7yb4HjIxwTlIK6W0/wCz4J3s3fk1kQ0wNCUOKB0N32WvdfGKnIjjA+xDl5pwpS4ceom/3vtPH3un3n4yH7+FczP/kr1UIuWt8FvdT6kawByHl/46xL1uHO7WxBPOCssYyq153Zv1pMZT8xAzLWqoIUzPL+MM7PlyguW/Y5IU9qZH5nPsqiCkrOqqvKJ08GnJ+nlZoO9yjqv3qmtmNgsn3glQt8zLfBM1eHAbb+QxR/5CfalwUb/3al8fDfwEqZ/ay/9YCaVnMq7OgZqqUp/90cAAAAAAA=="></span><b>解压专家</b><span>安卓</span></a>
-      <a id="tool-ZArchiverPro" class="pill" href="https://pan.baidu.com/s/1Khcpamh93AVuGLWDqfuDMQ?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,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"></span><b>ZArchiver Pro</b><span>安卓</span></a>
-      <a id="tool-lz4解压工具" class="pill" href="https://pan.baidu.com/s/13Bs3RyYl5df2AKwCwMejzg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9"/><path d="M2 9h20"/><path d="M12 4v7"/><path d="M9.5 8.5 12 11l2.5-2.5"/></svg></span><b>lz4 解压工具</b><span>.lz4</span></a>
-      <a id="tool-enc解压工具" class="pill" href="https://pan.baidu.com/s/1JxWiph5imY8Z-3kEM-9ORg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10.5V8a5.5 5.5 0 0 1 10.9-1"/><rect x="3.5" y="10.5" width="17" height="10.5" rx="2.5"/><circle cx="12" cy="15.6" r="1.4"/><path d="M12 17v1.6"/></svg></span><b>enc 解压工具</b><span>.enc</span></a>
       <a id="tool-一键改后缀" class="pill" href="https://pan.baidu.com/s/1dBPgAiNgFyi9ocmUq5fH3A?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><b>一键改后缀</b><span>图片转 zip</span></a>
       <a id="tool-7-Zip" class="pill" href="https://pan.baidu.com/s/1oBYkgLj6tUYUn2m6lTYklA?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M4 6.5 6 4h12l2 2.5"/><path d="M12 10v3.5"/><path d="M12 16.2v.6"/></svg></span><b>7-Zip</b><span>.tif / .7z</span></a>
     </div>
 
-    <p class="gt" id="g-sim">模拟器</p>
+    <p class="tg">解压 · 手机</p>
+    <div class="pills">
+      <a id="tool-RAR" class="pill hot" href="https://pan.baidu.com/s/1HyfLA_9uu0fREYoI6eYqFg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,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"></span><b>RAR</b><span>手机</span></a>
+      <a id="tool-解压专家" class="pill" href="https://pan.baidu.com/s/1b3risHYxV_E4OZDuDyOeJQ?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,UklGRjQEAABXRUJQVlA4WAoAAAAQAAAARwAARwAAQUxQSBIAAAABUJC2AVP/pifiRkRid90L7A5WUDgg/AMAABAXAJ0BKkgASAA+MRKHQqIhDM3fZhABglkANGvzyq/of3ryYuqr6gPtV9SLpc+Zj9Tf2c94D0I+gB/Zf7x1hvoAfrt6Vf7l/CD+1/7Qe0Fmnf8z/CDwI47w/C/OcLfpG8jGQlfSP83xgaTWZD9M3ut+kFHXXFmxwWwvdv3/tLh/WPxjMwg8Lubft7QtGEvxr4zMb6P6nuWSV5BMbdlJHTtm5cYOk48gXxmkQ3oO41Z62JW2ufTltCh+fKRDjYYgTAAA/pwf///L6tJUJIad9+seHEfpYwmkDGxSJEdzb9L4K/alpVgmBG56YEUH+P61155o7/ZtkI5CMqCF4/ioT1RuEtHSkPHgxfxVshDBoTzQrq3n7g8fSPvsnsgUfxnGGHOXjFvSpLhKmXy+1LLZWyAaIUncY+fOMyuKNTfTL7CRnfb4pptIC5RUk3OZdbob6X7MzVRv90z91ZA2vWyOyzNYb/OezLxWQjL5WD+hngHkKRg1MhcVcySCAAuebV51u26Fgrdg8w7FCijHn2g6zZ/rLPPBhrKGl3+JWYMf/w/UYgtn2f/nzKWwJb1RBVZVr60ToNE8SFeDj/2AnFX1VH89h0GSPNuikI6mjMVQk2gk99IIi5PCRt6eYBsX+35b8GRSEXw+tqAREmZa5iOMpM1xTWSeihBZ+uFA7orojPUncMNYkdTZw2hbKo5hDZBSPbGOdtrYX/9xCAuflf3xiH/KhMjI0G/y7lWxapFUJlse2C1X2duL4w9wpg35PX/8/uk8+hWdyJvfA5qfxyj4JdrarjqgXhNHtiG2CvJp/tYBZ9o8oqJ2f6wKLMasiJOo7+WV5biU2ZRddNH8Mi+gsLpMIszwL+3ehsYxIdFxz7zrHc+aYIUBvMOveBp6rBVpk7lsIdJaf/lcX92X3EfwyZQ+x/f47P5eFnxUjngpHPAu3y/5uz2PvtGoUB5jJmQLhUpUP9R/za/RzZtgHf5SD0sFK8A6nFvfbcgbsrOB5FZoScLWaUyi5z7c9+z+w9Vn+N5H77KoIA8aHjr+PBcQMHTZ7QnnjP+C1d+aEd+HXx4ad/wLd7+cp7yb4HjIxwTlIK6W0/wCz4J3s3fk1kQ0wNCUOKB0N32WvdfGKnIjjA+xDl5pwpS4ceom/3vtPH3un3n4yH7+FczP/kr1UIuWt8FvdT6kawByHl/46xL1uHO7WxBPOCssYyq153Zv1pMZT8xAzLWqoIUzPL+MM7PlyguW/Y5IU9qZH5nPsqiCkrOqqvKJ08GnJ+nlZoO9yjqv3qmtmNgsn3glQt8zLfBM1eHAbb+QxR/5CfalwUb/3al8fDfwEqZ/ay/9YCaVnMq7OgZqqUp/90cAAAAAAA=="></span><b>解压专家</b><span>安卓</span></a>
+      <a id="tool-ZArchiverPro" class="pill" href="https://pan.baidu.com/s/1Khcpamh93AVuGLWDqfuDMQ?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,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"></span><b>ZArchiver Pro</b><span>安卓</span></a>
+    </div>
+
+    <p class="tg">专用格式</p>
+    <div class="pills">
+      <a id="tool-lz4解压工具" class="pill" href="https://pan.baidu.com/s/13Bs3RyYl5df2AKwCwMejzg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9"/><path d="M2 9h20"/><path d="M12 4v7"/><path d="M9.5 8.5 12 11l2.5-2.5"/></svg></span><b>lz4 解压工具</b><span>.lz4</span></a>
+      <a id="tool-enc解压工具" class="pill" href="https://pan.baidu.com/s/1JxWiph5imY8Z-3kEM-9ORg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 10.5V8a5.5 5.5 0 0 1 10.9-1"/><rect x="3.5" y="10.5" width="17" height="10.5" rx="2.5"/><circle cx="12" cy="15.6" r="1.4"/><path d="M12 17v1.6"/></svg></span><b>enc 解压工具</b><span>.enc</span></a>
+    </div>
+
+    <p class="tg" id="g-sim">模拟器</p>
     <div class="pills">
       <a id="tool-joi" class="pill" href="https://pan.baidu.com/s/1yTkJMf6sCaC_SN-L2Shtbg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,UklGRiAFAABXRUJQVlA4IBQFAAAQGgCdASpIAEgAPjEUiEKiISEVzjZ8IAMEs4BmZxBu6vtKZseb+odGp499fMmQ9g/J78sOcHae/sv5P/lJxhOTP779snCweqX+bf5n8suYGoAfyX+p/5n7pPhq/t/73+Q/to/Kf7v/xf8V8A38i/nn+h/NX9//qZ6kv9gE6gb2OR2tf8GGjvA+s9Bn8FBG5/01PLM1vcaI5r5+N0goCvm7Wt50hA+Y0EOK5Zdzi/WCf7QHAVyvJdKyEyKEkcMBAUghEg2n4mZBCzBpUgU+zk4BdY8M/DCsIxQAAP7+q576P+LPgkEj0MEIODrE5K+BKGfLVV4Kbz6vqIEzn80qhBflC1vMWvIBtOhxHsOvyjdrAmFUt8emevnpdnhDi4f5TS/nE/E4koDVj491MXLjNwHgVkX81Q9Uq/+XwdAr+fkecl/yzflKqGiT34FvU4uSkRZQ37xaBHkHI6hFlK6LkTv/mtDS6zrTvCr+PvOx9wD0xrKpmPmGJc2cHJFb+bZGg/J/KcPqgxxZKr8fzRR7rtZG572RSJwOIdjSCicdiqh6u/fpBgia6YQfamGkESEALLErnS+tNMXDavJLEg/wPHSo+7lb57wn9T6KRbh+daQBf/+ldkrH4lURKwldtXlsRqyUUnAC3Qf+/DDo+jZpqBjDR8mCP2E+6EooCsBgi8MAzI9YP3eR9fx8RcMJMFi7fu8hif63Pu6X7FX8IirWUl2qgKRNRZmXCNJUqJOOa0cVnaRrTjPvVvRCP74rGv55o7/yRe+C2DHX9/bY4/XcriPo7WIhUWS7x69n2NRR4wojUjwZ2j+3GPsVR1R8teewzhhSMbHQmrUH0Tuc4k235iFkoTDQY2UsO7H3TWTURxTnEZB0iS+xdwt1FqyK2Nd0W1N4Vc/z+2P9EaR26vH6k+Te3Wd4ouslFDhr+E9Tg67EkzTkcB29el0z7fnrgDE/H/4xFhe/1rU8G+Ov/RIJQVsgWmkdV+a7P7Ti6TZWa64UImCw3+ZFOsSI4MiW1BtLw1NcPKJ78j3flC5c4xA2QsHS7RlAO6/YHurxvIkXIilJ110zPnWtbvmlq4xfjK/xIOx66UnOAEN2avduOHk7LBBKCNCL+K/jX1nJLQgXp8IXX9AYqhtOKptQzdd4dOGzqoSYT8tb1+2d4PUwZhYaArFehv+mwGH55t/WVIvnt+J3APSG+DHEj/qd4odhflWUtqCz/4cT8AYposJGU4AvCUJJ0Q6jt2cFWCNVHHURmCmI1xTcg54UCBxLC/MbczK3htvb68x2XZ2t4YFD0bl1Vv5/hZ6KXVkdFSnKHw0uMA4nLDG8hbnryNubH/z+/W6IHynmmmngcJhdPQsCWtBMjq0neRm6UO/o3PJZYhRwaWGa1wJa1bl+4kE8dwkrPkcreI2xp0jXUk3yzMWqxe44caFv+N8rAELDm1aM2vv2mOeNfGC1WkGDJKVpZZA78KWqW+ewSHm8u6/R4tO7a82FTg8+XbsRy6PxwGNLs8cE1Kd+i7DLPXW0UtGPohiqODzyEbRkOlW0zRDjukPMUoyBVeD9etV5UhvsB4Znj3bdxg/D9LHwgZlzpIzRLQC49UbFt7sIkYbd8VRAjuPvF6X6IdkG+YqQQnYtAxnSSKS+C6jW4aQN09LcDf7s1pI4DMJUiGrcdsZGAn4EPd36nlN4weEKLISx/X+5zNw4LA6Y9a324Gk4wFmU+rZtz/QcNCHDO5wAAAAA"></span><b>joi</b><span>RPG 常用</span></a>
       <a id="tool-RPGMPlugin" class="pill" href="https://pan.baidu.com/s/1WyuHlcWBArFrZURU2jdy3g?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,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"></span><b>RPGMPlugin</b><span>RPG Maker</span></a>
@@ -520,8 +622,7 @@ section:nth-of-type(n+4){animation-delay:120ms}
       <a id="tool-mtool" class="pill" href="https://pan.baidu.com/s/10E3u4MipRvSNh5JD3N1VjQ?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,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"></span><b>mtool</b><span>模拟/翻译</span></a>
       <a id="tool-rpg三件套" class="pill" href="https://pan.baidu.com/s/1mcs0sMEv1vmAbfwUqnmkFw?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="4"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".9"/><circle cx="18.4" cy="13" r=".9"/></svg></span><b>rpg 三件套</b><span>RTP 提示修复</span></a>
     </div>
-
-    <p class="gt" id="g-simtut">模拟器视频教程</p>
+    <p class="tg sub" id="g-simtut">附：模拟器视频教程</p>
     <div class="pills">
       <a id="tool-KRKR安卓" class="pill" href="https://www.bilibili.com/video/BV1wAhQeQEaG/" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10.4 9.6 4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none"/></svg></span><b>KRKR 模拟器</b><span>安卓</span></a>
       <a id="tool-KRKR苹果" class="pill" href="https://www.bilibili.com/video/BV1fq4y1b7bD/" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10.4 9.6 4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none"/></svg></span><b>KRKR 模拟器</b><span>苹果</span></a>
@@ -530,14 +631,14 @@ section:nth-of-type(n+4){animation-delay:120ms}
       <a id="tool-Ty安卓" class="pill" href="https://www.bilibili.com/video/BV1Ht421N79E/" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10.4 9.6 4.4 2.4-4.4 2.4z" fill="currentColor" stroke="none"/></svg></span><b>Ty 模拟器</b><span>安卓</span></a>
     </div>
 
-    <p class="gt" id="g-cn">汉化与改数据</p>
+    <p class="tg">汉化与改数据</p>
     <div class="pills">
       <a id="tool-游戏一键汉化" class="pill" href="https://pan.baidu.com/s/1LhhjIJ6-JO1Klxuaegi61A?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8M7 6v1.5c0 3-1.6 5.6-4 7"/><path d="M5 12c1.6 2.4 3.7 3.9 6 4.5"/><path d="M13 20l4-10 4 10"/><path d="M14.6 16.6h4.8"/></svg></span><b>游戏一键汉化</b></a>
       <a id="tool-万能改游戏数据" class="pill" href="https://pan.baidu.com/s/1Cv58OXxnyLTXKLN1jmLV9A?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4L15 12l-3-3 2.7-2.7Z"/></svg></span><b>万能改游戏数据</b></a>
       <a id="tool-一键汉化改数据" class="pill" href="https://pan.baidu.com/s/19JtI7UrVsgoEilecvsOUQw?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h8M7 6v1.5c0 3-1.6 5.6-4 7"/><path d="M5 12c1.6 2.4 3.7 3.9 6 4.5"/><path d="M13 20l4-10 4 10"/><path d="M14.6 16.6h4.8"/></svg></span><b>一键汉化+改数据</b><span>PC / 安卓</span></a>
     </div>
 
-    <p class="gt" id="g-rt">运行库与转区</p>
+    <p class="tg">运行库与转区</p>
     <div class="pills">
       <a id="tool-转区工具" class="pill" href="https://pan.baidu.com/s/1Us1Dcfj8oUCV8EsV79Z-Hw?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9s1.4-6.4 3.9-9Z"/></svg></span><b>转区工具</b><span>日文游戏</span></a>
       <a id="tool-VCx64" class="pill" href="https://pan.baidu.com/s/1gUNpaVAkj3_JFs3ow8YY7g?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><b>VC++ x64</b><span>缺 dll</span></a>
@@ -545,7 +646,7 @@ section:nth-of-type(n+4){animation-delay:120ms}
       <a id="tool-DirectX" class="pill" href="https://pan.baidu.com/s/1PtPWrCKZOw7In5s2qRj2Og?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,UklGRqIDAABXRUJQVlA4WAoAAAAQAAAARwAARwAAQUxQSBcAAAABUNw2krL9N818T4yICQATV4b499+WBwBWUDggZAMAAHAVAJ0BKkgASAA+MRiJQ6IhoRH9VUQgAwS0gAnon6jz0/dH1vyXf2n8kfyd1DX9E/HzLEflP9i/J38gOQ76DP4x/U/yO9QD+geINQA/if8u/y32x/CT/W/2L8gPZ38tf3v3Av4v/L/73/b/3L/x///+oD2Jfqr7I/63EoJDNlHvpSlgOIeLorKkOyNZuDVzH3f5iX8/juWMHDXOfSyJxT9rwjHoUThju4LcTslRLtmtnukPwAD+/t14W0E6qrVomwA2HTuWuAuPVBpFWKrGsYwWvMgatR8XvgExvt2NRoir0YTGBfn+uxLQjP60+96zmnE5ezBoJhPsYBNQgm1If+uX+wvZPgaoCGVrNdy9ZZmZisX6dr4xFkp+vlv8Fdk24dO7MNDwUWkQLmC0UdQJEC+4Eszvi83u2d4JHEkcQdNw1Yq2z/0rTmhMKn6jWX0fJ9jZ9ps7j0tgyMEGvnyXseFN8mVTvBkJQhzHzwbnmlttbpneCGuuAfZvhKfujboHWKfZQWcwemG61/ZTc89PamvN1oNkbMv3z5Dq+U69mV/QEyROi0/ehcKetc1TatXaCgCiX7B7eDwEEZdPLL5YXyrSWbj/iLZy/PIhT6LapT0R12VzYFt+wSMZA35ZZAoTYq1zzEMt9iLhZpTk/0VlvGSqvVARJNr4rufTbJu79LX/0P2wnM2UufvwIwm3MKY2uqptbbEFkQ275ml+g/SctQq8MN5sbq/eMHLfOGbyKs7W9YK8NhJdejiEUaQaKD79j9FxtsiRGELXiM+ouosGqTg/nZ1hVXEdnlJNr2FlH8+sqX5Qm6MofYKrK/sxI0b1qH4oi6//M0pfyZUX02pr6WpAPj9oZyTOBy9MGfQaGMJPjo7/AeeJ7uz7qlS2/mOfx9u/mFaL08E1sOarX/0o6oXiWb/ygSrKFu5QDQDb4fW08bLgiix/jhTVLYaAoAg95Gdz9suSATmQdZL//IldWsVtyscA9z+v6Bkvs4Bw7g2Yz9Hg5RmEdWPnFFuCb0L1nZZgewPCnJ2rzQ9/fh5pri/7lnCpP66+Vxq4bUOoj/AnkiPz/UzEII9UWZifPlVwURMY83fOVjHTBv8Tz3FRRklBmxSlw7ovDmexMFwD4KON+0CUoA9+rGcBah0f1wVgAAAAAAA="></span><b>DirectX</b><span>老游戏</span></a>
     </div>
 
-    <p class="gt" id="g-dl">下载器</p>
+    <p class="tg">下载器</p>
     <div class="pills">
       <a id="tool-Motrix" class="pill" href="https://pan.baidu.com/s/1umP-IOEnv0iHe4_jHx0LXg?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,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"></span><b>Motrix</b><span>电脑</span></a>
       <a id="tool-IDM" class="pill" href="https://pan.baidu.com/s/1jFcExKBNcX_XmwIYj769AA?pwd=839m" target="_blank" rel="noreferrer"><span class="icw"><img class="ic" alt="" src="data:image/webp;base64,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"></span><b>IDM</b><span>电脑</span></a>
@@ -555,23 +656,10 @@ section:nth-of-type(n+4){animation-delay:120ms}
   </div>
 </section>
 
-<section id="vtut">
-  <div class="head"><span class="badge">视频</span><h2>视频教程</h2></div>
-  <div class="card">
-    <p style="margin:0 0 6px;font-size:13.5px;color:var(--ink3)">都是网盘里的视频，点「观看教程」直接看，不用下载。</p>
-    <ul>
-      <li>enc 加密文件怎么解 <a class="l" href="https://pan.baidu.com/s/110tpRMTwfv1u93LA61H1AA?pwd=839m" target="_blank" rel="noreferrer">观看教程</a><a class="l" href="#tool-enc解压工具">enc解压工具</a></li>
-      <li>lz4 文件怎么解 <a class="l" href="https://pan.baidu.com/s/1vKTQt2fMe10Ee0Vhp9grHA?pwd=839m" target="_blank" rel="noreferrer">观看教程</a><a class="l" href="#tool-lz4解压工具">lz4解压工具</a></li>
-      <li>7z 文件怎么解 <a class="l" href="https://pan.baidu.com/s/1U_xoMHoYYkwDV6VLIImzuA?pwd=839m" target="_blank" rel="noreferrer">观看教程</a></li>
-      <li>mp4 视频包怎么解 <a class="l" href="https://pan.baidu.com/s/1fLJ_RRBdgkij-QBVZEl1Tw?pwd=839m" target="_blank" rel="noreferrer">观看教程</a></li>
-      <li>「学习资料」那种视频包怎么解 <a class="l" href="https://pan.baidu.com/s/1kSLEtxp0a6J-um3uu9jLaw?pwd=839m" target="_blank" rel="noreferrer">观看教程</a></li>
-      <li>jpg / png 图片包怎么改成压缩包 <a class="l" href="https://pan.baidu.com/s/1E-hjKVJKwHUap40k-SnBOg?pwd=839m" target="_blank" rel="noreferrer">观看教程</a></li>
-      <li>分卷压缩包怎么解 <a class="l" href="https://pan.baidu.com/s/1CJyejoWkMRAvVzXKnoVdKA?pwd=839m" target="_blank" rel="noreferrer">观看教程</a></li>
-    </ul>
-  </div>
-</section>
-
-<footer><b>还是不明白？</b>去<a href="qzt.html">求助帖</a>留言，写清三件事：卡在哪一步、有没有提示什么、你用的是手机还是电脑。</footer>
+<footer>
+  <p><b>如果看完还是不明白</b>，可以去<a href="qzt.html">求助帖</a>留言，说清 3 件事：卡在哪一步？有没有提示什么？你用的是手机还是电脑？或者有更多问题也可以提出。</p>
+  <p class="law">资源来自网络，仅供个人学习交流，请在下载后 <b>24 小时内删除</b>；禁止转载到社交、直播、视频类平台，禁止直接搬运原始文件，转载需重新压制，严禁商用。发现侵权内容可邮件联系 <b>Tsinhos@qq.com</b>，核实后会及时删除。</p>
+</footer>
 
 </div>
 
@@ -579,7 +667,7 @@ section:nth-of-type(n+4){animation-delay:120ms}
 <script src="assets/js/smooth.js?v=a53dfb02"></script>
 
 <script>
-/* 顶栏实测高度回写 --hdh，给 .gt/.pill 的 scroll-margin-top 用（2026-11-25）。
+/* 顶栏实测高度回写 --hdh，给 .gt/.tg/.pill 的 scroll-margin-top 用（2026-11-25）。
    写死 px 在手机上会算错：顶栏高度随断点、系统字号、能否换行而变。 */
 (function(){
   var root = document.documentElement;
@@ -601,25 +689,64 @@ section:nth-of-type(n+4){animation-delay:120ms}
 </script>
 
 <script>
-var FLASH_MS = 5600;
-function flash(el){
+var FLASH_MS = 3700, _flashTimers = [];
+/* 2026-11-30（站长反馈）：原来点第二个时第一个还在闪，两个动画同时跳。
+   改成独占式——每次触发先清空全场，再只点亮这次的目标 */
+function stopFlash(){
+  _flashTimers.forEach(function(t){ clearTimeout(t); }); _flashTimers = [];
+  var cur = document.querySelectorAll('.flash');
+  for (var i = 0; i < cur.length; i++) cur[i].classList.remove('flash');
+}
+function addFlash(el){
   if(!el) return;
-  el.classList.remove('flash'); void el.offsetWidth;
+  void el.offsetWidth;
   el.classList.add('flash');
-  setTimeout(function(){ el.classList.remove('flash'); }, FLASH_MS);
+  _flashTimers.push(setTimeout(function(){ el.classList.remove('flash'); }, FLASH_MS));
+}
+function flash(el){ stopFlash(); addFlash(el); }
+function flashGroup(nodes){
+  stopFlash();
+  for (var i = 0; i < nodes.length; i++) addFlash(nodes[i]);
+}
+/* 2026-11-30：锚点目标不一定是能闪的元素——空 span 上溯到父级，section 下沉到内容卡，
+   否则「见第 2 步」跳到 section 上时没有任何反馈 */
+function resolveTarget(el){
+  if(el.tagName === 'SPAN' && !(el.textContent || '').trim()) el = el.parentElement || el;
+  if(el.tagName === 'SECTION'){
+    var c = el.querySelector('.card');
+    if(c) return c;
+  }
+  return el;
 }
 document.querySelectorAll('a[href^="#"]').forEach(function(a){
   a.addEventListener('click', function(ev){
-    var el=document.getElementById(a.getAttribute('href').slice(1));
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
     if(!el) return;
     ev.preventDefault();
+    var t0 = el.getBoundingClientRect().top;
     el.scrollIntoView({behavior:'smooth', block:'start'});
-    if(history.replaceState) history.replaceState(null,'','#'+a.getAttribute('href').slice(1));
-    if(el.classList.contains('gt')){
-      flash(el);
-      var pl=el.nextElementSibling;
-      if(pl && pl.classList.contains('pills')) pl.querySelectorAll('.pill').forEach(flash);
-    } else { flash(el); }
+    if(history.replaceState) history.replaceState(null,'','#'+id);
+    /* 2026-11-30：长距离滚动时立刻闪等于"闪给空气看"——先等滚停再点亮；
+       目标已经在视野里的就直接点亮，别让人干等 */
+    var lit = false;
+    function startLight(){
+      if(lit) return; lit = true;
+      /* 分组标题（解压·电脑 / 解压·手机）只点亮它下面那排胶囊，标题本身不闪 */
+      var pl = el.nextElementSibling;
+      if(pl && pl.classList.contains('pills')){
+        flashGroup(pl.querySelectorAll('.pill'));
+      } else { flash(resolveTarget(el)); }
+    }
+    var vh = window.innerHeight || 800;
+    if(t0 > 40 && t0 < vh * 0.55){
+      startLight();
+    } else if('onscrollend' in window){
+      window.addEventListener('scrollend', startLight, {once:true});
+      setTimeout(startLight, 1200);
+    } else {
+      setTimeout(startLight, 340);
+    }
   });
 });
 </script>
