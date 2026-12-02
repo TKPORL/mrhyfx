@@ -267,8 +267,6 @@ function parseGuide(toolIcons) {
   const body = wrap ? wrap.inner : html;
   const blocks = [];
   const h1 = clean((/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(body) || [])[1] || '新手指南');
-  const lead = inline((/<p class="lead"[^>]*>([\s\S]*?)<\/p>/i.exec(body) || [])[1] || '');
-  if (lead) blocks.push({ t: 'p', x: lead });
 
   const hero = firstByClass(body, 'hero');
   if (hero) {
@@ -305,8 +303,15 @@ function parseGuide(toolIcons) {
 
 /** 工具名只留产品名：NDMNeat→NDM、ADMAndroid→ADM、Motrix开源…→Motrix、纯中文原名保留 */
 const PRODUCT_FIXES = { NDMNeat: 'NDM', ADMAndroid: 'ADM' };
+const FULL_FIXES = [
+  [/^rpg三件套/i, 'RPG三件套'],
+  [/^一键汉化 \+ 改数据/, '一键汉化 + 改数据'],
+  [/^一键改后缀工具/, '一键改后缀工具（JPG）'],
+];
 
 function productName(raw) {
+  raw = String(raw || '').trim();
+  for (const [re, v] of FULL_FIXES) if (re.test(raw || '')) return v;
   const m = /^[A-Za-z0-9][A-Za-z0-9 ._+\-]*/.exec(raw || '');
   if (!m) return raw;
   const s = m[0].replace(/[\s._\-]+$/, '').trim();
