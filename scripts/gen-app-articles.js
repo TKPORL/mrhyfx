@@ -141,7 +141,7 @@ function tableBlocks(html) {
 }
 
 /** 通用 HTML 片段 → 块（guide 用） */
-function blocksFromCard(cardHtml) {
+function blocksFromCard(cardHtml, toolIcons) {
   const blocks = [];
   const tokens = [];
   const push = (idx, kind, payload) => tokens.push({ idx, kind, payload });
@@ -189,7 +189,14 @@ function blocksFromCard(cardHtml) {
     const m = re.exec(cardHtml);
     if (!m) break;
     const items = [...m[1].matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
-      .map((x) => ({ name: clean(x[2]), url: decode(x[1]) }))
+      .map((x) => {
+        const name = clean(x[2]);
+        return {
+          name,
+          url: decode(x[1]),
+          icon: matchIcon(name, toolIcons),
+        };
+      })
       .filter((x) => x.name);
     if (items.length) push(m.index, 'pills', { t: 'pills', items });
   }
@@ -206,7 +213,37 @@ function blocksFromCard(cardHtml) {
   return blocks;
 }
 
-function parseGuide() {
+function toolIconMap(tools) {
+  const map = {};
+  for (const b of (tools && tools.blocks) || []) {
+    if (b.t !== 'tools') continue;
+    for (const it of b.items || []) if (it.name && it.icon) map[it.name] = it.icon;
+  }
+  return map;
+}
+
+const normName = (x) =>
+  String(x || '').replace(/[\s·・\-_/／，,。.()（）:：]/g, '').toLowerCase();
+
+function matchIcon(name, icons) {
+  const n = normName(name);
+  if (!n || !icons) return '';
+  let best = '';
+  let len = 0;
+  for (const k of Object.keys(icons)) {
+    const kk = normName(k);
+    if (!icons[k] || !kk) continue;
+    if (n.includes(kk) || kk.includes(n)) {
+      if (kk.length > len) {
+        best = icons[k];
+        len = kk.length;
+      }
+    }
+  }
+  return best;
+}
+
+function parseGuide(toolIcons) {
   const html = fs.readFileSync(path.join(ROOT, 'guide.html'), 'utf8');
   const wrap = elementAt(html, html.indexOf('<div class="wrap"'), 'div');
   const body = wrap ? wrap.inner : html;
@@ -225,7 +262,7 @@ function parseGuide() {
     const title = clean((/<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(head) || [])[1] || '');
     if (title) blocks.push({ t: 'h2', x: title, badge: badge || undefined });
     const card = firstByClass(sec, 'card');
-    if (card) blocks.push(...blocksFromCard(card));
+    if (card) blocks.push(...blocksFromCard(card, toolIcons));
   }
   return { title: h1 || '新手指南', blocks };
 }
@@ -320,11 +357,21 @@ function parseDownload() {
 }
 
 function main() {
+  const tools = parseTools();
+  const toolIcons = toolIconMap(tools);
+  const guide = parseGuide(toolIcons);
+  guide.blocks.forEach((b) => {
+    if (b.t === 'pills') {
+      b.items.forEach((it) => {
+        if (!it.icon) it.icon = matchIcon(it.name, toolIcons);
+      });
+    }
+  });
   const data = {
     v: 1,
     articles: {
-      guide: parseGuide(),
-      tools: parseTools(),
+      guide,
+      tools,
       download: parseDownload(),
     },
   };
