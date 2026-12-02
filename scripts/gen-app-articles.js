@@ -191,12 +191,12 @@ function blocksFromCard(cardHtml, toolIcons) {
     if (!m) break;
     const items = [...m[1].matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
       .map((x) => {
-        const name = clean(x[2]);
-        return {
-          name,
-          url: decode(x[1]),
-          icon: matchIcon(name, toolIcons),
-        };
+        const bm = /<b[^>]*>([\s\S]*?)<\/b>/i.exec(x[2]);
+        const name = bm ? clean(bm[1]) : clean(x[2]);
+        const icon = saveIcon(
+          (/<img[^>]*src="(data:image\/[^"]+)"/i.exec(x[2]) || [])[1] || ''
+        );
+        return { name, url: decode(x[1]), icon };
       })
       .filter((x) => x.name);
     if (items.length) push(m.index, 'pills', { t: 'pills', items });
@@ -315,7 +315,7 @@ function parseTools() {
     while ((im = itemRe.exec(listHtml))) {
       const el = elementAt(listHtml, im.index, 'div');
       if (!el) continue;
-      const name = clean(firstByClass(el.inner, 'tool-name'));
+      const name = clean(firstByClass(el.inner, 'tool-name')).replace(/另一个名字叫[\s\S]*$/, '').trim();
       const icon = saveIcon(
         (/<img\b[^>]*src="(data:image\/[^"]+)"/i.exec(el.inner) || [])[1] || ''
       );
