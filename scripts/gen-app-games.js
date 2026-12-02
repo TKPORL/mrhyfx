@@ -61,9 +61,16 @@ function parseBlock(block, file, seq) {
   const platform = strip(platM ? platM[1] : '');
 
   const links = [];
-  const re = /<a[^>]+class="[^"]*mrhx-btn[^"]*"[^>]*href="([^"]+)"/g;
+  const re = /<a[^>]+class="[^"]*mrhx-btn[^"]*"[^>]*>([\s\S]*?)<\/a>/g;
   let m;
-  while ((m = re.exec(block))) if (m[1] && !/^javascript:/i.test(m[1])) links.push(m[1]);
+  while ((m = re.exec(block))) {
+    const tag = m[0];
+    const href = (/href="([^"]+)"/.exec(tag) || [])[1] || '';
+    if (!href || /^javascript:/i.test(href)) continue;
+    const type = (/data-type="([^"]*)"/.exec(tag) || [])[1] || '';
+    const label = strip(m[1]) || '下载';
+    links.push({ label, url: href, type });
+  }
 
   const noteM = /<div class="note mm-editor"[^>]*>([\s\S]*?)<\/div>/.exec(block);
   const note = strip(noteM ? noteM[1] : '');
@@ -95,8 +102,9 @@ function parseBlock(block, file, seq) {
     size,
     tags: [...new Set(tags)].slice(0, 6),
     intro: (note || title).slice(0, 1200),
-    linkPc: links[0] || '',
-    linkMobile: links[1] || links[0] || '',
+    linkPc: links[0] ? links[0].url : '',
+    linkMobile: links[1] ? links[1].url : (links[0] ? links[0].url : ''),
+    links,
     code,
     shots,
     source: file === 'qzt.html' ? 'qzt' : 'post',
@@ -191,7 +199,7 @@ async function main() {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir);
   const byPage = {};
   for (const g of games) (byPage[g.page] = byPage[g.page] || []).push({
-    id: g.id, intro: g.intro, code: g.code, linkPc: g.linkPc, linkMobile: g.linkMobile, shots: g.shots,
+    id: g.id, intro: g.intro, code: g.code, linkPc: g.linkPc, linkMobile: g.linkMobile, links: g.links, shots: g.shots,
   });
   for (const page of Object.keys(byPage)) {
     fs.writeFileSync(path.join(dir, page + '.json'), JSON.stringify(byPage[page]) + '\n');

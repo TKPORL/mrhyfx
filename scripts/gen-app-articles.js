@@ -5,8 +5,23 @@
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..');
+
+/** 把内联 base64 图标落成文件，返回站点相对路径；失败返回空串 */
+function saveIcon(dataUri) {
+  const m = /^data:image\/(webp|png|jpeg|jpg);base64,(.+)$/i.exec(String(dataUri || ''));
+  if (!m) return '';
+  const ext = m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+  const buf = Buffer.from(m[2], 'base64');
+  const name = crypto.createHash('md5').update(buf).digest('hex').slice(0, 12) + '.' + ext;
+  const dir = path.join(ROOT, 'assets', 'tool-icons');
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  const fp = path.join(dir, name);
+  if (!fs.existsSync(fp)) fs.writeFileSync(fp, buf);
+  return 'assets/tool-icons/' + name;
+}
 
 function decode(s) {
   return String(s)
@@ -40,7 +55,9 @@ function inline(html) {
     .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<svg[\s\S]*?<\/svg>/gi, '')
     .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi,
-      (m, href, text) => `[${clean(text)}](${decode(href)})`)
+      (m, href, text) => href.startsWith('#')
+        ? clean(text)
+        : `[${clean(text)}](${decode(href)})`)
     .replace(/<(b|strong)[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, text) => `**${clean(text)}**`)
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, '');
@@ -131,10 +148,18 @@ function blocksFromCard(cardHtml) {
 
   let re;
   re = /<p\s+class="gt"[^>]*>([\s\S]*?)<\/p>/gi;
-  while ((re.lastIndex > 0 || true)) {
+  while (true) {
     const m = re.exec(cardHtml);
     if (!m) break;
     push(m.index, 'h3', { t: 'h3', x: inline(m[1]) });
+  }
+  // 工具区的小分组标签（解压工具 / 模拟器 / 运行库…）
+  re = /<p\s+class="tg"[^>]*>([\s\S]*?)<\/p>/gi;
+  while ((re.lastIndex = re.lastIndex) || true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    const x = inline(m[1]);
+    if (x) push(m.index, 'h3', { t: 'h3', x });
   }
   re = /<p\s+class="(?:tip|note)"[^>]*>([\s\S]*?)<\/p>/gi;
   while (true) {
@@ -229,8 +254,26 @@ function parseTools() {
       const el = elementAt(listHtml, im.index, 'div');
       if (!el) continue;
       const name = clean(firstByClass(el.inner, 'tool-name'));
-      const href = attr((/<a\b[^>]*class="tool-dl[^"]*"[^>]*>/i.exec(el.inner) || [])[0] || '', 'href');
-      if (name) items.push({ name, url: href });
+      const icon = saveIcon(
+        (/<img\b[^>]*src="(data:image\/[^"]+)"/i.exec(el.inner) || [])[1] || ''
+      );
+      const btns = [];
+      const btnRe = /<a\b[^>]*class="tool-dl([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi;
+      let bm;
+      while ((bm = btnRe.exec(el.inner))) {
+        const href = attr(bm[0], 'href');
+        const label = clean(bm[2]);
+        if (!label) continue;
+        btns.push({
+          label,
+          url: href,
+          kind: /dead/.test(bm[1]) ? 'dead' : (/alt/.test(bm[1]) ? 'alt' : 'main'),
+        });
+      }
+      if (name) {
+        const first = btns.find((x) => x.kind !== 'dead' && x.url);
+        items.push({ name, icon, url: first ? first.url : '', btns });
+      }
     }
     if (items.length) blocks.push({ t: 'tools', items });
   }
@@ -261,9 +304,13 @@ function parseDownload() {
     const name = clean(firstByClass(el.inner, 'np-name'));
     const speed = clean(firstByClass(el.inner, 'np-speed'));
     const go = clean(firstByClass(el.inner, 'np-go'));
+    const icon = saveIcon(
+      (/<img\b[^>]*src="(data:image\/[^"]+)"/i.exec(el.inner) || [])[1] || ''
+    );
     if (!name) continue;
     items.push({
       name,
+      icon,
       url: links[tut] || '',
       desc: [speed, go].filter(Boolean).join(' · '),
     });
