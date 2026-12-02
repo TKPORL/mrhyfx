@@ -202,6 +202,17 @@ function blocksFromCard(cardHtml, toolIcons) {
     if (items.length) push(m.index, 'pills', { t: 'pills', items });
   }
   tableBlocks(cardHtml).forEach((tb) => push(cardHtml.indexOf('<table'), 'table', tb));
+  // 示意图：.fig 里的内联 SVG（APP 用 flutter_svg 原样渲染）
+  const figRe = /<div\s+class="fig"[^>]*>/gi;
+  let fm;
+  while ((fm = figRe.exec(cardHtml))) {
+    const el = elementAt(cardHtml, fm.index, 'div');
+    if (!el) continue;
+    const svg = (/<svg[\s\S]*?<\/svg>/i.exec(el.inner) || [])[0] || '';
+    if (!svg) continue;
+    const cap = clean((/<p class="cap"[^>]*>([\s\S]*?)<\/p>/i.exec(el.inner) || [])[1] || '');
+    push(fm.index, 'svg', { t: 'svg', x: svg, cap });
+  }
   re = /<img\b[^>]*src="(assets\/[^"]+)"[^>]*>/gi;
   while (true) {
     const m = re.exec(cardHtml);
