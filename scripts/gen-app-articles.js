@@ -303,6 +303,19 @@ function parseGuide(toolIcons) {
   return { title: h1 || '新手指南', blocks };
 }
 
+/** 工具名只留产品名：NDMNeat→NDM、ADMAndroid→ADM、Motrix开源…→Motrix、纯中文原名保留 */
+const PRODUCT_FIXES = { NDMNeat: 'NDM', ADMAndroid: 'ADM' };
+
+function productName(raw) {
+  const m = /^[A-Za-z0-9][A-Za-z0-9 ._+\-]*/.exec(raw || '');
+  if (!m) return raw;
+  const s = m[0].replace(/[\s._\-]+$/, '').trim();
+  for (const k of Object.keys(PRODUCT_FIXES)) {
+    if (s.startsWith(k)) return PRODUCT_FIXES[k];
+  }
+  return s || raw;
+}
+
 function parseTools() {
   const html = fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8');
   const main = elementAt(html, html.indexOf('<main'), 'main');
@@ -326,7 +339,9 @@ function parseTools() {
     while ((im = itemRe.exec(listHtml))) {
       const el = elementAt(listHtml, im.index, 'div');
       if (!el) continue;
-      const name = clean(firstByClass(el.inner, 'tool-name')).replace(/另一个名字叫[\s\S]*$/, '').trim();
+      const name = productName(
+        clean(firstByClass(el.inner, 'tool-name')).replace(/另一个名字叫[\s\S]*$/, '').trim()
+      );
       const icon = saveIcon(
         (/<img\b[^>]*src="(data:image\/[^"]+)"/i.exec(el.inner) || [])[1] || ''
       );
