@@ -739,6 +739,12 @@ body.gate-pending main{display:none!important}
         <textarea id="appVerNotes" rows="4" placeholder="一行一条" style="flex:1"></textarea></div>
       <div class="row" style="margin-top:10px"><span class="hint" style="width:64px">APK 地址</span>
         <input type="text" id="appApkUrl" placeholder="https://github.com/.../releases/download/v1.0.1/app.apk" style="flex:1"></div>
+      <div class="row" style="margin-top:10px"><span class="hint" style="width:64px">强更线</span>
+        <input type="number" id="appMinCode" placeholder="如 2：低于它的版本必须更新" style="max-width:220px"></div>
+      <div class="row" style="margin-top:10px;align-items:flex-start"><span class="hint" style="width:64px">备用下载源</span>
+        <textarea id="appUpdateUrls" rows="2" placeholder="一行一条，主地址不用重复；APP 会逐条探测" style="flex:1"></textarea></div>
+      <div class="row" style="margin-top:10px"><span class="hint" style="width:64px">提示文案</span>
+        <input type="text" id="appUpdateMsg" placeholder="当前版本过旧，请更新后继续使用。" style="flex:1"></div>
       <div class="row" style="margin-top:12px;gap:18px;align-items:center">
         <label class="hint"><input type="checkbox" id="appForceUpdate"> 强制更新（旧版必须升级）</label>
         <button type="button" class="btn btn-p" id="appVerSave">保存版本</button>
@@ -5526,6 +5532,10 @@ document.addEventListener('input', function (e) {
         notes: $id('appVerNotes').value.split(/\n+/).map(x => x.trim()).filter(Boolean),
         apk: $id('appApkUrl').value.trim(),
         force: $id('appForceUpdate').checked,
+        forceUpdate: $id('appForceUpdate').checked,
+        minVersionCode: parseInt($id('appMinCode').value, 10) || 0,
+        updateUrls: $id('appUpdateUrls').value.split(/\n+/).map(x => x.trim()).filter(Boolean),
+        updateMsg: $id('appUpdateMsg').value.trim(),
         updated: new Date().toISOString().slice(0, 10)
       };
       await writeJson('version.json', obj, 'APP 版本更新 v' + code);
@@ -5546,6 +5556,9 @@ document.addEventListener('input', function (e) {
         $id('appVerNotes').value = (ver.notes || []).join('\n');
         $id('appApkUrl').value = ver.apk || '';
         $id('appForceUpdate').checked = !!ver.force;
+        $id('appMinCode').value = ver.minVersionCode || '';
+        $id('appUpdateUrls').value = (ver.updateUrls || []).join('\n');
+        $id('appUpdateMsg').value = ver.updateMsg || '';
         $id('appVerSt').textContent = '线上 v' + (ver.version || '?') + (ver.updated ? ' · ' + ver.updated : '');
       }
       if (window.__appLinksReload) await window.__appLinksReload();
