@@ -54,6 +54,7 @@ function inline(html) {
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+    .replace(/<a\b[^>]*>\s*<img[^>]*>\s*(?:<span[^>]*>[\s\S]*?<\/span>)?\s*<\/a>/gi, '')
     .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi,
       (m, href, text) => href.startsWith('#')
         ? clean(text)
@@ -201,6 +202,12 @@ function blocksFromCard(cardHtml, toolIcons) {
     if (items.length) push(m.index, 'pills', { t: 'pills', items });
   }
   tableBlocks(cardHtml).forEach((tb) => push(cardHtml.indexOf('<table'), 'table', tb));
+  re = /<img\b[^>]*src="(assets\/[^"]+)"[^>]*>/gi;
+  while (true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    push(m.index, 'img', { t: 'img', src: m[1] });
+  }
 
   tokens.sort((a, b) => a.idx - b.idx);
   const seen = new Set();
@@ -251,6 +258,24 @@ function parseGuide(toolIcons) {
   const h1 = clean((/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(body) || [])[1] || '新手指南');
   const lead = inline((/<p class="lead"[^>]*>([\s\S]*?)<\/p>/i.exec(body) || [])[1] || '');
   if (lead) blocks.push({ t: 'p', x: lead });
+
+  const hero = firstByClass(body, 'hero');
+  if (hero) {
+    const steps = [...hero.matchAll(/<a\b[^>]*class="st"[^>]*>([\s\S]*?)<\/a>/gi)]
+      .map((m) => ({
+        n: clean((/<i[^>]*>([\s\S]*?)<\/i>/i.exec(m[1]) || [])[1] || ''),
+        t: clean((/<b[^>]*>([\s\S]*?)<\/b>/i.exec(m[1]) || [])[1] || ''),
+        s: clean((/<span[^>]*>([\s\S]*?)<\/span>/i.exec(m[1]) || [])[1] || ''),
+      }))
+      .filter((x) => x.t);
+    const quick = [...hero.matchAll(/<a\b[^>]*class="qk"[^>]*>([\s\S]*?)<\/a>/gi)]
+      .map((m) => ({
+        t: clean((/<b[^>]*>([\s\S]*?)<\/b>/i.exec(m[1]) || [])[1] || ''),
+        s: clean((/<span[^>]*>([\s\S]*?)<\/span>/i.exec(m[1]) || [])[1] || ''),
+      }))
+      .filter((x) => x.t);
+    if (steps.length || quick.length) blocks.push({ t: 'steps', steps, quick });
+  }
 
   const sections = [];
   const re = /<section\b[^>]*>([\s\S]*?)<\/section>/gi;
