@@ -1,0 +1,294 @@
+/**
+ * 把 guide.html / tools.html / download.html 的正文抽成 app-articles.json，供 APP 原生页面渲染。
+ * 不引第三方依赖：三页结构固定（guide=section/card、tools=tool-item、download=np），用配平切片解析。
+ * 输出：根目录 app-articles.json
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+
+function decode(s) {
+  return String(s)
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+function clean(html) {
+  return decode(
+    String(html)
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/(p|li|div)>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+  )
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+}
+
+/** 保留链接与粗体，转成 APP 可解析的行内标记 */
+function inline(html) {
+  let s = String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, '')
+    .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi,
+      (m, href, text) => `[${clean(text)}](${decode(href)})`)
+    .replace(/<(b|strong)[^>]*>([\s\S]*?)<\/\1>/gi, (m, t, text) => `**${clean(text)}**`)
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, '');
+  return decode(s)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+}
+
+/** 从 startIdx 的 <tag 开始，返回配平后的内部 HTML 与结束位置 */
+function elementAt(html, startIdx, tag) {
+  const openRe = new RegExp('<' + tag + '\\b', 'gi');
+  const closeRe = new RegExp('</' + tag + '>', 'gi');
+  openRe.lastIndex = startIdx;
+  const first = openRe.exec(html);
+  if (!first) return null;
+  const openEnd = html.indexOf('>', first.index);
+  if (openEnd < 0) return null;
+  let depth = 1;
+  let i = openEnd + 1;
+  while (i < html.length) {
+    openRe.lastIndex = i;
+    closeRe.lastIndex = i;
+    const o = openRe.exec(html);
+    const c = closeRe.exec(html);
+    if (!c) break;
+    if (o && o.index < c.index) {
+      const oe = html.indexOf('>', o.index);
+      depth++;
+      i = (oe < 0 ? o.index + o[0].length : oe + 1);
+    } else {
+      depth--;
+      i = c.index + c[0].length;
+      if (depth === 0) {
+        return {
+          inner: html.slice(openEnd + 1, c.index),
+          end: i,
+          start: first.index,
+        };
+      }
+    }
+  }
+  return null;
+}
+
+function allByClass(html, cls) {
+  const out = [];
+  const re = new RegExp('<(div|section|a|li|span|p)\\b[^>]*class="[^"]*\\b' + cls + '\\b[^"]*"[^>]*>', 'gi');
+  let m;
+  while ((m = re.exec(html))) {
+    const tag = m[1];
+    const el = elementAt(html, m.index, tag);
+    if (el) out.push(el.inner);
+  }
+  return out;
+}
+
+function firstByClass(html, cls) {
+  const list = allByClass(html, cls);
+  return list.length ? list[0] : '';
+}
+
+function attr(html, name) {
+  const m = new RegExp(name + '="([^"]*)"', 'i').exec(html);
+  return m ? decode(m[1]) : '';
+}
+
+function tableBlocks(html) {
+  const out = [];
+  const re = /<table\b[^>]*>([\s\S]*?)<\/table>/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const t = m[1];
+    const head = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)].map((x) => clean(x[1]));
+    const rows = [...t.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)].map((r) =>
+      [...r[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) => clean(c[1]))
+    ).filter((r) => r.length);
+    if (head.length || rows.length) out.push({ t: 'table', head, rows });
+  }
+  return out;
+}
+
+/** 通用 HTML 片段 → 块（guide 用） */
+function blocksFromCard(cardHtml) {
+  const blocks = [];
+  const tokens = [];
+  const push = (idx, kind, payload) => tokens.push({ idx, kind, payload });
+
+  let re;
+  re = /<p\s+class="gt"[^>]*>([\s\S]*?)<\/p>/gi;
+  while ((re.lastIndex > 0 || true)) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    push(m.index, 'h3', { t: 'h3', x: inline(m[1]) });
+  }
+  re = /<p\s+class="(?:tip|note)"[^>]*>([\s\S]*?)<\/p>/gi;
+  while (true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    push(m.index, 'tip', { t: 'tip', x: inline(m[1]) });
+  }
+  re = /<ul\b[^>]*>([\s\S]*?)<\/ul>/gi;
+  while (true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    const items = [...m[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
+      .map((x) => inline(x[1]))
+      .filter(Boolean);
+    if (items.length) push(m.index, 'ul', { t: 'ul', items });
+  }
+  re = /<details\b[^>]*>([\s\S]*?)<\/details>/gi;
+  while (true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    const q = clean((/<summary[^>]*>([\s\S]*?)<\/summary>/i.exec(m[1]) || [])[1] || '');
+    const a = inline(firstByClass(m[1], 'ans'));
+    if (q) push(m.index, 'faq', { t: 'faq', q, a });
+  }
+  re = /<div\s+class="pills"[^>]*>([\s\S]*?)<\/div>/gi;
+  while (true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    const items = [...m[1].matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
+      .map((x) => ({ name: clean(x[2]), url: decode(x[1]) }))
+      .filter((x) => x.name);
+    if (items.length) push(m.index, 'pills', { t: 'pills', items });
+  }
+  tableBlocks(cardHtml).forEach((tb) => push(cardHtml.indexOf('<table'), 'table', tb));
+
+  tokens.sort((a, b) => a.idx - b.idx);
+  const seen = new Set();
+  for (const tk of tokens) {
+    const key = tk.kind + '|' + JSON.stringify(tk.payload);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    blocks.push(tk.payload);
+  }
+  return blocks;
+}
+
+function parseGuide() {
+  const html = fs.readFileSync(path.join(ROOT, 'guide.html'), 'utf8');
+  const wrap = elementAt(html, html.indexOf('<div class="wrap"'), 'div');
+  const body = wrap ? wrap.inner : html;
+  const blocks = [];
+  const h1 = clean((/<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(body) || [])[1] || '新手指南');
+  const lead = inline((/<p class="lead"[^>]*>([\s\S]*?)<\/p>/i.exec(body) || [])[1] || '');
+  if (lead) blocks.push({ t: 'p', x: lead });
+
+  const sections = [];
+  const re = /<section\b[^>]*>([\s\S]*?)<\/section>/gi;
+  let m;
+  while ((m = re.exec(body))) sections.push(m[1]);
+  for (const sec of sections) {
+    const head = (/\<div class="head"[^>]*>([\s\S]*?)<\/div>/i.exec(sec) || [])[1] || '';
+    const badge = clean((/<span class="badge"[^>]*>([\s\S]*?)<\/span>/i.exec(head) || [])[1] || '');
+    const title = clean((/<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(head) || [])[1] || '');
+    if (title) blocks.push({ t: 'h2', x: title, badge: badge || undefined });
+    const card = firstByClass(sec, 'card');
+    if (card) blocks.push(...blocksFromCard(card));
+  }
+  return { title: h1 || '新手指南', blocks };
+}
+
+function parseTools() {
+  const html = fs.readFileSync(path.join(ROOT, 'tools.html'), 'utf8');
+  const main = elementAt(html, html.indexOf('<main'), 'main');
+  const body = main ? main.inner : html;
+  const blocks = [];
+  const intro = inline((/<div class="upd"[^>]*>([\s\S]*?)<\/div>/i.exec(body) || [])[1] || '');
+  if (intro) blocks.push({ t: 'p', x: intro });
+
+  const re = /(<div class="sect"[^>]*>[\s\S]*?<\/div>)\s*(<div class="tool-list"[^>]*>[\s\S]*?<\/div>\s*(?:<\/div>\s*)*)/gi;
+  let m;
+  let guard = 0;
+  while ((m = re.exec(body)) && guard++ < 20) {
+    const title = clean((/<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(m[1]) || [])[1] || '');
+    if (!title) continue;
+    blocks.push({ t: 'h2', x: title });
+    const listEl = elementAt(body, m.index + m[1].length, 'div');
+    const listHtml = listEl ? listEl.inner : m[2];
+    const items = [];
+    const itemRe = /<div class="tool-item"[^>]*>/gi;
+    let im;
+    while ((im = itemRe.exec(listHtml))) {
+      const el = elementAt(listHtml, im.index, 'div');
+      if (!el) continue;
+      const name = clean(firstByClass(el.inner, 'tool-name'));
+      const href = attr((/<a\b[^>]*class="tool-dl[^"]*"[^>]*>/i.exec(el.inner) || [])[0] || '', 'href');
+      if (name) items.push({ name, url: href });
+    }
+    if (items.length) blocks.push({ t: 'tools', items });
+  }
+  return { title: '游戏工具', blocks };
+}
+
+function parseDownload() {
+  const html = fs.readFileSync(path.join(ROOT, 'download.html'), 'utf8');
+  const main = elementAt(html, html.indexOf('<main'), 'main');
+  const body = main ? main.inner : html;
+  const links = {};
+  const tutBlock = (/TUT_LINKS\s*=\s*\{([\s\S]*?)\};/.exec(html) || [])[1] || '';
+  const linkRe = /(\w+)\s*:\s*'([^']+)'/g;
+  let lm;
+  while ((lm = linkRe.exec(tutBlock))) links[lm[1]] = lm[2];
+
+  const blocks = [];
+  const intro = inline((/<div class="upd"[^>]*>([\s\S]*?)<\/div>/i.exec(body) || [])[1] || '');
+  if (intro) blocks.push({ t: 'p', x: intro });
+
+  const items = [];
+  const npRe = /<a\b[^>]*class="np[^"]*"[^>]*>/gi;
+  let m;
+  while ((m = npRe.exec(body))) {
+    const el = elementAt(body, m.index, 'a');
+    if (!el) continue;
+    const tut = attr(m[0], 'data-tut');
+    const name = clean(firstByClass(el.inner, 'np-name'));
+    const speed = clean(firstByClass(el.inner, 'np-speed'));
+    const go = clean(firstByClass(el.inner, 'np-go'));
+    if (!name) continue;
+    items.push({
+      name,
+      url: links[tut] || '',
+      desc: [speed, go].filter(Boolean).join(' · '),
+    });
+  }
+  if (items.length) blocks.push({ t: 'tools', items });
+  return { title: '网盘不限速', blocks };
+}
+
+function main() {
+  const data = {
+    v: 1,
+    articles: {
+      guide: parseGuide(),
+      tools: parseTools(),
+      download: parseDownload(),
+    },
+  };
+  const out = path.join(ROOT, 'app-articles.json');
+  fs.writeFileSync(out, JSON.stringify(data), 'utf8');
+  const size = fs.statSync(out).size;
+  console.log('app-articles.json 已生成：' + size + ' bytes');
+  for (const k of Object.keys(data.articles)) {
+    const a = data.articles[k];
+    console.log(`  ${k}: ${a.blocks.length} blocks, title=${a.title}`);
+  }
+}
+
+main();

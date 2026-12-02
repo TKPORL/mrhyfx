@@ -27,7 +27,7 @@ jobs:
         run: npm ci
 
       - name: 运行生成脚本
-        run: node scripts/gen.js
+        run: node scripts/gen.js && node scripts/gen-app-articles.js
 
       - name: 提交生成结果
         run: |
@@ -51,6 +51,7 @@ jobs:
               git rebase --abort 2>/dev/null || true
               git reset --hard origin/main
               node scripts/gen.js
+              node scripts/gen-app-articles.js
               git add -A
               if git diff --cached --quiet; then echo "远端已含等价生成结果，无需重复提交"; ok=1; break; fi
               git commit -m "chore: 自动生成首页与每日页（自愈重试 $i）"
