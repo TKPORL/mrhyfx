@@ -687,6 +687,15 @@ body.gate-pending main{display:none!important}
 
     <div class="card">
       <div class="row" style="justify-content:space-between">
+        <h2>APP 数据</h2>
+        <button type="button" class="btn btn-s" id="apStatsRefresh">刷新</button>
+      </div>
+      <p class="hint" style="margin-bottom:12px">打开 / 浏览 / 下载，按今日、7 天、总计统计。数据由 APP 埋点写入，同设备同事件 1 分钟只记 1 次。</p>
+      <div id="apStatsBox" class="hint">进这个页签会自动加载</div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
         <h2>公告</h2>
         <span class="hint" id="appAnnStat">—</span>
       </div>
@@ -5549,8 +5558,54 @@ document.addEventListener('input', function (e) {
   }
   $id('appReload').onclick = loadAll;
 
+  window.apStatsLoad = async function () {
+    const box = $id('apStatsBox');
+    if (!box) return;
+    const url = (($id('sbUrl').value || '').trim()).replace(/\/+$/, '');
+    const key = (($id('sbAnon').value || '').trim());
+    if (!url || !key) {
+      box.textContent = '先在「站点设置」里填 Supabase URL 和 anon key';
+      return;
+    }
+    box.textContent = '加载中…';
+    try {
+      const r = await fetch(url + '/rest/v1/rpc/app_stats', {
+        method: 'POST',
+        headers: {
+          apikey: key,
+          Authorization: 'Bearer ' + key,
+          'Content-Type': 'application/json',
+        },
+        body: '{}',
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const d = await r.json();
+      if (!d || d.ok !== true) throw new Error((d && d.error) || '没有返回数据');
+      const cell = (v) => '<td style="text-align:right;padding:6px 0">' + (v || 0) + '</td>';
+      const row = (label, k) =>
+        '<tr><td style="padding:6px 0;color:#3a3a3c">' + label + '</td>' +
+        cell(d.today[k]) + cell(d.week[k]) + cell(d.total[k]) + '</tr>';
+      box.innerHTML =
+        '<table style="width:100%;border-collapse:collapse;font-size:13px">' +
+        '<thead><tr style="color:#8a8a8e;font-size:12px">' +
+        '<th style="text-align:left;font-weight:500;padding-bottom:6px">事件</th>' +
+        '<th style="text-align:right;font-weight:500">今日</th>' +
+        '<th style="text-align:right;font-weight:500">7 天</th>' +
+        '<th style="text-align:right;font-weight:500">总计</th>' +
+        '</tr></thead><tbody>' +
+        row('打开', 'open') + row('浏览', 'view') + row('下载', 'download') +
+        '</tbody></table>';
+    } catch (e) {
+      box.textContent =
+        '加载失败：' + e.message + '（先在 Supabase 跑 supabase/add_app_metrics.sql）';
+    }
+  };
+  const apStatsBtn = $id('apStatsRefresh');
+  if (apStatsBtn) apStatsBtn.onclick = window.apStatsLoad;
+
   window.appAdminBoot = function () {
     render();
+    if (window.apStatsLoad) window.apStatsLoad();
     if (!booted) { booted = true; loadAll(); }
   };
 })();
