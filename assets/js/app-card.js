@@ -17,7 +17,7 @@
     box.id = 'mrhxAppCard';
     box.innerHTML =
       '<style>' +
-      '#mrhxAppCard{position:fixed;right:20px;bottom:22px;z-index:9990;width:262px;box-sizing:border-box;' +
+      '#mrhxAppCard{position:fixed;right:20px;bottom:86px;z-index:9990;width:262px;box-sizing:border-box;' +
       'background:#fff;border:1px solid #eeece7;border-radius:16px;padding:13px;display:flex;gap:11px;align-items:center;' +
       'box-shadow:0 18px 44px rgba(0,0,0,.14);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}' +
       '#mrhxAppCard img{width:72px;height:72px;object-fit:cover;border-radius:12px;border:1px solid #eeece7;flex:0 0 72px}' +
@@ -27,7 +27,7 @@
       '#mrhxAppCard .go{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;color:#141416;' +
       'background:#FF9F0A;padding:6px 12px;border-radius:8px;text-decoration:none}' +
       '#mrhxAppCard .x{position:absolute;top:8px;right:9px;color:#b9b7b0;font-size:14px;line-height:1;cursor:pointer}' +
-      '@media(max-width:640px){#mrhxAppCard{right:12px;bottom:14px;width:230px;padding:11px;gap:9px}' +
+      '@media(max-width:640px){#mrhxAppCard{right:12px;bottom:78px;width:230px;padding:11px;gap:9px}' +
       '#mrhxAppCard img{width:60px;height:60px;flex:0 0 60px}}' +
       '</style>' +
       '<img src="' + ICON + '" alt="">' +

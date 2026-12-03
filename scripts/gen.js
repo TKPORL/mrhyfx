@@ -104,7 +104,7 @@ const NAV_MENU = (() => {
   // 2026-11-24（站长）：小白指南+解压教程合并为「新手指南」，放赞助后面
   items.push({ label: '新手指南', url: 'guide.html',
     ic: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 8h8"/><path d="M8 12h5"/>' });
-  items.push({ label: 'APP 下载', url: 'https://tkporl.github.io/mrhyfx-app/',
+  items.push({ label: 'Tsinho游戏库APP', url: 'https://tkporl.github.io/mrhyfx-app/',
     ic: '<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>' });
   if (all) items.push({ label: '全部黄油', url: all.url,
     ic: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>' });
@@ -4008,7 +4008,9 @@ ${likeScript}
   }
 
   // 全站注入 APP 悬浮卡片（幂等；关闭按页面路径记 10 分钟，见 assets/js/app-card.js）
-  for (const f of fs.readdirSync(POST_DIR).filter(x => x.endsWith('.html') && !EXCLUDE.has(x))) {
+  const CARD_SKIP = new Set(['Tsinhoht.html', 'email-preview.html', 'comments-preview.html',
+    'site-preview.html', '_preview-app-float.html', '卡片布局原型.html', '图床对接演示.html']);
+  for (const f of fs.readdirSync(POST_DIR).filter(x => x.endsWith('.html') && !CARD_SKIP.has(x))) {
     const fp = path.join(POST_DIR, f);
     const h = fs.readFileSync(fp, 'utf8');
     if (h.includes('assets/js/app-card.js') || !h.includes('</body>')) continue;
