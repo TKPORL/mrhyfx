@@ -4001,6 +4001,14 @@ ${likeScript}
     console.warn('[app-games] 生成失败（不影响站点）：', e.message);
   }
 
+  // 全站注入 APP 悬浮卡片（幂等；关闭按页面路径记 10 分钟，见 assets/js/app-card.js）
+  for (const f of fs.readdirSync(POST_DIR).filter(x => x.endsWith('.html') && !EXCLUDE.has(x))) {
+    const fp = path.join(POST_DIR, f);
+    const h = fs.readFileSync(fp, 'utf8');
+    if (h.includes('assets/js/app-card.js') || !h.includes('</body>')) continue;
+    fs.writeFileSync(fp, h.replace('</body>', '<script src="assets/js/app-card.js"></script>\n</body>'));
+  }
+
   // 自动 commit + push（GitHub Actions 中跳过，由 workflow 处理；--verify 模式不发布）
   if (NEW_TAG && NEW_TAG !== 'auto' && !process.env.CI) {
     // NEW_TAG 已在顶部校验过格式，此处双重保险防 shell 注入
