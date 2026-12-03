@@ -120,7 +120,7 @@
 
 **APP 下载页只有一个**：`https://tkporl.github.io/mrhyfx-app/` = APP 仓库根目录 `index.html`（GitHub Pages）。
 主站导航「APP 下载」是外链，直接跳过去；本仓不再保留 `app.html` / `features.html` / `faq.html`（2026-12-03 已删）。
-下载按钮指向 `https://github.com/TKPORL/mrhyfx-app/releases/latest/download/app-release.apk`，不需要随版本改。
+下载按钮指向站长给的百度网盘分享链接（每版会变，需要替换），不再是 GitHub 固定地址。
 
 **发版纪律**：APP 仓库的 commit 以 `release:` 开头 + pubspec 的 `+N` 加 1，CI 构建成功后自动同步 `version.json`；本仓只负责把「APP 下载」入口指过去，不用改版本号。
 

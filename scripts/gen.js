@@ -977,7 +977,7 @@ const popupHtml = (() => {
       ${annSignHtml(lines)}
     </div>
     <div class="mrhx-popup-actions">
-      <a class="mrhx-popup-btn mrhx-popup-app" href="https://github.com/TKPORL/mrhyfx-app/releases/latest/download/app-release.apk">下载 APP</a>
+      <a class="mrhx-popup-btn mrhx-popup-app" href="https://pan.baidu.com/s/1-zucttPhvO8-QmK_scDPgA?pwd=839m">下载 APP</a>
       <button type="button" class="mrhx-popup-btn" id="mrhxPopupOk">我知道了</button>
     </div>
   </div>
