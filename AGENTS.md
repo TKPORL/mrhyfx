@@ -156,6 +156,8 @@
 
 ## 当前状态
 
+- **2026-12-03 站内变化**：①APP 下载页 `app.html`、功能页 `features.html`、常见问题 `faq.html` 已删（回收站），导航「Tsinho游戏库APP」改外链 `https://tkporl.github.io/mrhyfx-app/`；②全站右下角 APP 卡片（`assets/js/app-card.js`），点 × **全局**记 10 分钟；③公告弹窗底部加「下载 APP」按钮（`gen.js` 的 `popupHtml`）；④所有下载入口改百度网盘分享链接（`pan.baidu.com/s/1-zucttPhvO8-QmK_scDPgA?pwd=839m`），包括 APP 仓库 `version.json.apk`；⑤APP 当前版本 **1.0.3 / versionCode 4**。
+
 - **求助帖（qzt.html）2026-11-25 起为全量显示**：不再分批、没有「显示更多」按钮，408 张卡一次全出，图片靠原生 `loading="lazy"` 控带宽。gen.js 里 `qztDeferImages` 只做 data-src 还原 + 加 lazy，`qztInjectPager` 只清理不注入。**改这段时严禁整段删 QZT_PAGE_ASSETS 的 <script>**——该模板常量里还有评论计数等其它脚本。
 
 - **新手指南（2026-11-30 v7 主题聚合）**：`guide.html` 由「教学 / 工具 / 排错」三套体系并行改成**按主题聚合**——报错并入各阶段末尾，同一知识点不再在多处各讲一遍。锚点：**a1 找游戏 / a2 转存与下载 / a3 解开压缩包 / a4 跑起来 / fix（`id` 挂在 02.3 **第一条报错 `<details>`** 上，点它闪那张卡而非小节标题）/ tools 工具**；小节锚点另有 `mp4` `pwd` `pwdtable` `prep` `sfxtable` `enc-how` `phone-unzip` `repair` `mojibake`；工具区 34 个 `tool-*` 全部保留。站内 54 个内链零悬空；站外仅 `_qa_390.html` 引 `#phone-unzip`。`tutorial.html` 已删除；导航「新手指南」在**赞助之后**。★导航有两处真相：`gen.js` NAV_MENU + **`links.json`**（NAV 常量），改导航两处都要动。改完不用跑 gen.js（本页 `standalone` 且自带内联 `<style>`，与 `site.css` 无关）。
