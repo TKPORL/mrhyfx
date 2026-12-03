@@ -104,10 +104,6 @@ const NAV_MENU = (() => {
   // 2026-11-24（站长）：小白指南+解压教程合并为「新手指南」，放赞助后面
   items.push({ label: '新手指南', url: 'guide.html',
     ic: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 8h8"/><path d="M8 12h5"/>' });
-  items.push({ label: '功能', url: 'features.html',
-    ic: '<path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/>' });
-  items.push({ label: '常见问题', url: 'faq.html',
-    ic: '<path d="M12 17v.01"/><path d="M9.1 9a3 3 0 1 1 4.2 2.8c-.9.5-1.3 1.2-1.3 2.2"/>' });
   if (all) items.push({ label: '全部黄油', url: all.url,
     ic: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>' });
   items.push({ label: '游戏/解压工具', url: 'tools.html',
