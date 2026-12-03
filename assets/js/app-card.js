@@ -1,8 +1,8 @@
 // 右下角 APP 下载卡片（全站注入）
-// 关闭后按「当前页面路径」单独记 10 分钟，不影响其他页面。
+// 关闭后全局记 10 分钟：期间任何页面都不再出现。
 (function () {
   var HIDE_MS = 10 * 60 * 1000;
-  var KEY = 'appCardHide:' + location.pathname;
+  var KEY = 'appCardHide';
   var APK = 'https://github.com/TKPORL/mrhyfx-app/releases/latest/download/app-release.apk';
   var ICON = 'https://tkporl.github.io/mrhyfx-app/assets/app_icon.png';
 
