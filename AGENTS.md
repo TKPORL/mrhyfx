@@ -106,6 +106,26 @@
 - 动手前先说清「改什么 / 为什么 / 影响 / 怎么验证 / 怎么回滚」，等用户点头
 - 改完写变更记录，必须含「之前 → 现在」；只改点名要改的，不顺手改别的
 
+## 本仓与 APP 仓库的关系（2026-12-03 加，别搞混）
+
+本仓（`mrhyfx`，静态站）和 APP 仓库（`TKPORL/mrhyfx-app`，Flutter）是**两个仓库**，职责分开：
+
+| 事情 | 在哪做 |
+|---|---|
+| 帖子 / 游戏数据、封面、指南·工具·下载三页正文 | 本仓 |
+| `app-games.json` / `app-details/*.json` / `app-articles.json`（APP 拉的数据） | 本仓 CI 生成 |
+| APP 代码、`version.json`（更新配置）、`app-links.json`（群链接）、`announcements.json` | **APP 仓库** |
+| 发版（升版本、构建、正式签名、Release） | **APP 仓库**，本仓不参与 |
+| APP 的更新机制 / 签名 / 踩坑 / 待办 | `mrhyfx-app/HANDOVER.md`（换 AI 先读） |
+
+**两个 APP 下载页**（内容基本一致，改一处要同步另一处）：
+
+- 主入口：`https://tkporl.github.io/mrhyfx-app/` = APP 仓库根目录 `index.html`（GitHub Pages）。
+- 站内镜像：本仓 `app.html`，导航「APP 下载」；读的也是 APP 仓库的 `version.json` / `app-links.json`。
+- 下载按钮都指向 `https://github.com/TKPORL/mrhyfx-app/releases/latest/download/app-release.apk`，不需要随版本改。
+
+**发版纪律**：APP 仓库的 commit 以 `release:` 开头 + pubspec 的 `+N` 加 1，CI 构建成功后自动同步 `version.json`；本仓只负责把「APP 下载」入口指过去，不用改版本号。
+
 ## 目录
 
 | 路径 | 作用 |
