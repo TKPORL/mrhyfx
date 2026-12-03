@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>常见问题 · Tsinho游戏库</title>
+<meta name="description" content="Tsinho游戏库常见问题：下载、解压、运行、更新与网络五类问题，按报错对号入座。">
+<meta name="author" content="Tsinho">
+<link rel="canonical" href="https://tkporl.github.io/mrhyfx/faq.html">
+<link rel="stylesheet" href="assets/css/site.css?v=19891cb4">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#faf9f7;color:#2b2b2b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh}
+main{max-width:860px;margin:0 auto;padding:30px 20px 64px}
+.hero .tag{display:inline-block;font-size:11px;font-weight:700;color:#c2410c;background:#fff1e6;border-radius:99px;padding:3px 10px}
+.hero h1{font-size:26px;letter-spacing:-.4px;margin-top:10px}
+.hero p{margin-top:9px;color:#5f5b55;font-size:14px;line-height:1.75;max-width:620px}
+.sec{margin-top:26px}
+.sec h2{font-size:15px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.sec h2:before{content:'';width:3px;height:14px;background:#e5484d;border-radius:2px}
+details{background:#fff;border:1px solid #eeece7;border-radius:12px;margin-top:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:13px 15px;font-size:13px;font-weight:600;display:flex;gap:9px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'?';flex:0 0 18px;height:18px;border-radius:6px;background:#fff1e6;color:#c2410c;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+details p{padding:0 15px 14px 42px;font-size:12.5px;color:#5f5b55;line-height:1.75}
+details strong{color:#2b2b2b}
+.note{margin-top:22px;padding:13px 15px;background:#fff8ec;border:1px solid #f3e2c4;border-radius:12px;font-size:12.5px;color:#7a5a20;line-height:1.75}
+footer{padding:24px 20px 40px;text-align:center;color:#9b968d;font-size:11.5px}
+</style>
+</head>
+<body>
+<header></header>
+
+<main>
+  <div class="hero">
+    <span class="tag">常见问题</span>
+    <h1>出问题先看这里</h1>
+    <p>按「下载 → 解压 → 运行 → 更新 → 网络」五类整理，对着报错找。看完还没解决，去留言板说清楚卡在哪一步。</p>
+  </div>
+
+  <div class="sec">
+    <h2>下载</h2>
+    <details open><summary>提示密码错误，但复制的就是解压码</summary><p>多数是 <strong>mp4 类型</strong>的资源：换<strong>手机</strong>下载，清晰度必须选<strong>原画</strong>。被转码过的文件，密码对也解不开，只能重下。</p></details>
+    <details open><summary>提示文件损坏 / CRC 校验失败</summary><p>文件<strong>没下载完整</strong>，不是解压码问题。重下出错的那个分卷；没会员下载慢，看<a href="download.html">不限速教程</a>。</p></details>
+    <details open><summary>下载下来是一张图片 / 打不开的视频</summary><p>后缀被故意改过，内容还是压缩包：把 jpg、mp4、psd 改成 .zip 或 .rar 再解。</p></details>
+    <details open><summary>直接在百度网盘里解压，一直出错</summary><p>网盘内的在线解压必出错。先转存到自己网盘 → 下载到本机 → 用 WinRAR / RAR 解。</p></details>
+  </div>
+
+  <div class="sec">
+    <h2>解压</h2>
+    <details open><summary>解到一半提示需要下一卷 / 缺少分卷</summary><p>带 part1 / 001 的是分卷，<strong>全部卷都要下载</strong>、放同一个文件夹，再解第一个。</p></details>
+    <details open><summary>.lz4 / .enc 后缀，解压软件不认</summary><p>这两种是专用格式：用 <a href="tools.html">lz4 解压工具或 enc 解压工具</a>。</p></details>
+    <details open><summary>解压出来的文件名全是乱码</summary><p>不是文件坏了，是编码问题：在 WinRAR 解压窗口里把<strong>文件名编码选成日文（Shift-JIS）</strong>再解。</p></details>
+    <details open><summary>解压到一半提示路径太长 / 失败</summary><p>压缩包放太深了。挪到短路径再解，比如 D:\game\，别放在桌面里套好几层文件夹。</p></details>
+  </div>
+
+  <div class="sec">
+    <h2>运行</h2>
+    <details open><summary>打开游戏提示缺少 xxx.dll / 0xc000007b</summary><p>缺运行库：装 VC++ x64 和 x86，老游戏再补 DirectX；两个 VC++ 建议都装。</p></details>
+    <details open><summary>游戏全是乱码 / 文字是方框 / 存档找不到</summary><p>日文游戏编码问题：用<a href="tools.html">转区工具</a>以日文模式启动，别去改系统区域设置。</p></details>
+    <details open><summary>提示 RPGVXAce RTP is required</summary><p>缺 RPG 素材包：装 <a href="tools.html">rpg 三件套</a>里那个 RTP，装完重开游戏。</p></details>
+    <details open><summary>杀毒软件把游戏文件删了</summary><p>破解补丁常被误报：<strong>把游戏文件夹加入杀毒白名单</strong>再解压，否则文件会被悄悄删掉。</p></details>
+  </div>
+
+  <div class="sec">
+    <h2>更新</h2>
+    <details open><summary>启动弹「需要更新后才能继续」</summary><p>版本低于强更线，点「立即更新」下载安装包覆盖安装即可；收藏和最近浏览不会丢。</p></details>
+    <details open><summary>点更新后浏览器没反应 / 下载很慢</summary><p>主下载源走 GitHub，国内可能慢；APP 会自动探测备用源，全部失败会回退第一条，重试或换个网络。</p></details>
+  </div>
+
+  <div class="sec">
+    <h2>网络与打不开</h2>
+    <details open><summary>页面打不开或加载很慢</summary><p>多半是网络：可以在站里下一个<a href="https://yun.139.com/shareweb/#/w/i/2sNZYCq0tEPqe" target="_blank" rel="noreferrer">梯子</a>，以后站点换入口也能进。</p></details>
+    <details open><summary>系统浏览器 / UC 打不开本站</summary><p>用电脑的 Chrome、手机的 Via 或 X 浏览器；系统自带浏览器和 UC 会把本站拦掉，进不来不是本站的问题。</p></details>
+    <details open><summary>搜不到想要的游戏</summary><p>先换关键词（中文 / 英文 / 数字都试），还没有就写进<a href="qzt.html">求助帖</a>，站长看到会补。</p></details>
+  </div>
+
+  <div class="note">更多图文步骤看 <a href="guide.html">新手指南</a>；工具下载在 <a href="tools.html">游戏工具</a>；网盘提速在 <a href="download.html">网盘不限速</a>。</div>
+</main>
+
+<footer>© Tsinho黄油站 · 仅供学习交流，请在下载后 24 小时内删除</footer>
+<script src="assets/js/nav.js?v=678d3179"></script>
+<script src="assets/js/smooth.js?v=a53dfb02"></script>
+</body>
+</html>
