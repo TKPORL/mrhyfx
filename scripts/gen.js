@@ -104,6 +104,8 @@ const NAV_MENU = (() => {
   // 2026-11-24（站长）：小白指南+解压教程合并为「新手指南」，放赞助后面
   items.push({ label: '新手指南', url: 'guide.html',
     ic: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 8h8"/><path d="M8 12h5"/>' });
+  items.push({ label: 'APP 下载', url: 'app.html',
+    ic: '<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>' });
   if (all) items.push({ label: '全部黄油', url: all.url,
     ic: '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>' });
   items.push({ label: '游戏/解压工具', url: 'tools.html',
@@ -478,7 +480,7 @@ if (fs.existsSync('site.json')) {
 }
 
 // #48：非帖子页排除名单从 site.json 的 build.excludePosts 读；硬编码默认名单兼并，配置丢了也不会把后台页当帖子
-const DEFAULT_EXCLUDE = ['index.html', 'publish.html', 'Tsinhoht.html', 'search.html', 'email-preview.html', 'comments-preview.html', 'site-preview.html', 'jinri.html', '404.html', 'download.html', 'mianze.html', 'daily.html', 'guide.html', 'features.html', 'faq.html', '卡片布局原型.html', '图床对接演示.html'];
+const DEFAULT_EXCLUDE = ['index.html', 'publish.html', 'Tsinhoht.html', 'search.html', 'email-preview.html', 'comments-preview.html', 'site-preview.html', 'jinri.html', '404.html', 'download.html', 'mianze.html', 'daily.html', 'guide.html', 'features.html', 'faq.html', 'app.html', '卡片布局原型.html', '图床对接演示.html'];
 const EXCLUDE = new Set([...DEFAULT_EXCLUDE, ...((SITE.build && Array.isArray(SITE.build.excludePosts)) ? SITE.build.excludePosts : [])]);
 // 2026-11-24：只处理「数字开头的帖子页」，_demo_* / *原型 / app-demo 这类草稿不再当帖子，
 // 否则它们的示例链接会让发布自检报「非法链接格式」并中止整个生成（search.html 都写不出来）
@@ -2741,6 +2743,7 @@ ${SMOOTH_SCRIPTS}
       { file: 'guide.html',    current: 'guide.html' },
       { file: 'features.html', current: 'features.html' },
       { file: 'faq.html',     current: 'faq.html' },
+      { file: 'app.html',     current: 'app.html' },
       { file: 'tools.html',    current: 'tools.html' },
       { file: 'download.html', current: 'download.html' },
       { file: 'mianze.html',   current: 'mianze.html' }
