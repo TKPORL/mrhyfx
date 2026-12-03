@@ -619,6 +619,7 @@ function seoHead(file, pageTitle, opts) {
   ].filter(Boolean).join('\n');
   return [
     `<meta name="description" content="${esc(desc)}">`,
+    (SITE.seo && SITE.seo.keywords) ? `<meta name="keywords" content="${esc(SITE.seo.keywords)}">` : '',
     `<meta name="author" content="${esc(SITE_AUTHOR)}">`,
     `<meta name="robots" content="index,follow">`,
     `<link rel="canonical" href="${url}">`,
@@ -2424,8 +2425,8 @@ ${navHeaderHtml('')}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-<title>${SITE_NAME} · 全部合集</title>
-${seoHead('', null, { ogImg: (days[0] && days[0].cover) || (CDN_URL + '/logo.webp') })}
+<title>${(SITE.seo && SITE.seo.title) || `${SITE_NAME} · 全部合集`}</title>
+${seoHead('', null, { ogImg: (days[0] && days[0].cover) || (CDN_URL + '/logo.webp'), desc: SITE.seo && SITE.seo.description })}
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#faf9f7;color:#2b2b2b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh}
