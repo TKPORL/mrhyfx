@@ -3,7 +3,7 @@
 (function () {
   var HIDE_MS = 10 * 60 * 1000;
   var KEY = 'appCardHide';
-  var APK = 'https://pan.baidu.com/s/1-zucttPhvO8-QmK_scDPgA?pwd=839m';
+  var APK = 'https://pan.baidu.com/s/1aFVf8eGcMmjTmYmbZ6o3dQ?pwd=839m';
   var ICON = 'https://tkporl.github.io/mrhyfx-app/assets/app_icon.png';
 
   function hidden() {
