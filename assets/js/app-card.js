@@ -3,8 +3,27 @@
 (function () {
   var HIDE_MS = 10 * 60 * 1000;
   var KEY = 'appCardHide';
+  // 2026-12-04：APK 链接以 APP 仓库的 version.json 里的 apk 为准，这里只是兜底值。
+  // 以前换一次包要改 4 个地方（首页 HTML、本文件、gen.js 模板、APP 官网），现在只改 version.json。
   var APK = 'https://pan.baidu.com/s/1aFVf8eGcMmjTmYmbZ6o3dQ?pwd=839m';
+  var VER_URL = 'https://tkporl.github.io/mrhyfx-app/version.json';
   var ICON = 'https://tkporl.github.io/mrhyfx-app/assets/app_icon.png';
+
+  // 拉到远端 apk 后，把卡片按钮和首页 APP 弹窗按钮一起改掉（两处都指向同一个包）
+  function syncApk() {
+    try {
+      fetch(VER_URL + '?cb=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.apk || typeof d.apk !== 'string') return;
+          APK = d.apk;
+          var a = document.querySelector('#mrhxAppCard .go');
+          if (a) a.href = APK;
+          document.querySelectorAll('.mrhx-popup-app').forEach(function (x) { x.href = APK; });
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
 
   function hidden() {
     return Date.now() < Number(localStorage.getItem(KEY) || 0);
@@ -45,6 +64,7 @@
   }
 
   function tick() {
+    syncApk();
     if (!hidden() && !document.getElementById('mrhxAppCard')) mount();
     if (hidden()) setTimeout(tick, 3000);
   }
