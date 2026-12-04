@@ -41,6 +41,21 @@
       function cleanCode(s) {
         return String(s || '').replace(/【[^】]*】|［[^］]*］|「[^」]*」|\([^)]*\)|（[^）]*）/g, ' ').trim();
       }
+      // 2026-12-04（站长反馈「点复制出来的不是码，是游戏名或介绍里任意一行」）：
+      //   根因——第二趟正则允许「无冒号也认码」，正文里只要出现「解压码/作弊码/赞助码」三个字，
+      //   后面 2~40 个字就被当成码。比如标题写「内嵌AI汉化版+作弊码」，就把「+PC+安卓+750M」复制走了。
+      //   修法：抓到的内容再过一道 sanitize，把明显是正文的判掉；同时第二趟要求「解压码」出现在
+      //   行首 / 标签后 / 换行后，句中出现的三个字一律不认。
+      function sanitize(raw) {
+        var c = cleanCode(raw);
+        if (!c) return '';
+        c = c.split(/[\[【（(]/)[0].trim();            // 遇标签或左括号就截断（16620662[国产RPG… → 16620662）
+        c = c.split(/[。，、！？；：:]/)[0].trim();     // 遇句读就截断（，点击屏幕左上角… → 空）
+        if (/^[+＋]/.test(c)) return '';               // 以 + 开头 = 容量/平台说明，不是码
+        if (/[\u4e00-\u9fa5]{9,}/.test(c) && !/或者|或/.test(c)) return '';  // 连续 9 个以上汉字 = 正文，不是码
+        if (c.length > 40) return '';
+        return c;
+      }
       // 2026-11-01（站长反馈「加了码却没有复制按钮」）：放宽识别范围——
       //   ① 认「解压密码」（原来只认「解压码」，求助帖与部分帖子写的全是「解压密码」）；
       //   ② 冒号可省略（线上约 500 处写成「解压码悦悦」「解压码007721」，原来一律匹配不到
@@ -51,15 +66,17 @@
       // 第一趟：带冒号 → 取到行尾，整行移除
       var html2 = html.replace(/(?:\s*<br\s*\/?>)?\s*(解压码|解压密码|作弊码|赞助码)\s*[:：][ \t]*([^\n<]*)/g, function (m0, label, rest) {
         var key = keyOf(label);
-        var code = cleanCode(rest);
+        var code = sanitize(rest);
         if (!code) return m0;
         if (!found[key]) found[key] = code;
         return m0; // 2026-11-18 站长要求：码要留在介绍里当兜底（有人的浏览器不显示按钮）
       });
       // 第二趟：不带冒号 → 只吃到空白/标点为止（码里不会有这些），并用黑名单挡掉「解压码是什么」这类句子
-      html2 = html2.replace(new RegExp('(?:\\s*<br\\s*\\/?>)?\\s*(解压码|解压密码|作弊码|赞助码)[ \\t]*(?!' + NOCODE + ')([^\\s<：:，。；、（）()【】「」]{2,40})', 'g'), function (m0, label, code0) {
+      // 2026-12-04：加 (?:^|[>\n]) 前置约束——「解压码」必须在行首/标签后/换行后才认，
+      //   句中出现的（如标题里的「+作弊码」）不再生成按钮，这是「复制出游戏名」的根因
+      html2 = html2.replace(new RegExp('(?:^|[>\\n])[ \\t]*(解压码|解压密码|作弊码|赞助码)[ \\t]*(?!' + NOCODE + ')([^\\s<：:，。；、（）()【】「」]{2,40})', 'g'), function (m0, label, code0) {
         var key = keyOf(label);
-        var code = cleanCode(code0);
+        var code = sanitize(code0);
         if (!code) return m0;
         if (!found[key]) found[key] = code;
         return m0;

@@ -216,6 +216,13 @@ section:nth-of-type(n+4){animation-delay:120ms}
   .pill .icw img,.pill .icw svg{width:19px;height:19px}
 }
 @media (prefers-reduced-motion: reduce){.pill.flash,.gt.flash,.errbox details.flash{animation:none}}
+/* 2026-12-04：3.2 常用解压码——码平铺成一行流，特殊解压方法用红字提醒 */
+.pwdlist{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.pwdlist code{margin:0}
+.wr{color:var(--red);font-weight:700}
+/* 2026-12-04：每节开头的一句话要点，新人只看这一句也能上手 */
+.key{background:#fff7ec;border-left:3px solid var(--red);border-radius:8px;padding:10px 12px;margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#3b3630}
+.key b{color:var(--red)}
 
 </style>
 </head>
@@ -334,7 +341,7 @@ section:nth-of-type(n+4){animation-delay:120ms}
 
 <div class="hero">
   <h1>怎么用这个站</h1>
-  <p class="lead">游戏都放百度网盘。顺序是：找到 → 转存 → 下载 → 解压 → 运行。卡在哪一步就翻哪一节，每节末尾都写了这个阶段会出的错。</p>
+  <p class="lead">游戏都在百度网盘。四步：找到 → 转存 → 下载 → 解压。卡在哪步就点哪一步，每节最后都写了这一步会出的错。</p>
 
   <nav class="steps" aria-label="四步上手">
     <a class="st" href="#a1"><i>01</i><b>找到游戏</b><span>搜索 / 求助</span></a>
@@ -351,10 +358,9 @@ section:nth-of-type(n+4){animation-delay:120ms}
 <section id="a1">
   <div class="head"><span class="badge">01</span><h2>找游戏</h2></div>
   <div class="card">
+    <div class="key"><b>一句话</b>：搜不到先换关键词，「特工17」「特工十七」「特工 17」都试一遍；还搜不到就写进<a class="l" href="qzt.html">求游戏帖</a>，站长看到会补。</div>
     <ul>
       <li>首页每天更新，往下翻是往期合集</li>
-      <li>右上角搜索不用打全名，「特工17」「特工十七」「特工 17」都能搜到</li>
-      <li>搜不到就写进<a class="l" href="qzt.html">求游戏帖</a>，站长看到会补</li>
       <li>用电脑的 <b>Chrome</b>、手机的 <b>Via</b> 或 <b>X 浏览器</b>打开。系统自带浏览器和 UC 会把本站拦掉，<b>进不来不是本站的问题</b></li>
     </ul>
     <div class="tip">页面打不开或加载很慢，多半是网络：可以在站里下一个<a class="l" href="https://yun.139.com/shareweb/#/w/i/2sNZYCq0tEPqe" target="_blank" rel="noreferrer">梯子</a>，以后站点换了入口也能进，图片加载速度也会变快。</div>
@@ -378,6 +384,7 @@ section:nth-of-type(n+4){animation-delay:120ms}
 <section id="a2">
   <div class="head"><span class="badge">02</span><h2>转存与下载</h2></div>
   <div class="card">
+    <div class="key"><b>一句话</b>：先点「保存到我的网盘」转存，再从网盘下载，清晰度必须选<b>原画</b>。直接在分享页点下载会被转码，密码对也解不开。</div>
     <p class="gt">2.1 先转存，别直接下</p>
     <ul>
       <li>点帖子里的<b>「百度网盘」</b>按钮</li>
@@ -402,7 +409,7 @@ section:nth-of-type(n+4){animation-delay:120ms}
 
     <p class="gt">2.2 下载到本机<span id="mp4"></span></p>
     <ul>
-      <li>从<b>自己的网盘</b>下到本机，别在网盘里点开看</li>
+      <li>从<b>自己的网盘</b>下到本机，别在网盘里搞</li>
       <li><b>mp4 类型的资源用手机下</b>，电脑下容易解压失败；下完按 <a class="l" href="#phone-unzip">3.6</a> 用 <a class="l" href="https://pan.baidu.com/s/1tulRSEinRFpJe_1NSzIVIA?pwd=839m" target="_blank" rel="noreferrer">MT 管理器</a> 改后缀再用 <a class="l" href="https://pan.baidu.com/s/1HyfLA_9uu0fREYoI6eYqFg?pwd=839m" target="_blank" rel="noreferrer">RAR</a> 解</li>
       <li>下载时<b>清晰度必须选「原画」</b>，选了别的文件会被转码，密码就对不上</li>
       <li>嫌慢看<a class="l" href="download.html" target="_blank" rel="noreferrer">百度网盘不限速教程</a></li>
@@ -424,23 +431,21 @@ section:nth-of-type(n+4){animation-delay:120ms}
 
     <p class="gt">2.3 下载阶段会出的错</p>
     <p class="note">这三条都发生在还没解压的时候，先把这一层排掉，再去下一节。</p>
-    <div class="errbox">
-      <details open id="fix"><summary>提示密码错误，但复制的就是解压码</summary>
-        <div class="ans"><p>多数是 <b>mp4 类型</b>的资源：换<b>手机</b>下载，清晰度必须选<b>原画</b>。被转码过的文件，密码对也解不开，只能重新下载。<a class="l" href="#mp4">看 2.2</a></p></div>
-      </details>
-      <details open><summary>提示文件损坏 / CRC 校验失败</summary>
-        <div class="ans"><p>文件<b>没下载完整</b>，不是解压码问题。重下出错的那个分卷就好；没会员下载慢，看<a class="l" href="download.html" target="_blank" rel="noreferrer">不限速教程</a>。</p></div>
-      </details>
-      <details open><summary>下载下来是一张图片 / 打不开的视频</summary>
-        <div class="ans"><p>后缀被故意改过，内容还是压缩包：把 jpg、mp4、psd 这些改成 <code>.zip</code> 或 <code>.rar</code> 再解。解完还不是游戏就继续改，可能套了好几层。<a class="l" href="#a3">后缀对照表</a></p></div>
-      </details>
-    </div>
+    <table class="sfx">
+      <thead><tr><th>症状</th><th>一句话解法</th></tr></thead>
+      <tbody>
+        <tr><td><span id="fix"></span>提示密码错误，但码是对的</td><td>多半是 mp4 资源：换<b>手机</b>下载，清晰度选<b>原画</b>（<a class="l" href="#mp4">2.2</a>）</td></tr>
+        <tr><td>提示文件损坏 / CRC 校验失败</td><td>没下载完整，重下出错的那个分卷</td></tr>
+        <tr><td>下下来是图片 / 打不开的视频</td><td>后缀被改过：改成 <code>.zip</code> 或 <code>.rar</code> 再解（<a class="l" href="#a3">3.4</a>）</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
 <section id="a3">
   <div class="head"><span class="badge">03</span><h2>解开压缩包</h2></div>
   <div class="card">
+    <div class="key"><b>一句话</b>：先找解压码（见 3.1、3.2），再把后缀改成 <code>.zip</code> 或 <code>.rar</code>，最后用 <a class="l" href="https://pan.baidu.com/s/1HyfLA_9uu0fREYoI6eYqFg?pwd=839m" target="_blank" rel="noreferrer">RAR</a> 解。手机上就用 MT 管理器改后缀。</div>
     <nav class="secnav" aria-label="解压一节快速跳转">
       <a href="#pwd">找解压码</a>
       <a href="#pwdtable">文件名认密码</a>
@@ -453,14 +458,25 @@ section:nth-of-type(n+4){animation-delay:120ms}
     <p class="gt" id="pwd">3.1 先找解压码</p>
     <ul>
       <li>卡片下载按钮旁边有<b>「解压码」按钮</b>，点一下自动复制，别手打</li>
-      <li>没这个按钮的游戏：<b>点一下游戏封面图</b>会弹出「介绍」，密码写在介绍里，拉到最下面看</li>
+      <li>没这个按钮的游戏：<b>点一下游戏封面图</b>会弹出「介绍」，密码写在介绍里，<b>可以全文找找看</b></li>
       <li>复制了还提示密码错误：多半把<b>备注一起复制</b>了，或者末尾带了空格。手动只留密码本身再试一次</li>
       <li>密码是<b>「悦悦」</b>的那种，在电脑上解经常报密码错误或缺文件：<b>换手机解</b>。手机下载 → <a class="l" href="https://pan.baidu.com/s/1tulRSEinRFpJe_1NSzIVIA?pwd=839m" target="_blank" rel="noreferrer">MT 管理器</a> 解压 → 要电脑玩再传过去</li>
       <li>复制、手打都对，还是解不开：文件可能被网盘转过码，回 <a class="l" href="#fix">2.3 第 1 条</a> 看</li>
     </ul>
 
-    <p class="gt" id="pwdtable">3.2 看文件名认密码</p>
-    <p class="note">网盘里的文件名常常就是线索，对上了直接试，不用到处问人。</p>
+    <p class="gt" id="pwdtable">3.2 常用解压码</p>
+    <p class="note">站内出现最多的码都在下面，一样一样试，基本都能开。网盘文件名也常是线索，见本节最后一张表。</p>
+    <p class="pwdlist">
+      <code>悦悦</code><code>game</code><code>aPassword</code><code>摸摸鱼ACG</code><code>CC</code><code>三次郎</code><code>ykacg</code><code>007721</code><code>acgyxyz</code><code>xiaoqiqi69</code><code>bailu秋</code><code>1435.kt</code><code>1435</code><code>sssu456</code><code>唯ai雪莉酒</code><code>Bilibili_Slpeey</code><code>xiebao</code><code>S0MP1I</code><code>不是a啊</code><code>二次元Room酱</code><code>LXNDLXND</code><code>上老王论坛当老王</code>
+    </p>
+    <p class="note"><b>下面这三个必须按它说的方法解，换别的方法解不开：</b></p>
+    <ul>
+      <li><code>悦悦</code>：<span class="wr">不管是电脑版还是手机版，都得用手机下载</span>，下完用 <a class="l" href="https://pan.baidu.com/s/1tulRSEinRFpJe_1NSzIVIA?pwd=839m" target="_blank" rel="noreferrer">MT 管理器</a> 解压；想在电脑上玩，解完再传回电脑</li>
+      <li><code>摸摸鱼ACG</code>（简写 <code>CC</code> 同理）：<span class="wr">一律用手机下载，下载前清晰度必须选「原画」</span>；下完用 <a class="l" href="https://pan.baidu.com/s/1tulRSEinRFpJe_1NSzIVIA?pwd=839m" target="_blank" rel="noreferrer">MT 管理器</a> 把 <code>.mp4</code> 改成 <code>.zip</code>，再用 <a class="l" href="https://pan.baidu.com/s/1HyfLA_9uu0fREYoI6eYqFg?pwd=839m" target="_blank" rel="noreferrer">RAR</a> 解压</li>
+      <li><code>ykacg</code>：<span class="wr">必须用专用解压工具</span>，<a class="l" href="https://pan.baidu.com/s/1JxWiph5imY8Z-3kEM-9ORg?pwd=839m" target="_blank" rel="noreferrer">点我下载</a>，把 <code>.enc</code> 文件拖进去解出 zip，再解那个 zip</li>
+    </ul>
+
+    <p class="note"><b>看文件名认密码：</b></p>
     <table class="sfx">
       <thead><tr><th>文件名 / 特征</th><th>解压码</th></tr></thead>
       <tbody>
@@ -503,9 +519,8 @@ section:nth-of-type(n+4){animation-delay:120ms}
     <p class="gt" id="enc-how">3.5 .enc 加密文件怎么解</p>
     <ul>
       <li>下载 <a class="l" href="#tool-enc解压工具">enc 解压工具</a>，解压出来直接运行，不用安装</li>
-      <li>把 <code>.enc</code> 文件拖进程序窗口（或点按钮手动选）</li>
-      <li>等它跑完，会在同一个文件夹里生成一个 zip</li>
-      <li>再按上面的方法正常解压那个 zip；加密出来的只是 zip，不是游戏本体，别漏了最后一步</li>
+      <li>把 <code>.enc</code> 文件拖进窗口，跑完会在同一个文件夹生成一个 zip</li>
+      <li>再按上面的方法解那个 zip —— 出来的只是 zip，不是游戏本体，别漏这一步</li>
     </ul>
     <div class="vrow">enc解压教程：<a class="l" href="https://pan.baidu.com/s/110tpRMTwfv1u93LA61H1AA?pwd=839m" target="_blank" rel="noreferrer">enc 加密文件怎么解</a></div>
 
@@ -527,37 +542,30 @@ section:nth-of-type(n+4){animation-delay:120ms}
 
     <p class="gt" id="repair">3.7 压缩包坏了怎么修</p>
     <ul>
-      <li>选中坏的压缩包，用 <a class="l" href="#tool-WinRAR">WinRAR</a> 打开 → 点上方「工具」→ 选「修复压缩文件」</li>
-      <li>弹窗里选格式（RAR 或 ZIP）和修复后文件放哪，点「确定」开始</li>
-      <li>跑到 100% 后去那个文件夹，会多出一个 <code>fixed.</code> 开头的包，解它就行</li>
+      <li>用 <a class="l" href="#tool-WinRAR">WinRAR</a> 打开坏的包 → 上方「工具」→「修复压缩文件」→ 选格式和输出位置 → 确定</li>
+      <li>跑完去那个文件夹，会多出一个 <code>fixed.</code> 开头的包，解它就行</li>
     </ul>
-    <div class="tip">提示压缩包损坏时：先在 WinRAR 里把包<b>打开看看</b>。能正常打开、看到里面的文件，就别修了，直接把文件拖出来解；一打开就报错，才去重新下载。</div>
+    <div class="tip">先别急着修：在 WinRAR 里把包<b>打开看看</b>。能看到里面的文件，就直接拖出来解；一打开就报错，才重新下载。</div>
 
     <p class="gt">3.8 解压阶段会出的错</p>
     <p class="note">下面五条都是"文件已经在本机、但解不开"，对号入座。</p>
-    <div class="errbox">
-      <details open><summary>直接在百度网盘里解压，一直出错</summary>
-        <div class="ans"><p>网盘内的在线解压必出错。先转存到自己网盘 → 下载到本机 → 用 <a class="l" href="#tool-WinRAR">WinRAR</a> / <a class="l" href="#tool-RAR">RAR</a> 解。<a class="l" href="#a2">看第 2 步</a></p></div>
-      </details>
-      <details open><summary>解到一半提示需要下一卷 / 缺少分卷</summary>
-        <div class="ans"><p>带 part1 / 001 的是分卷，<b>全部卷都要下载</b>、放同一个文件夹，再解第一个。少一卷都解不了。</p></div>
-      </details>
-      <details open><summary>.lz4 / .enc 后缀，解压软件不认</summary>
-        <div class="ans"><p>这两种是专用格式，普通解压软件打不开：用 <a class="l" href="#tool-lz4解压工具">lz4 解压工具</a> 或 <a class="l" href="#tool-enc解压工具">enc 解压工具</a>。<a class="l" href="#enc-how">enc 具体步骤</a></p></div>
-      </details>
-      <details open><summary>解压出来的文件名全是乱码</summary>
-        <div class="ans"><p>不是文件坏了，是编码问题：在 WinRAR 解压窗口里把<b>文件名编码选成日文（Shift-JIS）</b>再解；还乱就先<a class="l" href="#tool-转区工具">转区</a>再解压。</p></div>
-      </details>
-      <details open><summary>解压到一半提示路径太长 / 失败</summary>
-        <div class="ans"><p>压缩包放太深了。把它挪到短路径再解，比如 <code>D:\game\</code>，别放在桌面里套好几层文件夹。</p></div>
-      </details>
-    </div>
+    <table class="sfx">
+      <thead><tr><th>症状</th><th>一句话解法</th></tr></thead>
+      <tbody>
+        <tr><td>在网盘里直接解压，一直报错</td><td>网盘不能在线解：转存 → 下载 → 本机用 <a class="l" href="#tool-WinRAR">WinRAR</a> / <a class="l" href="#tool-RAR">RAR</a> 解</td></tr>
+        <tr><td>解到一半提示缺分卷 / 需要下一卷</td><td>带 part1 / 001 的是分卷，全部下完放同一文件夹，只解第一个</td></tr>
+        <tr><td><code>.lz4</code> / <code>.enc</code> 后缀软件不认</td><td>专用格式：用 <a class="l" href="#tool-lz4解压工具">lz4</a> / <a class="l" href="#tool-enc解压工具">enc</a> 解压工具（<a class="l" href="#enc-how">3.5</a>）</td></tr>
+        <tr><td>解出来文件名全是乱码</td><td>编码问题：WinRAR 解压窗口里把文件名编码选<b>日文 Shift-JIS</b></td></tr>
+        <tr><td>提示路径太长 / 解压失败</td><td>压缩包放太深，挪到 <code>D:\game\</code> 这类短路径再解</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
 <section id="a4">
   <div class="head"><span class="badge">04</span><h2>跑起来</h2></div>
   <div class="card">
+    <div class="key"><b>一句话</b>：电脑双击 <code>.exe</code> 就能玩；乱码用转区工具；手机玩电脑游戏装 Winlator 或对应模拟器；缺 dll / RTP 就装运行库。</div>
     <ul>
       <li>电脑直接双击 <code>.exe</code>；报缺 dll 就装<a class="l" href="#tool-VCx64">VC++</a> / <a class="l" href="#tool-DirectX">DirectX</a></li>
       <li id="mojibake">日文游戏乱码、文字是方框：<a class="l" href="#tool-转区工具">转区工具</a>里以日文模式启动，别改系统语言</li>
@@ -568,20 +576,15 @@ section:nth-of-type(n+4){animation-delay:120ms}
 
     <p class="gt">4.1 运行阶段会出的错</p>
     <p class="note">游戏已经能双击了、但进不去，看这四条。</p>
-    <div class="errbox">
-      <details open><summary>打开游戏提示缺少 xxx.dll / 0xc000007b</summary>
-        <div class="ans"><p>缺运行库：装 <a class="l" href="#tool-VCx64">VC++ x64</a> 和 <a class="l" href="#tool-VCx86">x86</a>，老游戏再补 <a class="l" href="#tool-DirectX">DirectX</a>。两个 VC++ 建议都装。</p></div>
-      </details>
-      <details open><summary>游戏全是乱码 / 文字是方框 / 存档找不到</summary>
-        <div class="ans"><p>日文游戏编码问题：用<a class="l" href="#tool-转区工具">转区工具</a>以日文模式启动，别去改系统区域设置。存档多数在游戏自己文件夹里，找不到就用转区工具打开存档目录看一眼。<a class="l" href="#mojibake">看第 4 步</a></p></div>
-      </details>
-      <details open><summary>提示 RPGVXAce RTP is required</summary>
-        <div class="ans"><p>缺 RPG 素材包：装 <a class="l" href="#tool-rpg三件套">rpg 三件套</a>里那个 RTP，装完重开游戏。</p></div>
-      </details>
-      <details open><summary>杀毒软件把游戏文件删了</summary>
-        <div class="ans"><p>破解补丁常被误报：<b>把游戏文件夹加入杀毒白名单</b>再解压，否则文件会被悄悄删掉、表现为打不开。<br>Windows 自带的「安全中心」也会拦：<b>病毒和威胁防护 → 实时保护</b>，解压和进游戏前先关掉，玩完再开。</p></div>
-      </details>
-    </div>
+    <table class="sfx">
+      <thead><tr><th>症状</th><th>一句话解法</th></tr></thead>
+      <tbody>
+        <tr><td>提示缺少 xxx.dll / 0xc000007b</td><td>装 <a class="l" href="#tool-VCx64">VC++ x64</a> + <a class="l" href="#tool-VCx86">x86</a>，老游戏补 <a class="l" href="#tool-DirectX">DirectX</a></td></tr>
+        <tr><td>全是乱码 / 方框 / 存档找不到</td><td>用<a class="l" href="#tool-转区工具">转区工具</a>以日文模式启动，别改系统区域（<a class="l" href="#mojibake">4</a>）</td></tr>
+        <tr><td>提示 RPGVXAce RTP is required</td><td>装 <a class="l" href="#tool-rpg三件套">rpg 三件套</a>里的 RTP，装完重开游戏</td></tr>
+        <tr><td>杀毒软件把游戏文件删了</td><td>把游戏文件夹加白名单；解压和进游戏前先关实时保护</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -752,6 +755,5 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   });
 });
 </script>
-<script src="assets/js/app-card.js"></script>
 </body>
 </html>
