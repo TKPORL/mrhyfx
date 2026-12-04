@@ -493,7 +493,8 @@ function relTime(iso){
     function _cleanCode(s) {
       return String(s || '').replace(/【[^】]*】|［[^］]*］|「[^」]*」|\([^)]*\)|（[^）]*）/g, ' ').trim();
     }
-    // 2026-12-04：与 copycode.js / gen.js 的 sanitize 保持一致（根因：无冒号也认码→复制出正文）
+    // 2026-12-04：与 assets/js/copycode.js 的 sanitize 保持一致
+    //   根因：无冒号也认码 → 正文里出现「解压码/作弊码」三个字，后面 2~40 字被当成码
     function _sanitize(raw) {
       var c = _cleanCode(raw);
       if (!c) return '';
@@ -509,11 +510,11 @@ function relTime(iso){
     raw = String(raw).replace(/(解压码|解压密码)\1/g, '$1');
     var _NC = '(?!是|请|见|在|如|为|参考|查看|获取|咨询|私信|留言|后台|群)';
     var _RE_C1 = /(?:解压码|解压密码)\s*[:：][ \t]*([^\n<]*)/;
-    var _RE_C2 = new RegExp('(?:^|[>\\n])[ \\t]*(?:解压码|解压密码)[ \t]*' + _NC + '([^\s<：:，。；、（）()【】「」]{2,40})');
+    var _RE_C2 = new RegExp('(?:^|[>\n])[ \t]*(?:解压码|解压密码)[ \t]*' + _NC + '([^\s<：:，。；、（）()【】「」]{2,40})');
     var _RE_B1 = /(?:作弊码)\s*[:：][ \t]*([^\n<]*)/;
-    var _RE_B2 = new RegExp('(?:^|[>\\n])[ \\t]*(?:作弊码)[ \t]*' + _NC + '([^\s<：:，。；、（）()【】「」]{2,40})');
+    var _RE_B2 = new RegExp('(?:^|[>\n])[ \t]*(?:作弊码)[ \t]*' + _NC + '([^\s<：:，。；、（）()【】「」]{2,40})');
     var _RE_Z1 = /(?:赞助码)\s*[:：][ \t]*([^\n<]*)/;
-    var _RE_Z2 = new RegExp('(?:^|[>\\n])[ \\t]*(?:赞助码)[ \t]*' + _NC + '([^\s<：:，。；、（）()【】「」]{2,40})');
+    var _RE_Z2 = new RegExp('(?:^|[>\n])[ \t]*(?:赞助码)[ \t]*' + _NC + '([^\s<：:，。；、（）()【】「」]{2,40})');
     var _pickCode = function (r1, r2) {
       var m = raw.match(r1), c = m ? _sanitize(m[1]) : '';
       if (c) return c;
@@ -1012,7 +1013,7 @@ function relTime(iso){
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePop(); });
 })();
 </script>
-<script src="assets/js/copycode.js?v=d7bd2593"></script>
+<script src="assets/js/copycode.js?v=d4236582"></script>
   <script src="assets/js/app-card.js"></script>
 </body>
 </html>
