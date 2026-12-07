@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07T09:19:07.881Z",
-  "count": 6843,
+  "updated": "2026-12-07T09:25:26.616Z",
+  "count": 6844,
   "games": [
     {
       "id": 1856158619,
@@ -2135,6 +2135,23 @@
       "source": "post",
       "page": "20261207pcaz",
       "qztRank": 0
+    },
+    {
+      "id": 987490633,
+      "title": "蛋少女",
+      "cover": "https://tkporl.github.io/mrhyfx/assets/qzt/be9fcxlyj5.webp",
+      "platform": "PC+安卓",
+      "size": "5.41G",
+      "tags": [
+        "日系",
+        "SLG",
+        "动态",
+        "更新"
+      ],
+      "date": "2026-12-07",
+      "source": "qzt",
+      "page": "qzt",
+      "qztRank": 1
     },
     {
       "id": 823695665,
@@ -4388,21 +4405,9 @@
     {
       "id": 706809761,
       "title": "热带天堂",
-      "cover": "https://tkporl.github.io/mrhyfx/assets/qzt/wtdbjeij5x.webp",
+      "cover": "https://tkporl.github.io/mrhyfx/assets/thumb/qzt__wtdbjeij5x@360x270.webp",
       "platform": "PC+安卓",
       "size": "7.90G",
-      "tags": [],
-      "date": "2026-12-05",
-      "source": "qzt",
-      "page": "qzt",
-      "qztRank": 1
-    },
-    {
-      "id": 468296489,
-      "title": "XX女王计划",
-      "cover": "https://tkporl.github.io/mrhyfx/assets/qzt/n1ulpjp0nh.webp",
-      "platform": "PC",
-      "size": "2.73G",
       "tags": [],
       "date": "2026-12-05",
       "source": "qzt",
@@ -4410,11 +4415,11 @@
       "qztRank": 2
     },
     {
-      "id": 1516143141,
-      "title": "重生酒馆",
-      "cover": "https://tkporl.github.io/mrhyfx/assets/qzt/0v6nztcqbn.webp",
+      "id": 468296489,
+      "title": "XX女王计划",
+      "cover": "https://tkporl.github.io/mrhyfx/assets/thumb/qzt__n1ulpjp0nh@360x270.webp",
       "platform": "PC",
-      "size": "3.60G",
+      "size": "2.73G",
       "tags": [],
       "date": "2026-12-05",
       "source": "qzt",
@@ -4422,9 +4427,21 @@
       "qztRank": 3
     },
     {
+      "id": 1516143141,
+      "title": "重生酒馆",
+      "cover": "https://tkporl.github.io/mrhyfx/assets/thumb/qzt__0v6nztcqbn@360x270.webp",
+      "platform": "PC",
+      "size": "3.60G",
+      "tags": [],
+      "date": "2026-12-05",
+      "source": "qzt",
+      "page": "qzt",
+      "qztRank": 4
+    },
+    {
       "id": 1500410503,
       "title": "胜负的延续在床上！？",
-      "cover": "https://tkporl.github.io/mrhyfx/assets/qzt/xp0cbfbc3c.webp",
+      "cover": "https://tkporl.github.io/mrhyfx/assets/thumb/qzt__xp0cbfbc3c@360x270.webp",
       "platform": "PC",
       "size": "",
       "tags": [
@@ -4438,31 +4455,31 @@
       "date": "2026-12-05",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 4
+      "qztRank": 5
     },
     {
       "id": 1437011208,
       "title": "病娇卡律姬",
-      "cover": "https://tkporl.github.io/mrhyfx/assets/qzt/1xt7cerae6.webp",
+      "cover": "https://tkporl.github.io/mrhyfx/assets/thumb/qzt__1xt7cerae6@360x270.webp",
       "platform": "PC",
       "size": "4.80G",
       "tags": [],
       "date": "2026-12-05",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 5
+      "qztRank": 6
     },
     {
       "id": 125834260,
       "title": "白泳衣食者",
-      "cover": "https://tkporl.github.io/mrhyfx/assets/qzt/pg20ls5f7o.webp",
+      "cover": "https://tkporl.github.io/mrhyfx/assets/thumb/qzt__pg20ls5f7o@360x270.webp",
       "platform": "PC+安卓",
       "size": "2.10G",
       "tags": [],
       "date": "2026-12-05",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 6
+      "qztRank": 7
     },
     {
       "id": 670753988,
@@ -6023,7 +6040,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 7
+      "qztRank": 8
     },
     {
       "id": 1809615673,
@@ -6041,7 +6058,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 8
+      "qztRank": 9
     },
     {
       "id": 1885649803,
@@ -6053,7 +6070,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 9
+      "qztRank": 10
     },
     {
       "id": 1008556749,
@@ -6065,7 +6082,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 10
+      "qztRank": 11
     },
     {
       "id": 1764180759,
@@ -6077,7 +6094,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 11
+      "qztRank": 12
     },
     {
       "id": 1132622521,
@@ -6089,7 +6106,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 12
+      "qztRank": 13
     },
     {
       "id": 749457393,
@@ -6101,7 +6118,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 13
+      "qztRank": 14
     },
     {
       "id": 71672048,
@@ -6115,7 +6132,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 14
+      "qztRank": 15
     },
     {
       "id": 1858281746,
@@ -6131,7 +6148,7 @@
       "date": "2026-12-04",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 15
+      "qztRank": 16
     },
     {
       "id": 1538544632,
@@ -10468,7 +10485,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 16
+      "qztRank": 17
     },
     {
       "id": 235921027,
@@ -10484,7 +10501,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 17
+      "qztRank": 18
     },
     {
       "id": 7625316,
@@ -10496,7 +10513,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 18
+      "qztRank": 19
     },
     {
       "id": 530440355,
@@ -10508,7 +10525,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 19
+      "qztRank": 20
     },
     {
       "id": 530440356,
@@ -10520,7 +10537,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 20
+      "qztRank": 21
     },
     {
       "id": 551523794,
@@ -10532,7 +10549,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 21
+      "qztRank": 22
     },
     {
       "id": 83315587,
@@ -10544,7 +10561,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 22
+      "qztRank": 23
     },
     {
       "id": 256243813,
@@ -10556,7 +10573,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 23
+      "qztRank": 24
     },
     {
       "id": 7309389,
@@ -10568,7 +10585,7 @@
       "date": "2026-11-30",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 24
+      "qztRank": 25
     },
     {
       "id": 1087620172,
@@ -14996,7 +15013,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 25
+      "qztRank": 26
     },
     {
       "id": 456525531,
@@ -15008,7 +15025,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 26
+      "qztRank": 27
     },
     {
       "id": 492020444,
@@ -15020,7 +15037,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 27
+      "qztRank": 28
     },
     {
       "id": 957631186,
@@ -15032,7 +15049,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 28
+      "qztRank": 29
     },
     {
       "id": 202977439,
@@ -15044,7 +15061,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 29
+      "qztRank": 30
     },
     {
       "id": 1287024321,
@@ -15060,7 +15077,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 30
+      "qztRank": 31
     },
     {
       "id": 1117887609,
@@ -15072,7 +15089,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 31
+      "qztRank": 32
     },
     {
       "id": 1825673955,
@@ -15089,7 +15106,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 32
+      "qztRank": 33
     },
     {
       "id": 1195525929,
@@ -15106,7 +15123,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 33
+      "qztRank": 34
     },
     {
       "id": 99207859,
@@ -15118,7 +15135,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 34
+      "qztRank": 35
     },
     {
       "id": 154920955,
@@ -15130,7 +15147,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 35
+      "qztRank": 36
     },
     {
       "id": 1942967231,
@@ -15142,7 +15159,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 36
+      "qztRank": 37
     },
     {
       "id": 968933778,
@@ -15158,7 +15175,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 37
+      "qztRank": 38
     },
     {
       "id": 1962025753,
@@ -15176,7 +15193,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 38
+      "qztRank": 39
     },
     {
       "id": 1732251210,
@@ -15195,7 +15212,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 39
+      "qztRank": 40
     },
     {
       "id": 936181318,
@@ -15207,7 +15224,7 @@
       "date": "2026-11-27",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 40
+      "qztRank": 41
     },
     {
       "id": 722125135,
@@ -16574,7 +16591,7 @@
       "date": "2026-11-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 41
+      "qztRank": 42
     },
     {
       "id": 1967174923,
@@ -18610,7 +18627,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 42
+      "qztRank": 43
     },
     {
       "id": 573658145,
@@ -18624,7 +18641,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 43
+      "qztRank": 44
     },
     {
       "id": 1968240361,
@@ -18636,7 +18653,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 44
+      "qztRank": 45
     },
     {
       "id": 1667276606,
@@ -18648,7 +18665,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 45
+      "qztRank": 46
     },
     {
       "id": 1294153754,
@@ -18660,7 +18677,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 46
+      "qztRank": 47
     },
     {
       "id": 751731707,
@@ -18674,7 +18691,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 47
+      "qztRank": 48
     },
     {
       "id": 365685947,
@@ -18686,7 +18703,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 48
+      "qztRank": 49
     },
     {
       "id": 1032192752,
@@ -18698,7 +18715,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 49
+      "qztRank": 50
     },
     {
       "id": 706137149,
@@ -18710,7 +18727,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 50
+      "qztRank": 51
     },
     {
       "id": 1132544468,
@@ -18722,7 +18739,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 51
+      "qztRank": 52
     },
     {
       "id": 525242329,
@@ -18734,7 +18751,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 52
+      "qztRank": 53
     },
     {
       "id": 1778906711,
@@ -18752,7 +18769,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 53
+      "qztRank": 54
     },
     {
       "id": 1177946473,
@@ -18764,7 +18781,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 54
+      "qztRank": 55
     },
     {
       "id": 1518740002,
@@ -18776,7 +18793,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 55
+      "qztRank": 56
     },
     {
       "id": 1230793381,
@@ -18788,7 +18805,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 56
+      "qztRank": 57
     },
     {
       "id": 323150865,
@@ -18800,7 +18817,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 57
+      "qztRank": 58
     },
     {
       "id": 1254340756,
@@ -18812,7 +18829,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 58
+      "qztRank": 59
     },
     {
       "id": 1594300188,
@@ -18831,7 +18848,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 59
+      "qztRank": 60
     },
     {
       "id": 1872890329,
@@ -18850,7 +18867,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 60
+      "qztRank": 61
     },
     {
       "id": 99975608,
@@ -18862,7 +18879,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 61
+      "qztRank": 62
     },
     {
       "id": 1664757043,
@@ -18877,7 +18894,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 62
+      "qztRank": 63
     },
     {
       "id": 1166113934,
@@ -18889,7 +18906,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 63
+      "qztRank": 64
     },
     {
       "id": 1634375923,
@@ -18901,7 +18918,7 @@
       "date": "2026-11-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 64
+      "qztRank": 65
     },
     {
       "id": 1636006522,
@@ -20394,7 +20411,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 192
+      "qztRank": 193
     },
     {
       "id": 396463777,
@@ -20406,7 +20423,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 193
+      "qztRank": 194
     },
     {
       "id": 1678685344,
@@ -20424,7 +20441,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 194
+      "qztRank": 195
     },
     {
       "id": 59594267,
@@ -20436,7 +20453,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 195
+      "qztRank": 196
     },
     {
       "id": 1201235204,
@@ -20448,7 +20465,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 196
+      "qztRank": 197
     },
     {
       "id": 451865870,
@@ -20463,7 +20480,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 197
+      "qztRank": 198
     },
     {
       "id": 495996561,
@@ -20475,7 +20492,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 198
+      "qztRank": 199
     },
     {
       "id": 207210353,
@@ -20490,7 +20507,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 199
+      "qztRank": 200
     },
     {
       "id": 1766348910,
@@ -20502,7 +20519,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 200
+      "qztRank": 201
     },
     {
       "id": 86541463,
@@ -20518,7 +20535,7 @@
       "date": "2026-11-24",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 201
+      "qztRank": 202
     },
     {
       "id": 925762736,
@@ -57977,7 +57994,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 65
+      "qztRank": 66
     },
     {
       "id": 191317566,
@@ -57989,7 +58006,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 66
+      "qztRank": 67
     },
     {
       "id": 1744684815,
@@ -58001,7 +58018,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 67
+      "qztRank": 68
     },
     {
       "id": 105462585,
@@ -58013,7 +58030,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 68
+      "qztRank": 69
     },
     {
       "id": 1596036316,
@@ -58025,7 +58042,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 69
+      "qztRank": 70
     },
     {
       "id": 1632867640,
@@ -58037,7 +58054,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 70
+      "qztRank": 71
     },
     {
       "id": 252258144,
@@ -58049,7 +58066,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 71
+      "qztRank": 72
     },
     {
       "id": 99871389,
@@ -58061,7 +58078,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 72
+      "qztRank": 73
     },
     {
       "id": 1597916038,
@@ -58077,7 +58094,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 73
+      "qztRank": 74
     },
     {
       "id": 1298546248,
@@ -58096,7 +58113,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 74
+      "qztRank": 75
     },
     {
       "id": 1837629643,
@@ -58108,7 +58125,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 75
+      "qztRank": 76
     },
     {
       "id": 1065306314,
@@ -58124,7 +58141,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 76
+      "qztRank": 77
     },
     {
       "id": 162538884,
@@ -58136,7 +58153,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 77
+      "qztRank": 78
     },
     {
       "id": 109245979,
@@ -58148,7 +58165,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 78
+      "qztRank": 79
     },
     {
       "id": 340787392,
@@ -58160,7 +58177,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 79
+      "qztRank": 80
     },
     {
       "id": 1494480040,
@@ -58172,7 +58189,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 80
+      "qztRank": 81
     },
     {
       "id": 150158225,
@@ -58184,7 +58201,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 81
+      "qztRank": 82
     },
     {
       "id": 1291587030,
@@ -58196,7 +58213,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 82
+      "qztRank": 83
     },
     {
       "id": 402196512,
@@ -58208,7 +58225,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 83
+      "qztRank": 84
     },
     {
       "id": 111322178,
@@ -58220,7 +58237,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 84
+      "qztRank": 85
     },
     {
       "id": 487369249,
@@ -58232,7 +58249,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 85
+      "qztRank": 86
     },
     {
       "id": 174566183,
@@ -58244,7 +58261,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 86
+      "qztRank": 87
     },
     {
       "id": 1000480494,
@@ -58256,7 +58273,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 87
+      "qztRank": 88
     },
     {
       "id": 345644681,
@@ -58268,7 +58285,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 88
+      "qztRank": 89
     },
     {
       "id": 1660288048,
@@ -58280,7 +58297,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 89
+      "qztRank": 90
     },
     {
       "id": 1160279617,
@@ -58294,7 +58311,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 90
+      "qztRank": 91
     },
     {
       "id": 196950964,
@@ -58306,7 +58323,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 91
+      "qztRank": 92
     },
     {
       "id": 103863562,
@@ -58325,7 +58342,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 92
+      "qztRank": 93
     },
     {
       "id": 9482091,
@@ -58337,7 +58354,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 93
+      "qztRank": 94
     },
     {
       "id": 162873743,
@@ -58349,7 +58366,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 94
+      "qztRank": 95
     },
     {
       "id": 244298902,
@@ -58368,7 +58385,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 95
+      "qztRank": 96
     },
     {
       "id": 99826691,
@@ -58385,7 +58402,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 96
+      "qztRank": 97
     },
     {
       "id": 672279667,
@@ -58400,7 +58417,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 97
+      "qztRank": 98
     },
     {
       "id": 1510063443,
@@ -58412,7 +58429,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 98
+      "qztRank": 99
     },
     {
       "id": 13756,
@@ -58424,7 +58441,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 99
+      "qztRank": 100
     },
     {
       "id": 414938949,
@@ -58436,7 +58453,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 100
+      "qztRank": 101
     },
     {
       "id": 215319589,
@@ -58448,7 +58465,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 101
+      "qztRank": 102
     },
     {
       "id": 506827968,
@@ -58460,7 +58477,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 102
+      "qztRank": 103
     },
     {
       "id": 1755910231,
@@ -58472,7 +58489,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 103
+      "qztRank": 104
     },
     {
       "id": 1304917776,
@@ -58484,7 +58501,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 104
+      "qztRank": 105
     },
     {
       "id": 21158398,
@@ -58500,7 +58517,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 105
+      "qztRank": 106
     },
     {
       "id": 641536913,
@@ -58512,7 +58529,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 106
+      "qztRank": 107
     },
     {
       "id": 729829039,
@@ -58529,7 +58546,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 107
+      "qztRank": 108
     },
     {
       "id": 1292920728,
@@ -58543,7 +58560,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 108
+      "qztRank": 109
     },
     {
       "id": 371112692,
@@ -58557,7 +58574,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 109
+      "qztRank": 110
     },
     {
       "id": 533811211,
@@ -58573,7 +58590,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 110
+      "qztRank": 111
     },
     {
       "id": 1751868439,
@@ -58592,7 +58609,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 111
+      "qztRank": 112
     },
     {
       "id": 1852403016,
@@ -58604,7 +58621,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 112
+      "qztRank": 113
     },
     {
       "id": 1704635910,
@@ -58620,7 +58637,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 113
+      "qztRank": 114
     },
     {
       "id": 1505646230,
@@ -58639,7 +58656,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 114
+      "qztRank": 115
     },
     {
       "id": 688725249,
@@ -58651,7 +58668,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 115
+      "qztRank": 116
     },
     {
       "id": 1641774735,
@@ -58663,7 +58680,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 116
+      "qztRank": 117
     },
     {
       "id": 130975948,
@@ -58675,7 +58692,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 117
+      "qztRank": 118
     },
     {
       "id": 1555408829,
@@ -58687,7 +58704,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 118
+      "qztRank": 119
     },
     {
       "id": 1386842133,
@@ -58699,7 +58716,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 119
+      "qztRank": 120
     },
     {
       "id": 1069678497,
@@ -58711,7 +58728,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 120
+      "qztRank": 121
     },
     {
       "id": 410022661,
@@ -58723,7 +58740,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 121
+      "qztRank": 122
     },
     {
       "id": 1533588619,
@@ -58735,7 +58752,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 122
+      "qztRank": 123
     },
     {
       "id": 149931379,
@@ -58747,7 +58764,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 123
+      "qztRank": 124
     },
     {
       "id": 28153462,
@@ -58759,7 +58776,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 124
+      "qztRank": 125
     },
     {
       "id": 834913509,
@@ -58771,7 +58788,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 125
+      "qztRank": 126
     },
     {
       "id": 1976347242,
@@ -58783,7 +58800,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 126
+      "qztRank": 127
     },
     {
       "id": 316098690,
@@ -58801,7 +58818,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 127
+      "qztRank": 128
     },
     {
       "id": 59094384,
@@ -58815,7 +58832,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 128
+      "qztRank": 129
     },
     {
       "id": 1809752739,
@@ -58827,7 +58844,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 129
+      "qztRank": 130
     },
     {
       "id": 1850110156,
@@ -58842,7 +58859,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 130
+      "qztRank": 131
     },
     {
       "id": 80943599,
@@ -58858,7 +58875,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 131
+      "qztRank": 132
     },
     {
       "id": 1840036232,
@@ -58870,7 +58887,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 132
+      "qztRank": 133
     },
     {
       "id": 1313123553,
@@ -58882,7 +58899,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 133
+      "qztRank": 134
     },
     {
       "id": 624605787,
@@ -58894,7 +58911,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 134
+      "qztRank": 135
     },
     {
       "id": 1454020802,
@@ -58906,7 +58923,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 135
+      "qztRank": 136
     },
     {
       "id": 1232237065,
@@ -58918,7 +58935,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 136
+      "qztRank": 137
     },
     {
       "id": 634120354,
@@ -58930,7 +58947,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 137
+      "qztRank": 138
     },
     {
       "id": 1918403585,
@@ -58949,7 +58966,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 138
+      "qztRank": 139
     },
     {
       "id": 1808294360,
@@ -58965,7 +58982,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 139
+      "qztRank": 140
     },
     {
       "id": 1056963009,
@@ -58977,7 +58994,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 140
+      "qztRank": 141
     },
     {
       "id": 970586237,
@@ -58992,7 +59009,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 141
+      "qztRank": 142
     },
     {
       "id": 77135423,
@@ -59004,7 +59021,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 142
+      "qztRank": 143
     },
     {
       "id": 1663003254,
@@ -59016,7 +59033,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 143
+      "qztRank": 144
     },
     {
       "id": 1935021122,
@@ -59028,7 +59045,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 144
+      "qztRank": 145
     },
     {
       "id": 636592153,
@@ -59043,7 +59060,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 145
+      "qztRank": 146
     },
     {
       "id": 445652236,
@@ -59055,7 +59072,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 146
+      "qztRank": 147
     },
     {
       "id": 1097272846,
@@ -59067,7 +59084,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 147
+      "qztRank": 148
     },
     {
       "id": 834567964,
@@ -59083,7 +59100,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 148
+      "qztRank": 149
     },
     {
       "id": 999233100,
@@ -59095,7 +59112,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 149
+      "qztRank": 150
     },
     {
       "id": 1062188397,
@@ -59107,7 +59124,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 150
+      "qztRank": 151
     },
     {
       "id": 835175205,
@@ -59121,7 +59138,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 151
+      "qztRank": 152
     },
     {
       "id": 1025663936,
@@ -59137,7 +59154,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 152
+      "qztRank": 153
     },
     {
       "id": 1389218338,
@@ -59149,7 +59166,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 153
+      "qztRank": 154
     },
     {
       "id": 1104140249,
@@ -59161,7 +59178,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 154
+      "qztRank": 155
     },
     {
       "id": 520237589,
@@ -59173,7 +59190,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 155
+      "qztRank": 156
     },
     {
       "id": 1095480672,
@@ -59185,7 +59202,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 156
+      "qztRank": 157
     },
     {
       "id": 1134407886,
@@ -59197,7 +59214,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 157
+      "qztRank": 158
     },
     {
       "id": 640817182,
@@ -59209,7 +59226,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 158
+      "qztRank": 159
     },
     {
       "id": 629697737,
@@ -59227,7 +59244,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 159
+      "qztRank": 160
     },
     {
       "id": 1368984726,
@@ -59239,7 +59256,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 160
+      "qztRank": 161
     },
     {
       "id": 1634941669,
@@ -59251,7 +59268,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 161
+      "qztRank": 162
     },
     {
       "id": 593059640,
@@ -59263,7 +59280,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 162
+      "qztRank": 163
     },
     {
       "id": 100245454,
@@ -59275,7 +59292,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 163
+      "qztRank": 164
     },
     {
       "id": 298965668,
@@ -59287,7 +59304,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 164
+      "qztRank": 165
     },
     {
       "id": 273421315,
@@ -59299,7 +59316,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 165
+      "qztRank": 166
     },
     {
       "id": 1098844282,
@@ -59315,7 +59332,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 166
+      "qztRank": 167
     },
     {
       "id": 1357994546,
@@ -59327,7 +59344,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 167
+      "qztRank": 168
     },
     {
       "id": 1904291867,
@@ -59339,7 +59356,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 168
+      "qztRank": 169
     },
     {
       "id": 54992022,
@@ -59351,7 +59368,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 169
+      "qztRank": 170
     },
     {
       "id": 585299904,
@@ -59365,7 +59382,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 170
+      "qztRank": 171
     },
     {
       "id": 814365323,
@@ -59377,7 +59394,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 171
+      "qztRank": 172
     },
     {
       "id": 1605719505,
@@ -59393,7 +59410,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 172
+      "qztRank": 173
     },
     {
       "id": 201130086,
@@ -59410,7 +59427,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 173
+      "qztRank": 174
     },
     {
       "id": 1779632164,
@@ -59422,7 +59439,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 174
+      "qztRank": 175
     },
     {
       "id": 214289030,
@@ -59434,7 +59451,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 175
+      "qztRank": 176
     },
     {
       "id": 907852772,
@@ -59448,7 +59465,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 176
+      "qztRank": 177
     },
     {
       "id": 1297198836,
@@ -59462,7 +59479,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 177
+      "qztRank": 178
     },
     {
       "id": 540402050,
@@ -59474,7 +59491,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 178
+      "qztRank": 179
     },
     {
       "id": 1004792193,
@@ -59490,7 +59507,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 179
+      "qztRank": 180
     },
     {
       "id": 1258251023,
@@ -59506,7 +59523,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 180
+      "qztRank": 181
     },
     {
       "id": 1173861953,
@@ -59518,7 +59535,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 181
+      "qztRank": 182
     },
     {
       "id": 805530413,
@@ -59537,7 +59554,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 182
+      "qztRank": 183
     },
     {
       "id": 116784349,
@@ -59549,7 +59566,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 183
+      "qztRank": 184
     },
     {
       "id": 120394344,
@@ -59561,7 +59578,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 184
+      "qztRank": 185
     },
     {
       "id": 1295969251,
@@ -59573,7 +59590,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 185
+      "qztRank": 186
     },
     {
       "id": 338625493,
@@ -59590,7 +59607,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 186
+      "qztRank": 187
     },
     {
       "id": 1500204028,
@@ -59606,7 +59623,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 187
+      "qztRank": 188
     },
     {
       "id": 1296433108,
@@ -59618,7 +59635,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 188
+      "qztRank": 189
     },
     {
       "id": 1069667056,
@@ -59630,7 +59647,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 189
+      "qztRank": 190
     },
     {
       "id": 1364686657,
@@ -59645,7 +59662,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 190
+      "qztRank": 191
     },
     {
       "id": 633219643,
@@ -59657,7 +59674,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 191
+      "qztRank": 192
     },
     {
       "id": 939831432,
@@ -59669,7 +59686,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 427
+      "qztRank": 428
     },
     {
       "id": 1304773007,
@@ -59685,7 +59702,7 @@
       "date": "2026-10-26",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 428
+      "qztRank": 429
     },
     {
       "id": 1482070620,
@@ -80118,7 +80135,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 202
+      "qztRank": 203
     },
     {
       "id": 340532587,
@@ -80133,7 +80150,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 203
+      "qztRank": 204
     },
     {
       "id": 1275571559,
@@ -80151,7 +80168,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 204
+      "qztRank": 205
     },
     {
       "id": 1905562777,
@@ -80167,7 +80184,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 205
+      "qztRank": 206
     },
     {
       "id": 247130478,
@@ -80179,7 +80196,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 206
+      "qztRank": 207
     },
     {
       "id": 1401169032,
@@ -80198,7 +80215,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 207
+      "qztRank": 208
     },
     {
       "id": 1853550409,
@@ -80210,7 +80227,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 208
+      "qztRank": 209
     },
     {
       "id": 1516255842,
@@ -80222,7 +80239,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 209
+      "qztRank": 210
     },
     {
       "id": 1198968837,
@@ -80234,7 +80251,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 210
+      "qztRank": 211
     },
     {
       "id": 1318179639,
@@ -80250,7 +80267,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 211
+      "qztRank": 212
     },
     {
       "id": 965188997,
@@ -80262,7 +80279,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 212
+      "qztRank": 213
     },
     {
       "id": 627270453,
@@ -80274,7 +80291,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 213
+      "qztRank": 214
     },
     {
       "id": 671288948,
@@ -80289,7 +80306,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 214
+      "qztRank": 215
     },
     {
       "id": 1876897484,
@@ -80303,7 +80320,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 215
+      "qztRank": 216
     },
     {
       "id": 1413992407,
@@ -80319,7 +80336,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 216
+      "qztRank": 217
     },
     {
       "id": 577935903,
@@ -80331,7 +80348,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 217
+      "qztRank": 218
     },
     {
       "id": 1164645898,
@@ -80343,7 +80360,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 218
+      "qztRank": 219
     },
     {
       "id": 1354102732,
@@ -80355,7 +80372,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 219
+      "qztRank": 220
     },
     {
       "id": 1034954871,
@@ -80367,7 +80384,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 220
+      "qztRank": 221
     },
     {
       "id": 1904455889,
@@ -80386,7 +80403,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 221
+      "qztRank": 222
     },
     {
       "id": 1676118546,
@@ -80405,7 +80422,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 222
+      "qztRank": 223
     },
     {
       "id": 1543904840,
@@ -80423,7 +80440,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 223
+      "qztRank": 224
     },
     {
       "id": 1125500343,
@@ -80437,7 +80454,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 224
+      "qztRank": 225
     },
     {
       "id": 365126806,
@@ -80449,7 +80466,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 225
+      "qztRank": 226
     },
     {
       "id": 1816268677,
@@ -80463,7 +80480,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 226
+      "qztRank": 227
     },
     {
       "id": 80794919,
@@ -80475,7 +80492,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 227
+      "qztRank": 228
     },
     {
       "id": 531496279,
@@ -80489,7 +80506,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 228
+      "qztRank": 229
     },
     {
       "id": 360035543,
@@ -80501,7 +80518,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 229
+      "qztRank": 230
     },
     {
       "id": 74564474,
@@ -80513,7 +80530,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 230
+      "qztRank": 231
     },
     {
       "id": 1291335291,
@@ -80525,7 +80542,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 231
+      "qztRank": 232
     },
     {
       "id": 1460058735,
@@ -80542,7 +80559,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 232
+      "qztRank": 233
     },
     {
       "id": 1035618075,
@@ -80558,7 +80575,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 233
+      "qztRank": 234
     },
     {
       "id": 244410468,
@@ -80575,7 +80592,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 234
+      "qztRank": 235
     },
     {
       "id": 1386194545,
@@ -80587,7 +80604,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 235
+      "qztRank": 236
     },
     {
       "id": 250112579,
@@ -80599,7 +80616,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 236
+      "qztRank": 237
     },
     {
       "id": 1535594465,
@@ -80613,7 +80630,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 237
+      "qztRank": 238
     },
     {
       "id": 224052580,
@@ -80631,7 +80648,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 238
+      "qztRank": 239
     },
     {
       "id": 1530008578,
@@ -80643,7 +80660,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 239
+      "qztRank": 240
     },
     {
       "id": 1434598487,
@@ -80655,7 +80672,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 240
+      "qztRank": 241
     },
     {
       "id": 687460752,
@@ -80667,7 +80684,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 241
+      "qztRank": 242
     },
     {
       "id": 1484622106,
@@ -80683,7 +80700,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 242
+      "qztRank": 243
     },
     {
       "id": 1291526136,
@@ -80699,7 +80716,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 243
+      "qztRank": 244
     },
     {
       "id": 48120659,
@@ -80715,7 +80732,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 244
+      "qztRank": 245
     },
     {
       "id": 493095816,
@@ -80727,7 +80744,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 245
+      "qztRank": 246
     },
     {
       "id": 58770014,
@@ -80744,7 +80761,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 246
+      "qztRank": 247
     },
     {
       "id": 1930070129,
@@ -80756,7 +80773,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 247
+      "qztRank": 248
     },
     {
       "id": 165501305,
@@ -80768,7 +80785,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 248
+      "qztRank": 249
     },
     {
       "id": 1852891990,
@@ -80780,7 +80797,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 249
+      "qztRank": 250
     },
     {
       "id": 1033282661,
@@ -80792,7 +80809,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 250
+      "qztRank": 251
     },
     {
       "id": 523352765,
@@ -80804,7 +80821,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 251
+      "qztRank": 252
     },
     {
       "id": 1507113953,
@@ -80822,7 +80839,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 252
+      "qztRank": 253
     },
     {
       "id": 1597477363,
@@ -80836,7 +80853,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 253
+      "qztRank": 254
     },
     {
       "id": 851650587,
@@ -80848,7 +80865,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 254
+      "qztRank": 255
     },
     {
       "id": 1094026249,
@@ -80862,7 +80879,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 255
+      "qztRank": 256
     },
     {
       "id": 1198863016,
@@ -80874,7 +80891,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 256
+      "qztRank": 257
     },
     {
       "id": 40573358,
@@ -80888,7 +80905,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 257
+      "qztRank": 258
     },
     {
       "id": 1996246874,
@@ -80900,7 +80917,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 258
+      "qztRank": 259
     },
     {
       "id": 935301380,
@@ -80916,7 +80933,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 259
+      "qztRank": 260
     },
     {
       "id": 1787255693,
@@ -80928,7 +80945,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 260
+      "qztRank": 261
     },
     {
       "id": 187213599,
@@ -80942,7 +80959,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 261
+      "qztRank": 262
     },
     {
       "id": 192642309,
@@ -80954,7 +80971,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 262
+      "qztRank": 263
     },
     {
       "id": 1826661109,
@@ -80966,7 +80983,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 263
+      "qztRank": 264
     },
     {
       "id": 737644753,
@@ -80984,7 +81001,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 264
+      "qztRank": 265
     },
     {
       "id": 1209229008,
@@ -81000,7 +81017,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 265
+      "qztRank": 266
     },
     {
       "id": 1882131461,
@@ -81019,7 +81036,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 266
+      "qztRank": 267
     },
     {
       "id": 262006688,
@@ -81038,7 +81055,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 267
+      "qztRank": 268
     },
     {
       "id": 1365725121,
@@ -81057,7 +81074,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 268
+      "qztRank": 269
     },
     {
       "id": 267975648,
@@ -81076,7 +81093,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 269
+      "qztRank": 270
     },
     {
       "id": 327193886,
@@ -81095,7 +81112,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 270
+      "qztRank": 271
     },
     {
       "id": 273160870,
@@ -81107,7 +81124,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 271
+      "qztRank": 272
     },
     {
       "id": 1104107376,
@@ -81119,7 +81136,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 272
+      "qztRank": 273
     },
     {
       "id": 1098102983,
@@ -81134,7 +81151,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 273
+      "qztRank": 274
     },
     {
       "id": 111745852,
@@ -81146,7 +81163,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 274
+      "qztRank": 275
     },
     {
       "id": 286103555,
@@ -81158,7 +81175,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 275
+      "qztRank": 276
     },
     {
       "id": 443911773,
@@ -81170,7 +81187,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 276
+      "qztRank": 277
     },
     {
       "id": 985849509,
@@ -81182,7 +81199,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 277
+      "qztRank": 278
     },
     {
       "id": 677094031,
@@ -81198,7 +81215,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 278
+      "qztRank": 279
     },
     {
       "id": 797221929,
@@ -81210,7 +81227,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 279
+      "qztRank": 280
     },
     {
       "id": 1474600709,
@@ -81222,7 +81239,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 280
+      "qztRank": 281
     },
     {
       "id": 1108764954,
@@ -81234,7 +81251,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 281
+      "qztRank": 282
     },
     {
       "id": 527236575,
@@ -81253,7 +81270,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 282
+      "qztRank": 283
     },
     {
       "id": 1206194600,
@@ -81269,7 +81286,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 283
+      "qztRank": 284
     },
     {
       "id": 402964989,
@@ -81283,7 +81300,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 284
+      "qztRank": 285
     },
     {
       "id": 393092136,
@@ -81295,7 +81312,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 285
+      "qztRank": 286
     },
     {
       "id": 644547806,
@@ -81307,7 +81324,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 286
+      "qztRank": 287
     },
     {
       "id": 1763124603,
@@ -81319,7 +81336,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 287
+      "qztRank": 288
     },
     {
       "id": 1962263362,
@@ -81331,7 +81348,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 288
+      "qztRank": 289
     },
     {
       "id": 586221290,
@@ -81343,7 +81360,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 289
+      "qztRank": 290
     },
     {
       "id": 1803027878,
@@ -81355,7 +81372,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 290
+      "qztRank": 291
     },
     {
       "id": 913180831,
@@ -81367,7 +81384,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 291
+      "qztRank": 292
     },
     {
       "id": 1435786149,
@@ -81383,7 +81400,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 292
+      "qztRank": 293
     },
     {
       "id": 1835124974,
@@ -81395,7 +81412,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 293
+      "qztRank": 294
     },
     {
       "id": 528771470,
@@ -81407,7 +81424,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 294
+      "qztRank": 295
     },
     {
       "id": 254867355,
@@ -81421,7 +81438,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 295
+      "qztRank": 296
     },
     {
       "id": 481289490,
@@ -81433,7 +81450,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 296
+      "qztRank": 297
     },
     {
       "id": 201616635,
@@ -81448,7 +81465,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 297
+      "qztRank": 298
     },
     {
       "id": 930019526,
@@ -81460,7 +81477,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 298
+      "qztRank": 299
     },
     {
       "id": 920320252,
@@ -81477,7 +81494,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 299
+      "qztRank": 300
     },
     {
       "id": 1701956338,
@@ -81489,7 +81506,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 300
+      "qztRank": 301
     },
     {
       "id": 401094473,
@@ -81508,7 +81525,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 301
+      "qztRank": 302
     },
     {
       "id": 1497367383,
@@ -81520,7 +81537,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 302
+      "qztRank": 303
     },
     {
       "id": 402931395,
@@ -81532,7 +81549,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 303
+      "qztRank": 304
     },
     {
       "id": 1145908018,
@@ -81544,7 +81561,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 304
+      "qztRank": 305
     },
     {
       "id": 433934306,
@@ -81556,7 +81573,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 305
+      "qztRank": 306
     },
     {
       "id": 1983131443,
@@ -81568,7 +81585,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 306
+      "qztRank": 307
     },
     {
       "id": 1679672600,
@@ -81587,7 +81604,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 307
+      "qztRank": 308
     },
     {
       "id": 1017332345,
@@ -81599,7 +81616,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 308
+      "qztRank": 309
     },
     {
       "id": 1423522773,
@@ -81611,7 +81628,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 309
+      "qztRank": 310
     },
     {
       "id": 802514766,
@@ -81623,7 +81640,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 310
+      "qztRank": 311
     },
     {
       "id": 352388472,
@@ -81635,7 +81652,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 311
+      "qztRank": 312
     },
     {
       "id": 460905746,
@@ -81654,7 +81671,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 312
+      "qztRank": 313
     },
     {
       "id": 406347104,
@@ -81666,7 +81683,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 313
+      "qztRank": 314
     },
     {
       "id": 310671545,
@@ -81678,7 +81695,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 314
+      "qztRank": 315
     },
     {
       "id": 234419974,
@@ -81690,7 +81707,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 315
+      "qztRank": 316
     },
     {
       "id": 319166874,
@@ -81702,7 +81719,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 316
+      "qztRank": 317
     },
     {
       "id": 1927392831,
@@ -81718,7 +81735,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 317
+      "qztRank": 318
     },
     {
       "id": 1893532780,
@@ -81730,7 +81747,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 318
+      "qztRank": 319
     },
     {
       "id": 1680311782,
@@ -81746,7 +81763,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 319
+      "qztRank": 320
     },
     {
       "id": 1144649081,
@@ -81758,7 +81775,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 320
+      "qztRank": 321
     },
     {
       "id": 193137265,
@@ -81772,7 +81789,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 321
+      "qztRank": 322
     },
     {
       "id": 1767843538,
@@ -81784,7 +81801,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 322
+      "qztRank": 323
     },
     {
       "id": 1706857850,
@@ -81796,7 +81813,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 323
+      "qztRank": 324
     },
     {
       "id": 191543473,
@@ -81808,7 +81825,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 324
+      "qztRank": 325
     },
     {
       "id": 355941523,
@@ -81820,7 +81837,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 325
+      "qztRank": 326
     },
     {
       "id": 394016978,
@@ -81832,7 +81849,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 326
+      "qztRank": 327
     },
     {
       "id": 394826657,
@@ -81844,7 +81861,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 327
+      "qztRank": 328
     },
     {
       "id": 98571920,
@@ -81856,7 +81873,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 328
+      "qztRank": 329
     },
     {
       "id": 1676671631,
@@ -81868,7 +81885,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 329
+      "qztRank": 330
     },
     {
       "id": 1957253499,
@@ -81880,7 +81897,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 330
+      "qztRank": 331
     },
     {
       "id": 50122900,
@@ -81892,7 +81909,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 331
+      "qztRank": 332
     },
     {
       "id": 1065827015,
@@ -81911,7 +81928,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 332
+      "qztRank": 333
     },
     {
       "id": 321309927,
@@ -81923,7 +81940,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 333
+      "qztRank": 334
     },
     {
       "id": 1904513482,
@@ -81935,7 +81952,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 334
+      "qztRank": 335
     },
     {
       "id": 1490062145,
@@ -81947,7 +81964,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 335
+      "qztRank": 336
     },
     {
       "id": 350371148,
@@ -81959,7 +81976,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 336
+      "qztRank": 337
     },
     {
       "id": 753006271,
@@ -81974,7 +81991,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 337
+      "qztRank": 338
     },
     {
       "id": 408149369,
@@ -81986,7 +82003,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 338
+      "qztRank": 339
     },
     {
       "id": 1234252453,
@@ -81998,7 +82015,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 339
+      "qztRank": 340
     },
     {
       "id": 1913768558,
@@ -82010,7 +82027,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 340
+      "qztRank": 341
     },
     {
       "id": 1759313206,
@@ -82022,7 +82039,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 341
+      "qztRank": 342
     },
     {
       "id": 1904034221,
@@ -82037,7 +82054,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 342
+      "qztRank": 343
     },
     {
       "id": 1185040946,
@@ -82053,7 +82070,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 343
+      "qztRank": 344
     },
     {
       "id": 452718367,
@@ -82072,7 +82089,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 344
+      "qztRank": 345
     },
     {
       "id": 256516967,
@@ -82086,7 +82103,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 345
+      "qztRank": 346
     },
     {
       "id": 411259500,
@@ -82104,7 +82121,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 346
+      "qztRank": 347
     },
     {
       "id": 1578083542,
@@ -82116,7 +82133,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 347
+      "qztRank": 348
     },
     {
       "id": 1549002821,
@@ -82128,7 +82145,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 348
+      "qztRank": 349
     },
     {
       "id": 1355753588,
@@ -82140,7 +82157,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 349
+      "qztRank": 350
     },
     {
       "id": 183363599,
@@ -82152,7 +82169,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 350
+      "qztRank": 351
     },
     {
       "id": 1693086328,
@@ -82169,7 +82186,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 351
+      "qztRank": 352
     },
     {
       "id": 204971433,
@@ -82181,7 +82198,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 352
+      "qztRank": 353
     },
     {
       "id": 288256251,
@@ -82193,7 +82210,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 353
+      "qztRank": 354
     },
     {
       "id": 418747680,
@@ -82205,7 +82222,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 354
+      "qztRank": 355
     },
     {
       "id": 216621245,
@@ -82217,7 +82234,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 355
+      "qztRank": 356
     },
     {
       "id": 71178929,
@@ -82229,7 +82246,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 356
+      "qztRank": 357
     },
     {
       "id": 1422768561,
@@ -82241,7 +82258,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 357
+      "qztRank": 358
     },
     {
       "id": 1861927023,
@@ -82253,7 +82270,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 358
+      "qztRank": 359
     },
     {
       "id": 351869903,
@@ -82269,7 +82286,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 359
+      "qztRank": 360
     },
     {
       "id": 1578305191,
@@ -82281,7 +82298,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 360
+      "qztRank": 361
     },
     {
       "id": 1882794553,
@@ -82293,7 +82310,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 361
+      "qztRank": 362
     },
     {
       "id": 71305709,
@@ -82305,7 +82322,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 362
+      "qztRank": 363
     },
     {
       "id": 2102072,
@@ -82321,7 +82338,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 363
+      "qztRank": 364
     },
     {
       "id": 332429672,
@@ -82333,7 +82350,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 364
+      "qztRank": 365
     },
     {
       "id": 1157004959,
@@ -82345,7 +82362,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 365
+      "qztRank": 366
     },
     {
       "id": 1216850291,
@@ -82357,7 +82374,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 366
+      "qztRank": 367
     },
     {
       "id": 558432348,
@@ -82375,7 +82392,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 367
+      "qztRank": 368
     },
     {
       "id": 46511615,
@@ -82387,7 +82404,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 368
+      "qztRank": 369
     },
     {
       "id": 1731399495,
@@ -82399,7 +82416,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 369
+      "qztRank": 370
     },
     {
       "id": 13035499,
@@ -82411,7 +82428,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 370
+      "qztRank": 371
     },
     {
       "id": 1239029821,
@@ -82423,7 +82440,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 371
+      "qztRank": 372
     },
     {
       "id": 119833736,
@@ -82435,7 +82452,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 372
+      "qztRank": 373
     },
     {
       "id": 501169080,
@@ -82450,7 +82467,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 373
+      "qztRank": 374
     },
     {
       "id": 640225087,
@@ -82462,7 +82479,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 374
+      "qztRank": 375
     },
     {
       "id": 1195126834,
@@ -82474,7 +82491,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 375
+      "qztRank": 376
     },
     {
       "id": 1866939781,
@@ -82486,7 +82503,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 376
+      "qztRank": 377
     },
     {
       "id": 521428265,
@@ -82498,7 +82515,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 377
+      "qztRank": 378
     },
     {
       "id": 596275349,
@@ -82510,7 +82527,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 378
+      "qztRank": 379
     },
     {
       "id": 868380795,
@@ -82526,7 +82543,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 379
+      "qztRank": 380
     },
     {
       "id": 1065711814,
@@ -82538,7 +82555,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 380
+      "qztRank": 381
     },
     {
       "id": 1629029232,
@@ -82550,7 +82567,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 381
+      "qztRank": 382
     },
     {
       "id": 496302111,
@@ -82565,7 +82582,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 382
+      "qztRank": 383
     },
     {
       "id": 858531252,
@@ -82577,7 +82594,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 383
+      "qztRank": 384
     },
     {
       "id": 1788129209,
@@ -82593,7 +82610,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 384
+      "qztRank": 385
     },
     {
       "id": 759663908,
@@ -82605,7 +82622,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 385
+      "qztRank": 386
     },
     {
       "id": 1446602176,
@@ -82617,7 +82634,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 386
+      "qztRank": 387
     },
     {
       "id": 19849782,
@@ -82633,7 +82650,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 387
+      "qztRank": 388
     },
     {
       "id": 1843652866,
@@ -82645,7 +82662,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 388
+      "qztRank": 389
     },
     {
       "id": 1815036750,
@@ -82657,7 +82674,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 389
+      "qztRank": 390
     },
     {
       "id": 696932101,
@@ -82669,7 +82686,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 390
+      "qztRank": 391
     },
     {
       "id": 796775649,
@@ -82686,7 +82703,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 391
+      "qztRank": 392
     },
     {
       "id": 759013418,
@@ -82702,7 +82719,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 392
+      "qztRank": 393
     },
     {
       "id": 808869381,
@@ -82714,7 +82731,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 393
+      "qztRank": 394
     },
     {
       "id": 1622917626,
@@ -82728,7 +82745,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 394
+      "qztRank": 395
     },
     {
       "id": 457765523,
@@ -82740,7 +82757,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 395
+      "qztRank": 396
     },
     {
       "id": 377406339,
@@ -82752,7 +82769,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 396
+      "qztRank": 397
     },
     {
       "id": 40265446,
@@ -82764,7 +82781,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 397
+      "qztRank": 398
     },
     {
       "id": 1696008632,
@@ -82776,7 +82793,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 398
+      "qztRank": 399
     },
     {
       "id": 831959573,
@@ -82788,7 +82805,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 399
+      "qztRank": 400
     },
     {
       "id": 1093554541,
@@ -82805,7 +82822,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 400
+      "qztRank": 401
     },
     {
       "id": 1203579141,
@@ -82817,7 +82834,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 401
+      "qztRank": 402
     },
     {
       "id": 56749797,
@@ -82829,7 +82846,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 402
+      "qztRank": 403
     },
     {
       "id": 1232819617,
@@ -82845,7 +82862,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 403
+      "qztRank": 404
     },
     {
       "id": 518287733,
@@ -82857,7 +82874,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 404
+      "qztRank": 405
     },
     {
       "id": 1700549307,
@@ -82869,7 +82886,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 405
+      "qztRank": 406
     },
     {
       "id": 906134707,
@@ -82881,7 +82898,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 406
+      "qztRank": 407
     },
     {
       "id": 218501450,
@@ -82893,7 +82910,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 407
+      "qztRank": 408
     },
     {
       "id": 885563861,
@@ -82905,7 +82922,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 408
+      "qztRank": 409
     },
     {
       "id": 1039244540,
@@ -82917,7 +82934,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 409
+      "qztRank": 410
     },
     {
       "id": 483256754,
@@ -82929,7 +82946,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 410
+      "qztRank": 411
     },
     {
       "id": 1321270125,
@@ -82948,7 +82965,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 411
+      "qztRank": 412
     },
     {
       "id": 185665760,
@@ -82964,7 +82981,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 412
+      "qztRank": 413
     },
     {
       "id": 1985342499,
@@ -82976,7 +82993,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 413
+      "qztRank": 414
     },
     {
       "id": 900847689,
@@ -82988,7 +83005,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 414
+      "qztRank": 415
     },
     {
       "id": 226232618,
@@ -83000,7 +83017,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 415
+      "qztRank": 416
     },
     {
       "id": 56567992,
@@ -83012,7 +83029,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 416
+      "qztRank": 417
     },
     {
       "id": 473322626,
@@ -83024,7 +83041,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 417
+      "qztRank": 418
     },
     {
       "id": 268354383,
@@ -83036,7 +83053,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 418
+      "qztRank": 419
     },
     {
       "id": 225320855,
@@ -83048,7 +83065,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 419
+      "qztRank": 420
     },
     {
       "id": 444349740,
@@ -83060,7 +83077,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 420
+      "qztRank": 421
     },
     {
       "id": 168171889,
@@ -83072,7 +83089,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 421
+      "qztRank": 422
     },
     {
       "id": 928278048,
@@ -83084,7 +83101,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 422
+      "qztRank": 423
     },
     {
       "id": 1807797143,
@@ -83096,7 +83113,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 423
+      "qztRank": 424
     },
     {
       "id": 1657340655,
@@ -83108,7 +83125,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 424
+      "qztRank": 425
     },
     {
       "id": 764580099,
@@ -83120,7 +83137,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 425
+      "qztRank": 426
     },
     {
       "id": 711683482,
@@ -83132,7 +83149,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 426
+      "qztRank": 427
     },
     {
       "id": 170521951,
@@ -83144,7 +83161,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 429
+      "qztRank": 430
     },
     {
       "id": 1856245488,
@@ -83156,7 +83173,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 430
+      "qztRank": 431
     },
     {
       "id": 32298615,
@@ -83168,7 +83185,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 431
+      "qztRank": 432
     },
     {
       "id": 1054260851,
@@ -83180,7 +83197,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 432
+      "qztRank": 433
     },
     {
       "id": 1877674556,
@@ -83197,7 +83214,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 433
+      "qztRank": 434
     },
     {
       "id": 1125233495,
@@ -83209,7 +83226,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 434
+      "qztRank": 435
     },
     {
       "id": 1238044009,
@@ -83221,7 +83238,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 435
+      "qztRank": 436
     },
     {
       "id": 1191738782,
@@ -83233,7 +83250,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 436
+      "qztRank": 437
     },
     {
       "id": 586150655,
@@ -83248,7 +83265,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 437
+      "qztRank": 438
     },
     {
       "id": 1436535655,
@@ -83265,7 +83282,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 438
+      "qztRank": 439
     },
     {
       "id": 1147270297,
@@ -83277,7 +83294,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 439
+      "qztRank": 440
     },
     {
       "id": 75342447,
@@ -83289,7 +83306,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 440
+      "qztRank": 441
     },
     {
       "id": 762975546,
@@ -83301,7 +83318,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 441
+      "qztRank": 442
     },
     {
       "id": 1306391993,
@@ -83317,7 +83334,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 442
+      "qztRank": 443
     },
     {
       "id": 1176554616,
@@ -83332,7 +83349,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 443
+      "qztRank": 444
     },
     {
       "id": 921999559,
@@ -83344,7 +83361,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 444
+      "qztRank": 445
     },
     {
       "id": 1537721047,
@@ -83356,7 +83373,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 445
+      "qztRank": 446
     },
     {
       "id": 1191247649,
@@ -83371,7 +83388,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 446
+      "qztRank": 447
     },
     {
       "id": 132855477,
@@ -83383,7 +83400,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 447
+      "qztRank": 448
     },
     {
       "id": 175114740,
@@ -83395,7 +83412,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 448
+      "qztRank": 449
     },
     {
       "id": 938903387,
@@ -83407,7 +83424,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 449
+      "qztRank": 450
     },
     {
       "id": 278492886,
@@ -83419,7 +83436,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 450
+      "qztRank": 451
     },
     {
       "id": 1129103485,
@@ -83433,7 +83450,7 @@
       "date": "2026-10-25",
       "source": "qzt",
       "page": "qzt",
-      "qztRank": 451
+      "qztRank": 452
     },
     {
       "id": 823441202,
