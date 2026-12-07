@@ -172,7 +172,8 @@ textarea{resize:vertical;font-size:13px;line-height:1.6}
 .move-box .btn-s{padding:4px 10px;font-size:11px;border-radius:6px;cursor:pointer}
 
 /* 评论列表 */
-.cwrap{width:100%;min-width:0;padding:8px 0;transition:background .2s}
+.cwrap{width:100%;min-width:0;padding:8px 0;transition:background .2s;content-visibility:auto;contain-intrinsic-size:auto 140px}
+.cwrap.cv-off{content-visibility:visible}/* 2026-12-07：正在答/改的卡片必须恢复渲染，否则 content-visibility 的 paint 裁剪会把输入框裁掉（.game 那块 2026-10-27 踩过） *//* 2026-12-07：评论区可能上千条，屏幕外的卡片不再参与布局/绘制，否则插入一个回复框就要重排整页，实测卡 10 秒 */
 .cwrap:not(:last-child){border-bottom:1px solid #f0eee8}
 .cwrap:first-child{padding-top:0}
 .creply{width:calc(100% - 20px);min-width:0;margin:2px 0 2px 20px;border-left:3px solid #e0c0c1;background:#fcfaf8;border-radius:0 8px 8px 0;padding:8px 14px}
@@ -4151,6 +4152,24 @@ async function loadComments() {
       const replyMap = {};
       all.filter(c => c.pid).forEach(c => { (replyMap[c.pid] = replyMap[c.pid] || []).push(c); });
       const parents = all.filter(c => !c.pid);
+      // 2026-12-07：编辑框同样改成「点编辑才创建、取消/保存后移除」。
+      // 1725 条评论时，每条都预渲染一个 textarea + 2 个按钮，光表单控件就上万，
+      // 点一下任何按钮都要全文档重算，站长实测整窗无响应约 10 秒。
+      // 关掉某个回复/编辑框：先给卡片解除渲染豁免，再移除 DOM
+      function closeBoxEl(el) {
+        if (!el) return;
+        const cw = el.closest('.cwrap');
+        if (cw) cw.classList.remove('cv-off');
+        el.remove();
+      }
+      function eboxHtml(c) {
+        return `
+            <div class="editbox" id="eb-${esc(c.id)}" style="margin-top:8px">
+              <textarea id="ec-${esc(c.id)}" style="min-height:50px;width:100%;margin-bottom:6px">${esc(c.content)}</textarea>
+              <button class="btn btn-p" data-savedit="${esc(c.id)}" data-curl="${esc(c.url || '')}">保存</button>
+              <button class="btn btn-s" data-canceledit="${esc(c.id)}">取消</button>
+            </div>`;
+      }
       // 2026-12-07：回复框改成「点回复才创建、取消/发表就移除」。
       // 之前每条评论都预渲染一个隐藏 .rbox（2 input + textarea + 2 按钮），
       // 评论多时表单控件几千个，显示/隐藏任意一个都会触发全文档表单状态重算，
@@ -4188,11 +4207,6 @@ async function loadComments() {
               <button class="btn btn-s" data-edit="${esc(c.id)}">编辑</button>
               <button class="del" data-dcid="${esc(c.id)}" data-pid="${esc(c.pid || '')}">删除</button>
               ${!c.pinned ? `<button class="btn btn-s" data-rp="${esc(c.id)}">回复</button>` : ''}
-            </div>
-            <div class="editbox" id="eb-${esc(c.id)}" style="display:none;margin-top:8px">
-              <textarea id="ec-${esc(c.id)}" style="min-height:50px;width:100%;margin-bottom:6px">${esc(c.content)}</textarea>
-              <button class="btn btn-p" data-savedit="${esc(c.id)}" data-curl="${esc(c.url || '')}">保存</button>
-              <button class="btn btn-s" data-canceledit="${esc(c.id)}">取消</button>
             </div>
           </div>
         </div>`;
@@ -4267,10 +4281,11 @@ async function loadComments() {
         b.onclick = () => {
           const id = b.dataset.rp;
           const exist = $('rbox-' + id);
-          if (exist) { exist.remove(); return; }          // 再点一次收起
+          if (exist) { closeBoxEl(exist); return; }        // 再点一次收起
           const cw = b.closest('.cwrap');
           const c = all.find(x => x.id === id);
           if (!cw || !c) return;
+          cw.classList.add('cv-off');
           cw.insertAdjacentHTML('beforeend', rboxHtml(c));
           const nb = $('rbox-' + id);
           if (nb) {
@@ -4281,7 +4296,7 @@ async function loadComments() {
         };
       });
       [...rootEl.querySelectorAll('[data-cancel]')].forEach(b => {
-        b.onclick = () => { const el = $('rbox-' + b.dataset.cancel); if (el) el.remove(); };
+        b.onclick = () => closeBoxEl($('rbox-' + b.dataset.cancel));
       });
       [...rootEl.querySelectorAll('[data-send]')].forEach(b => {
         b.onclick = async () => {
@@ -4316,8 +4331,7 @@ async function loadComments() {
               else { wrap = document.createElement('div'); wrap.className = 'creply-wrap'; wrap.dataset.rparent = id; myCwrap.after(wrap); }
             }
             if (wrap) { wrap.innerHTML = ''; addReplies(wrap.dataset.rparent || id, wrap); bindCommentActions(wrap); }
-            const _rb = $('rbox-' + id);
-            if (_rb) _rb.remove();
+            closeBoxEl($('rbox-' + id));
             show(stC, '回复已发布并插入列表，可继续回复其他人。', 'ok');
           } catch (e) {
             show(stC, '回复失败：' + e.message, 'err');
@@ -4325,10 +4339,25 @@ async function loadComments() {
         };
       });
       [...rootEl.querySelectorAll('[data-edit]')].forEach(b => {
-        b.onclick = () => { const el = $('eb-' + b.dataset.edit); el.style.display = el.style.display === 'none' ? 'block' : 'none'; };
+        b.onclick = () => {
+          const id = b.dataset.edit;
+          const exist = $('eb-' + id);
+          if (exist) { closeBoxEl(exist); return; }        // 再点一次收起
+          const cw = b.closest('.cwrap');
+          const c = all.find(x => x.id === id);
+          if (!cw || !c) return;
+          cw.classList.add('cv-off');
+          cw.insertAdjacentHTML('beforeend', eboxHtml(c));
+          const nb = $('eb-' + id);
+          if (nb) {
+            bindCommentActions(nb);
+            const ta = $('ec-' + id);
+            if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+          }
+        };
       });
       [...rootEl.querySelectorAll('[data-canceledit]')].forEach(b => {
-        b.onclick = () => { $('eb-' + b.dataset.canceledit).style.display = 'none'; };
+        b.onclick = () => closeBoxEl($('eb-' + b.dataset.canceledit));
       });
       [...rootEl.querySelectorAll('[data-savedit]')].forEach(b => {
         b.onclick = async () => {
