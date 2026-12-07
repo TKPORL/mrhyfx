@@ -206,7 +206,7 @@ textarea{resize:vertical;font-size:13px;line-height:1.6}
 .lnk-acts .lnk-undo:hover{background:#2f6fed;border-color:#2f6fed;color:#fff}
 /* 有值才显示「删除」；清空后换成「回退」 */
 .lnk-del,.lnk-undo{display:none}
-.lnk-wrap:has(input:not(:placeholder-shown)) .lnk-del{display:inline-block}
+.lnk-wrap input:not(:placeholder-shown)~.lnk-acts .lnk-del{display:inline-block}/* 2026-12-07：原来是 :has()，每次表单状态变化都要全文档重算，改兄弟选择器 */
 .lnk-wrap.can-undo .lnk-undo{display:inline-block}
 .lnk-wrap.can-undo .lnk-del{display:none}
 .links input[type=text]{padding-top:13px;padding-bottom:13px}
@@ -4151,6 +4151,24 @@ async function loadComments() {
       const replyMap = {};
       all.filter(c => c.pid).forEach(c => { (replyMap[c.pid] = replyMap[c.pid] || []).push(c); });
       const parents = all.filter(c => !c.pid);
+      // 2026-12-07：回复框改成「点回复才创建、取消/发表就移除」。
+      // 之前每条评论都预渲染一个隐藏 .rbox（2 input + textarea + 2 按钮），
+      // 评论多时表单控件几千个，显示/隐藏任意一个都会触发全文档表单状态重算，
+      // 站长反馈点「回复」「取消」浏览器卡 1~2 秒。
+      function rboxHtml(c) {
+        return `
+          <div class="rbox" id="rbox-${esc(c.id)}">
+            <div class="rrow">
+              <input type="text" id="rn-${esc(c.id)}" placeholder="站长昵称" value="${esc(lsGet('mrhx_admin_nick') || '站长')}">
+              <input type="email" id="re-${esc(c.id)}" placeholder="站长邮箱" value="${esc(((lsGet('mrhx_admin_email') === 'mrhx@tkporl.github.io') ? '' : (lsGet('mrhx_admin_email') || '')) || 'Tsinhos@qq.com')}">
+            </div>
+            <textarea id="rc-${esc(c.id)}" placeholder="回复内容…" style="min-height:60px"></textarea>
+            <div class="row">
+              <button class="btn btn-p" data-send="${esc(c.id)}" data-rtop="${esc(c.id)}" data-rurl="${esc(c.url || '')}" data-mail="${esc(c.email)}" data-tonick="${esc(c.nick || '匿名')}">发表回复</button>
+              <button class="btn btn-s" data-cancel="${esc(c.id)}">取消</button>
+            </div>
+          </div>`;
+      }
       function renderComment(c, isReply, hasReplies) {
         const topId = c.pid || c.id;
         const pinBtn = (!c.pid) ? `<button class="btn btn-s" data-pin="${esc(c.id)}" data-pinned="${c.pinned ? 1 : 0}">${c.pinned ? '取消置顶' : '置顶'}</button>` : '';
@@ -4175,17 +4193,6 @@ async function loadComments() {
               <textarea id="ec-${esc(c.id)}" style="min-height:50px;width:100%;margin-bottom:6px">${esc(c.content)}</textarea>
               <button class="btn btn-p" data-savedit="${esc(c.id)}" data-curl="${esc(c.url || '')}">保存</button>
               <button class="btn btn-s" data-canceledit="${esc(c.id)}">取消</button>
-            </div>
-          </div>
-          <div class="rbox" id="rbox-${esc(c.id)}" style="display:none">
-            <div class="rrow">
-              <input type="text" id="rn-${esc(c.id)}" placeholder="站长昵称" value="${esc(lsGet('mrhx_admin_nick') || '站长')}">
-              <input type="email" id="re-${esc(c.id)}" placeholder="站长邮箱" value="${esc(((lsGet('mrhx_admin_email') === 'mrhx@tkporl.github.io') ? '' : (lsGet('mrhx_admin_email') || '')) || 'Tsinhos@qq.com')}">
-            </div>
-            <textarea id="rc-${esc(c.id)}" placeholder="回复内容…" style="min-height:60px"></textarea>
-            <div class="row">
-              <button class="btn btn-p" data-send="${esc(c.id)}" data-rtop="${esc(c.id)}" data-rurl="${esc(c.url || '')}" data-mail="${esc(c.email)}" data-tonick="${esc(c.nick || '匿名')}">发表回复</button>
-              <button class="btn btn-s" data-cancel="${esc(c.id)}">取消</button>
             </div>
           </div>
         </div>`;
@@ -4258,12 +4265,23 @@ async function loadComments() {
       });
       [...rootEl.querySelectorAll('[data-rp]')].forEach(b => {
         b.onclick = () => {
-          const el = $('rbox-' + b.dataset.rp);
-          el.style.display = el.style.display === 'none' ? 'block' : 'none';
+          const id = b.dataset.rp;
+          const exist = $('rbox-' + id);
+          if (exist) { exist.remove(); return; }          // 再点一次收起
+          const cw = b.closest('.cwrap');
+          const c = all.find(x => x.id === id);
+          if (!cw || !c) return;
+          cw.insertAdjacentHTML('beforeend', rboxHtml(c));
+          const nb = $('rbox-' + id);
+          if (nb) {
+            bindCommentActions(nb);                       // 新插入的框要自己绑一次事件
+            const ta = $('rc-' + id);
+            if (ta) ta.focus();
+          }
         };
       });
       [...rootEl.querySelectorAll('[data-cancel]')].forEach(b => {
-        b.onclick = () => { $('rbox-' + b.dataset.cancel).style.display = 'none'; };
+        b.onclick = () => { const el = $('rbox-' + b.dataset.cancel); if (el) el.remove(); };
       });
       [...rootEl.querySelectorAll('[data-send]')].forEach(b => {
         b.onclick = async () => {
@@ -4298,8 +4316,8 @@ async function loadComments() {
               else { wrap = document.createElement('div'); wrap.className = 'creply-wrap'; wrap.dataset.rparent = id; myCwrap.after(wrap); }
             }
             if (wrap) { wrap.innerHTML = ''; addReplies(wrap.dataset.rparent || id, wrap); bindCommentActions(wrap); }
-            $('rbox-' + id).style.display = 'none';
-            $('rc-' + id).value = '';
+            const _rb = $('rbox-' + id);
+            if (_rb) _rb.remove();
             show(stC, '回复已发布并插入列表，可继续回复其他人。', 'ok');
           } catch (e) {
             show(stC, '回复失败：' + e.message, 'err');
