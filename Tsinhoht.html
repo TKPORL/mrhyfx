@@ -1661,8 +1661,14 @@ function gameHtml(c, imgPaths) {
       // 2026-10-13 解压码：存进 note 文本（前台脚本会渲染成可一键复制的按钮），拼接前先清旧标记保证幂等
       // 2026-10-21 修复：旧清洗正则只认英文数字码，中文/含空格码（如「天生牛牛 或者 脸红红」）清不掉会重复拼行 → 改为清整行
       // 2026-11-01：清旧标记时同步放宽（认「解压密码」、冒号可省略），否则「解压码悦悦」会残留、前台拆不出来
-      const _ic = String(c.intro || '').replace(/\s*(?:解压码|解压密码|作弊码|赞助码)\s*[:：][^\n]*/g, '')
-        .replace(/\s*(?:解压码|解压密码|作弊码|赞助码)[ \t]*(?!是|请|见|在|如|为|参考|查看|获取|咨询|私信|留言|后台|群)[^\s<：:，。；、（）()【】「」]{2,40}/g, '').trim();
+      // 2026-12-07 修「解压码会消失」：**三个码框全空时不动 intro**。
+      //   旧逻辑无条件把所有「解压码/作弊码/赞助码」行从 intro 删掉，只有框里有值才拼回，
+      //   于是编辑保存一次（框没回填成功）就把介绍里原有的码永久删了 —— 站长反馈同一帖反复丢码。
+      const _anyCode = !!(String(c.unzip || '').trim() || String(c.cheat || '').trim() || String(c.sponsor || '').trim());
+      const _ic = _anyCode
+        ? String(c.intro || '').replace(/\s*(?:解压码|解压密码|作弊码|赞助码)\s*[:：][^\n]*/g, '')
+            .replace(/\s*(?:解压码|解压密码|作弊码|赞助码)[ \t]*(?!是|请|见|在|如|为|参考|查看|获取|咨询|私信|留言|后台|群)[^\s<：:，。；、（）()【】「」]{2,40}/g, '').trim()
+        : String(c.intro || '').trim();
       const _nt = _ic
         + (c.unzip ? (_ic ? '\n' : '') + '解压码：' + c.unzip : '')
         + (c.cheat ? '\n作弊码：' + c.cheat : '')
@@ -3440,10 +3446,15 @@ function parseCollectionDoc(doc) {
     const unzip = _pickSb('解压码|解压密码');
     const cheat = _pickSb('作弊码');
     const sponsor = _pickSb('赞助码');
-    const introClean = intro
-      .replace(/\s*(?:解压码|解压密码|作弊码|赞助码)\s*[:：][^\n]*/g, '')
-      .replace(/\s*(?:解压码|解压密码|作弊码|赞助码)[ \t]*(?!是|请|见|在|如|为|参考|查看|获取|咨询|私信|留言|后台|群)[^\s<：:，。；、（）()【】「」]{2,40}/g, '')
-      .trim();
+    // 2026-12-07 同款修复：三个码都没提取到时**保留 intro 原样**，
+    //   否则解析合集时先把码删掉、unzip 又是空，回填到表单就是空框，保存一次码就没了
+    const _anyCodeSb = !!(unzip || cheat || sponsor);
+    const introClean = _anyCodeSb
+      ? intro
+          .replace(/\s*(?:解压码|解压密码|作弊码|赞助码)\s*[:：][^\n]*/g, '')
+          .replace(/\s*(?:解压码|解压密码|作弊码|赞助码)[ \t]*(?!是|请|见|在|如|为|参考|查看|获取|咨询|私信|留言|后台|群)[^\s<：:，。；、（）()【】「」]{2,40}/g, '')
+          .trim()
+      : intro.trim();
     return {
       name: nameEl ? nameEl.textContent.trim() : '',
       intro: introClean, unzip, cheat, sponsor, imgs, linkM, linkB, customName, customUrl
