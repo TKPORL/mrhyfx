@@ -1384,15 +1384,21 @@ function collectDraft() {
   };
 }
 function writeDraftNow() {
+  // 2026-12-09：**先序列化一次再写**。原来是把 JSON 写进 _tmp、再读回来写正式 key，
+  //   一停手就 2 次 JSON.stringify + 4 次 localStorage IO；后台加到 140 张卡时明显卡。
   const d = collectDraft();
-  lsSet(DRAFT_FORM + '_tmp', JSON.stringify(d.form));
-  lsSet(DRAFT_HTML + '_tmp', JSON.stringify(d.html));
-  lsSet(DRAFT_FORM, lsGet(DRAFT_FORM + '_tmp'));
-  lsSet(DRAFT_HTML, lsGet(DRAFT_HTML + '_tmp'));
+  const fJson = JSON.stringify(d.form);
+  const hJson = JSON.stringify(d.html);
+  lsSet(DRAFT_FORM + '_tmp', fJson);   // 先写临时 key：万一写正式 key 时崩了，草稿还在
+  lsSet(DRAFT_HTML + '_tmp', hJson);
+  lsSet(DRAFT_FORM, fJson);
+  lsSet(DRAFT_HTML, hJson);
 }
 function saveDraft() {
   clearTimeout(draftTimer);
-  draftTimer = setTimeout(writeDraftNow, 400);
+  // 2026-12-09：400ms → 900ms。卡片多时 collectDraft() 要读上千个字段，
+  //   400ms 太容易被连续输入反复触发；900ms 只在真正停手后才落盘。
+  draftTimer = setTimeout(writeDraftNow, 900);
 }
 // 立即写盘版：用在「刚粘贴完链接」这类关键动作后。
 // 2026-07-07 实测事故：saveDraft 有 400ms 防抖，粘贴链接后若在窗口内刷新/切换，
