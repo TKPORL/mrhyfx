@@ -2468,7 +2468,19 @@ PS：请勿在线解压，网盘先保存游戏避免压缩损坏，下载后把
   b.classList.add('show');
   function maxScroll() { return document.documentElement.scrollHeight - window.innerHeight; }
   // 2026-10-10：滚到"底部"的目标改为评论区上方（上一期/下一期导航处）——用户要的是看完游戏而不是评论；无评论区时回退真底部
+  // 2026-12-09：getBoundingClientRect / scrollHeight 都会**强制同步重排**。
+  //   原来 glide() 每帧调一次 targetY()、t() 每帧调三次，一帧 6 次全页 reflow，
+  //   帖子游戏多时点 ↓ 就肉眼可见地卡（手动滚动触发次数少，所以不卡）。
+  //   现在 250ms 内复用同一个结果，滚动中仍能跟上 content-visibility 引起的高度变化。
+  var _tyCache = 0, _tyAt = 0;
   function targetY() {
+    var _now = Date.now();
+    if (_tyCache && _now - _tyAt < 250) return _tyCache;
+    var _r = _targetYRaw();
+    _tyCache = _r; _tyAt = _now;
+    return _r;
+  }
+  function _targetYRaw() {
     // 2026-10-14（站长）：滚到底不要贴页面最底，停在评论区——让用户"看得见评论区"，暗示下面能评论。
     //   优先评论区，其次上一期/下一期导航，都没有才回退真底部；视口 30%（最多 200px）留给上一屏内容。
     var el = document.getElementById('mrhx-comments') || document.querySelector('.mrhx-navrow');
@@ -2522,9 +2534,10 @@ PS：请勿在线解压，网盘先保存游戏避免压缩损坏，下载后把
     // 方向感知：最近一次是往下滑就提供"去底部↓"，往上滑就"回顶部↑"；贴顶强制↓、贴底强制↑。
     var dirDown = y >= lastY; lastY = y;
     var nearTop = y < 100;
-    var nearBottom = targetY() - y < 100;
+    var _ty = targetY();                 // 只算一次（原来这里调了 3 次，等于 3 次强制重排）
+    var nearBottom = _ty - y < 100;
     // 箭头表示「下一次点击会去哪」：动画中就是反向，静止时按位置判断
-    var next = dir !== 0 ? -dir : (y > targetY() / 2 ? -1 : 1);
+    var next = dir !== 0 ? -dir : (y > _ty / 2 ? -1 : 1);
     if (dir === 0 && nearTop) next = 1;
     if (dir === 0 && nearBottom) next = -1;
     b.textContent = next > 0 ? '↓' : '↑';
@@ -2532,12 +2545,16 @@ PS：请勿在线解压，网盘先保存游戏避免压缩损坏，下载后把
     b.onclick = toggleScroll;
     b.classList.add('show');
   }
-  var lastY = 0;
+  var lastY = 0, _tBusy = false, _lastTxt = '';
   function onUserScroll() { if (dir !== 0) stopAnim(); }
   window.addEventListener('wheel', onUserScroll, { passive: true });
   window.addEventListener('touchstart', onUserScroll, { passive: true });
   window.addEventListener('keydown', onUserScroll);
-  window.addEventListener('scroll', t, { passive: true });
+  window.addEventListener('scroll', function () {
+    if (_tBusy) return;
+    _tBusy = true;
+    requestAnimationFrame(function () { _tBusy = false; t(); });
+  }, { passive: true });
   t();
 })();
 </script>
