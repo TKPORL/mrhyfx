@@ -2716,27 +2716,44 @@ MELFIAS－苍红界域（メルフィアス 蒼紅のヴァージェ）Ver26.04.
   //   而且滚动过程中 t() 会翻转按钮方向，第二下点到的其实是另一个函数。
   //   现在统一成一套自绘动画：同一方向进行中就忽略重复点击、动画期间锁死方向、最后 320px 减速收尾。
   //   手动滚轮 / 触摸 / 键盘仍可打断（不然会失控）。
-  var raf = 0, dir = 0;
+  var raf = 0, dir = 0, endTimer = 0;
   function stopAnim() {
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    clearTimeout(endTimer); endTimer = 0;
+    if (dir !== 0) {
+      // 原生 smooth 不能被 cancelAnimationFrame 停：立刻定位到当前位置即可打断它
+      var cy = window.scrollY || document.documentElement.scrollTop || 0;
+      try { window.scrollTo({ top: cy, behavior: 'auto' }); } catch (e) { window.scrollTo(0, cy); }
+    }
     dir = 0;
   }
+  // 2026-12-09（站长第二次反馈「点了之后一滑一停、持续性掉帧，手动滑很流畅」）：
+  //   根因是**逐帧 JS scrollTo** —— 每帧都占用主线程，而手动滑动是浏览器合成线程在处理，
+  //   所以手动滑流畅、点按钮掉帧。改成浏览器原生平滑滚动（semantic = 合成线程动画），
+  //   主线程不再逐帧参与，列表再长也不掉帧。
   function glide(d) {
     stopAnim();
     dir = d;
-    var v = 0;
-    var frame = function () {
+    var ty = d > 0 ? targetY() : 0;
+    var y0 = window.scrollY || document.documentElement.scrollTop || 0;
+    if (Math.abs(ty - y0) <= 2) { dir = 0; t(); return; }
+    try {
+      window.scrollTo({ top: ty, behavior: 'smooth' });
+    } catch (e) {
+      window.scrollTo(0, ty);   // 老浏览器不支持 options，直接跳
+    }
+    // 原生 smooth 没有可靠的结束回调：scrollend 只有新浏览器有，所以用「位置不再变」兜底
+    clearTimeout(endTimer);
+    var lastY = y0, sameCount = 0;
+    var watch = function () {
       var y = window.scrollY || document.documentElement.scrollTop || 0;
-      var ty = d > 0 ? targetY() : 0;
-      var dist = ty - y;
-      var ad = Math.abs(dist);
-      if (ad <= 2) { stopAnim(); t(); return; }
-      v = Math.min(v + 2.2, 96);
-      var step = ad < 320 ? Math.max(1.2, ad * 0.24) : Math.min(v, ad);
-      window.scrollTo(0, y + (dist > 0 ? step : -step));
-      raf = requestAnimationFrame(frame);
+      if (Math.abs(y - ty) <= 2) { dir = 0; t(); return; }
+      if (Math.abs(y - lastY) < 1) sameCount++; else sameCount = 0;
+      lastY = y;
+      if (sameCount >= 2) { dir = 0; t(); return; }   // 连续两拍没动 = 停了（被用户打断或到了）
+      endTimer = setTimeout(watch, 90);
     };
-    raf = requestAnimationFrame(frame);
+    endTimer = setTimeout(watch, 90);
   }
   // 2026-11-01 站长二次澄清：不是「同方向忽略」，而是**每次点击立刻打断上一次并反向**。
   //   正在滚 → 反向；静止 → 过了一半回顶、否则到底。箭头跟着"下一次去向"变。
