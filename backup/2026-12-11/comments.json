@@ -506,7 +506,7 @@
       "replied": false
     },
     {
-      "id": "1f5acd41-d3c9-4276-bfb0-b1e663dea09b",
+      "id": "9c71a11f-9aec-444d-a0d1-5ba2d483a113",
       "url": "/qzt.html",
       "pid": null,
       "nick": "艾畅",
@@ -518,7 +518,7 @@
       "replied": false
     },
     {
-      "id": "9c71a11f-9aec-444d-a0d1-5ba2d483a113",
+      "id": "1f5acd41-d3c9-4276-bfb0-b1e663dea09b",
       "url": "/qzt.html",
       "pid": null,
       "nick": "艾畅",
@@ -4438,7 +4438,7 @@
       "content": "图片已采用Tsinho图床 现在图片加载速度会快些\n想找什么游戏直接在评论区留言即可 求游戏后多观察邮箱信息 找到后系统会自动通知到你评论时填写的游戏里",
       "created_at": "2026-09-22T00:44:23.017625+00:00",
       "is_admin": false,
-      "pinned": true,
+      "pinned": false,
       "replied": false
     },
     {
