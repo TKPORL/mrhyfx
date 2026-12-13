@@ -2,6 +2,7 @@
   "_readme": "多仓库图片分发配置（2026-12-13）。hosts[tag] = 该帖图片所在仓库；未登记的 tag 留在主仓 TKPORL/mrhyfx。active = 新帖图片默认进哪个仓库（后台发布器读它）。改完必须提交，gen.js 与后台都读这一份。",
   "active": "TKPORL/mrhyfx-img2",
   "hosts": {
-    "cesitie": "TKPORL/mrhyfx-img2"
+    "cesitie": "TKPORL/mrhyfx-img2",
+    "2026910pc": "TKPORL/mrhyfx-img2"
   }
 }

@@ -1217,6 +1217,18 @@ async function localize(html, tag) {
   // 2026-12-13：负向先行符 (?![\w-]) 保证卫星仓（mrhyfx-img2@main）不被误改写到主仓
   html = html.replace(/(?:cdn|gcore|fastly|testingcf)\.jsdelivr\.net\/gh\/TKPORL\/mrhyfx(?![\w-])@[^/"]+/g, `${CDN_URL.replace(/^https:\/\//, '')}`);
   html = html.replace(/https:\/\/(?:cdn|gcore|fastly|testingcf)\.jsdelivr\.net\/gh\/TKPORL\/mrhyfx(?![\w-])@main/g, CDN_URL);
+  // 2026-12-13：多仓库图片迁移——已登记到卫星仓的 tag，把主仓绝对图片地址改写为卫星仓地址。
+  //   只匹配 `…/mrhyfx/assets/<tag>/`（带尾部斜杠），所以 20261213pc 不会误命中 20261213pcaz；
+  //   assets/thumb/、assets/game/、assets/imgbed/ 不在此前缀内，天然不受影响。
+  //   hosts 为空时整段不执行 → 生成结果与改动前逐字节一致。
+  for (const _t of Object.keys((IMG_HOSTS && IMG_HOSTS.hosts) || {})) {
+    if (!_t) continue;
+    const _from = `https://tkporl.github.io/mrhyfx/assets/${_t}/`;
+    if (html.indexOf(_from) < 0) continue;
+    const _repo = String(IMG_HOSTS.hosts[_t] || '').split('/').pop();
+    if (!_repo) continue;
+    html = html.split(_from).join(`https://tkporl.github.io/${_repo}/assets/${_t}/`);
+  }
   // 移除幕布导出的内嵌字体（@font-face base64）
   html = html.replace(/@font-face\s*\{[^}]*font-family\s*:\s*['"]?mm-iconfont['"]?;[^}]*\}/g, '');
   html = html.replace(/\.mm-iconfont::before\s*\{[^}]*\}/g, '');
@@ -1422,6 +1434,20 @@ function verify(days, index, searchIndex) {
     });
   }
 
+  // 2026-12-13：多仓库图片迁移的发布闸门 —— 已登记的 tag，生成物里不得再出现主仓图片地址，
+  //   出现即视为改写漏掉（首页封面 / 搜索索引 / 帖子正文 / 日页 全查）。
+  const _hostTags = Object.keys((IMG_HOSTS && IMG_HOSTS.hosts) || {});
+  if (_hostTags.length) {
+    const _residual = (label, text) => {
+      for (const _t of _hostTags) {
+        const needle = `https://tkporl.github.io/mrhyfx/assets/${_t}/`;
+        if (String(text).indexOf(needle) >= 0) errors.push(`残留主仓图片地址（${label}）: assets/${_t}/`);
+      }
+    };
+    _residual('首页', index);
+    if (searchIndex) _residual('搜索索引', JSON.stringify(searchIndex));
+    for (const d of days) _residual(d.file, fs.readFileSync(d.file, 'utf8'));
+  }
   // #9（2026-09-09 事故教训）：全部游戏页/今日页不再跳过数量校验，不足下限直接报错终止发布
   const qzt = days.find(d => d.file === 'qzt.html');
   const QZT_MIN = 72; // 2026-09-09 事故后定的下限：丢到 66 款时必须拦截
