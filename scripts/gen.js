@@ -3,6 +3,7 @@ const path = require('path');
 const crypto = require('crypto');
 const sharp = require('sharp');
 const { execSync } = require('child_process');
+const { loadImgHosts, repoForTag, baseForImgPath, DEFAULT_REPO } = require('./img-hosts');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -523,6 +524,11 @@ const disclaimerFoot = (brief) => {
 // 图片域名统一用 cdn.jsdelivr.net（站长实测：新上传图偶有缓存延迟但可用；gcore 等镜像在站长网络下反而不可靠）。
 //   历史页面里残留的其他 jsdelivr 镜像域名会被 localize 统一改写回主域
 let CDN_URL = 'https://cdn.jsdelivr.net/gh/TKPORL/mrhyfx@main';
+
+// ★多仓库图片分发（2026-12-13）：主仓 assets 已 22076 文件 / 991MB，逼近 Pages 每仓 1GB 软上限。
+//   图片按帖子 tag 分仓（一个帖子的图在同一仓），映射表在仓库根的 img-hosts.json。
+//   hosts 里没登记的 tag 仍走主仓，行为与从前完全一致（本次新增的 hosts 为空 = 零影响）。
+const IMG_HOSTS = loadImgHosts(path.join(__dirname, '..'));
 // 自建图床（CloudFlare-ImgBed）直链：帖子发布时若走图床模式，图片 src 是图床完整外链。
 //   这些链接必须原样保留，不能被 localize 当外链下载回 GitHub 仓库（等于白搬），也不能被改写成 jsDelivr。
 //   域名从 site.json 的 imgbed.baseUrl 读（后台「保存配置到站点」写入）；额外兜底内置当前已知图床域名，防止漏配。
@@ -1207,8 +1213,9 @@ function iconTitle(d) {
 
 async function localize(html, tag) {
   // #15：先把所有旧 CDN 链接（任意 jsdelivr 镜像域名/任意 tag）统一改写到主源 @main，不需要重新下载
-  html = html.replace(/(?:cdn|gcore|fastly|testingcf)\.jsdelivr\.net\/gh\/TKPORL\/mrhyfx@[^/"]+/g, `${CDN_URL.replace(/^https:\/\//, '')}`);
-  html = html.replace(/https:\/\/(?:cdn|gcore|fastly|testingcf)\.jsdelivr\.net\/gh\/TKPORL\/mrhyfx@main/g, CDN_URL);
+  // 2026-12-13：负向先行符 (?![\w-]) 保证卫星仓（mrhyfx-img2@main）不被误改写到主仓
+  html = html.replace(/(?:cdn|gcore|fastly|testingcf)\.jsdelivr\.net\/gh\/TKPORL\/mrhyfx(?![\w-])@[^/"]+/g, `${CDN_URL.replace(/^https:\/\//, '')}`);
+  html = html.replace(/https:\/\/(?:cdn|gcore|fastly|testingcf)\.jsdelivr\.net\/gh\/TKPORL\/mrhyfx(?![\w-])@main/g, CDN_URL);
   // 移除幕布导出的内嵌字体（@font-face base64）
   html = html.replace(/@font-face\s*\{[^}]*font-family\s*:\s*['"]?mm-iconfont['"]?;[^}]*\}/g, '');
   html = html.replace(/\.mm-iconfont::before\s*\{[^}]*\}/g, '');
@@ -1229,7 +1236,11 @@ async function localize(html, tag) {
 
   const urls = [...new Set([...html.matchAll(/src="(https:\/\/[^"]+)"/g)].map(m => m[1]))]
     .filter(url => !url.includes(CDN_URL) && !/jsdelivr\.net\/gh\/TKPORL\/mrhyfx/.test(url) && !url.includes('tkporl.github.io/mrhyfx') && !isImgBedUrl(url));
-  if (urls.length) {
+  // 2026-12-13：该帖若已登记到卫星仓，图片由后台直接上传到那个仓，
+  //   这里就不能再把外链图下载进主仓（否则会出现「文件在主仓、地址却指向卫星仓」的裂图）。
+  const tagRepo = repoForTag(tag, IMG_HOSTS);
+  const isSatellite = tagRepo !== DEFAULT_REPO;
+  if (urls.length && !isSatellite) {
     // SECURITY: tag 走 safeAssetDir，固定白名单正则 + 路径边界校验
     const dir = safeAssetDir(tag);
     fs.mkdirSync(dir, { recursive: true });
@@ -1264,6 +1275,9 @@ async function localize(html, tag) {
     });
     await Promise.all(workers);
   }
+  else if (urls.length && isSatellite) {
+    console.log('  img', tag, '→ 卫星仓', tagRepo, `(${urls.length} 张外链图保持原地址)`);
+  }
   // #12：公共脚本/样式目录（assets/js、assets/css）与图床备份目录（assets/imgbed）不参与帖子图片目录重写，
   //   否则会被误改写成 assets/<tag>/（imgbed 备份图全 404，2026-10-01 老帖图全裂事故根因）
   // 2026-10-11：assets/game/ 放行——正确封面图按「编号-游戏名」集中存放（各帖子共享），
@@ -1277,8 +1291,12 @@ async function localize(html, tag) {
       } catch (e) {}
       return m;
     });
-  html = html.replace(/src="assets\/(?!js\/|css\/)/g, `src="${CDN_URL}/assets/`);
-  html = html.replace(/href="assets\/(?!js\/|css\/)/g, `href="${CDN_URL}/assets/`);
+  // 2026-12-13：图片前缀按「所在目录(=帖子 tag)」解析仓库，而不是全站一个 CDN_URL。
+  //   assets/<tag>/x.webp 若 tag 已登记到卫星仓，就指向那个仓；其余（js/css/imgbed/game/根级）仍走主仓。
+  html = html.replace(/src="assets\/(?!js\/|css\/)([^"]*)"/g,
+    (m, rest) => `src="${baseForImgPath(rest, IMG_HOSTS, CDN_URL)}/assets/${rest}"`);
+  html = html.replace(/href="assets\/(?!js\/|css\/)([^"]*)"/g,
+    (m, rest) => `href="${baseForImgPath(rest, IMG_HOSTS, CDN_URL)}/assets/${rest}"`);
   // #13：帖子卡片图懒加载（每帖首图不懒，保证首屏立即出图）
   // 先清除旧 lazy 标记再重新打（修正历史误标，如首卡被误懒）；logo/favicon 等非卡片图不占豁免名额
   html = html.replace(/<img\b([^>]*)>/gi, (m, attrs) => {
