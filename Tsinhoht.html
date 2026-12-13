@@ -2799,7 +2799,9 @@ function fileToBase64(f) {
   });
 }
 
-async function uploadGameImages(repo, token, name, cards, statusEl) {
+async function uploadGameImages(repo, token, name, cards, statusEl, targetRepo) {
+  const imgRepo = targetRepo || repo;   // 2026-12-13：图片实际落到哪个仓
+  const isMain = imgRepo === repo;      // 只有主仓才写「新图标记」，gen.js 只在主仓跑
   const bed = bedCfg();   // null=GitHub 模式；配置不完整会直接抛错（发布时可见原因）
   const paths = [];
   const usedNames = new Set();
@@ -2841,10 +2843,12 @@ async function uploadGameImages(repo, token, name, cards, statusEl) {
         rawName = rawName.slice(0, dot) + '_' + rawName.slice(dot);
       }
       usedNames.add(rawName);
-      await putFile(repo, token, `assets/${name}/${rawName}`, b64, '发布: 上传图片 ' + rawName, statusEl, '图片');
-      try { await markUploadedImage(repo, token, name, rawName, statusEl); }
-      catch (markerError) { if (statusEl) show(statusEl, '图片已上传，但新图标记失败；系统不会自动删除它：' + markerError.message, 'warn'); }
-      const pageUrl = 'https://tkporl.github.io/mrhyfx/assets/' + name + '/' + rawName;
+      await putFile(imgRepo, token, `assets/${name}/${rawName}`, b64, '发布: 上传图片 ' + rawName, statusEl, '图片');
+      if (isMain) {
+        try { await markUploadedImage(repo, token, name, rawName, statusEl); }
+        catch (markerError) { if (statusEl) show(statusEl, '图片已上传，但新图标记失败；系统不会自动删除它：' + markerError.message, 'warn'); }
+      }
+      const pageUrl = imgPageUrl(imgRepo, name, rawName);
       cardPaths.push(pageUrl);
     }
     paths.push(cardPaths);
@@ -2930,15 +2934,20 @@ async function uploadCardNow(card, replaceIndex) {
         const token = $('token').value.trim(), repo = $('repo').value.trim();
         if (!token) { toast('GitHub 模式需要先填 Token'); return; }
         if (!repo) { toast('GitHub 模式需要先填仓库名'); return; }
+        // 2026-12-13：立即上传同样按「该帖图片在哪个仓」来决定（已登记的帖沿用原仓，新帖走活跃仓）
+        const pickNow = await pickImgRepo(repo, token, name);
+        const imgRepo = pickNow.repo;
         // 优先浏览器端转 webp（上传即压缩版，链接直接 .webp）；不支持或动图回退原格式 + 轮询升级兜底
         const webpB64 = await fileToWebpBase64(f);
         let b64, rawName;
         if (webpB64) { b64 = webpB64; rawName = randomAlnum(10) + '.webp'; }
         else { const ext = (f.name.match(/\.([a-zA-Z0-9]+)$/) || [])[1] || 'png'; rawName = randomAlnum(10) + '.' + ext; b64 = await fileToBase64(f); }
-        await putFile(repo, token, `assets/${name}/${rawName}`, b64, '发布: 上传图片 ' + rawName, st, '图片');
-        try { await markUploadedImage(repo, token, name, rawName, st); }
-        catch (markerError) { show(st, '图片已上传，但新图标记失败；系统不会自动删除它：' + markerError.message, 'warn'); }
-        const pageUrl = 'https://tkporl.github.io/mrhyfx/assets/' + name + '/' + rawName;
+        await putFile(imgRepo, token, `assets/${name}/${rawName}`, b64, '发布: 上传图片 ' + rawName, st, '图片');
+        if (imgRepo === repo) {
+          try { await markUploadedImage(repo, token, name, rawName, st); }
+          catch (markerError) { show(st, '图片已上传，但新图标记失败；系统不会自动删除它：' + markerError.message, 'warn'); }
+        }
+        const pageUrl = imgPageUrl(imgRepo, name, rawName);
         lines.push(pageUrl);
         if (!webpB64) scheduleWebpUpgrade(card, pageUrl);
       }
@@ -3045,6 +3054,79 @@ async function putFile(repo, token, path, content, msg, statusEl, step) {
     }
   }
   throw new Error(lastErr || 'HTTP 409');
+}
+
+// ===== 多仓库图片分发（2026-12-13）=====
+// 主仓 assets 已 991MB，逼近 GitHub Pages 每仓 1GB 软上限 → 新帖图片改放独立仓库。
+// 唯一真相：主仓根目录的 img-hosts.json（hosts[tag]=仓库名，active=新帖默认仓）。
+// 规则：① 该帖已在 hosts 里登记 → 图继续放同一个仓；② 没登记且是**新帖** → 放 active 仓并登记；
+//       ③ 没登记且是**旧帖** → 留在主仓（旧帖的图本来就在主仓）。
+const IMG_HOSTS_FILE = 'img-hosts.json';
+let _imgHostsCache = null;
+
+async function loadImgHosts(repo, token) {
+  if (_imgHostsCache && _imgHostsCache.repo === repo) return _imgHostsCache.cfg;
+  const cfg = { hosts: {}, active: '' };
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/contents/${IMG_HOSTS_FILE}`,
+      { headers: { 'Authorization': 'token ' + token } });
+    if (res.ok) {
+      const j = await res.json();
+      // atob 解出来是 latin1，中文会乱码 → 必须按 UTF-8 再解一次
+      const bin = atob((j.content || '').replace(/\n/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const o = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+      if (o && typeof o.hosts === 'object' && o.hosts) cfg.hosts = o.hosts;
+      if (o && o.active) cfg.active = o.active;
+      cfg.raw = o;
+    } else if (res.status !== 404) {
+      throw new Error('读取 ' + IMG_HOSTS_FILE + ' 失败：HTTP ' + res.status);
+    }
+  } catch (e) {
+    if (e && e.message && e.message.indexOf('HTTP') > 0) throw e;
+    console.warn('img-hosts.json 读取失败，按主仓处理：', e);
+  }
+  _imgHostsCache = { repo, cfg };
+  return cfg;
+}
+
+async function repoFileExists(repo, token, path) {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path)}`,
+      { headers: { 'Authorization': 'token ' + token } });
+    return res.ok;
+  } catch (e) { return false; }
+}
+
+// 决定这张帖子的图片放哪个仓
+async function pickImgRepo(mainRepo, token, name) {
+  const cfg = await loadImgHosts(mainRepo, token);
+  const mapped = cfg.hosts && cfg.hosts[name];
+  if (mapped) return { repo: mapped, cfg, register: false };          // 已登记 → 沿用
+  const exists = await repoFileExists(mainRepo, token, name + '.html');
+  if (!exists && cfg.active && cfg.active !== mainRepo)
+    return { repo: cfg.active, cfg, register: true };                 // 新帖 → 活跃仓
+  return { repo: mainRepo, cfg, register: false };                     // 旧帖 → 留主仓
+}
+
+// 把新帖登记进 img-hosts.json（gen.js 与后续编辑都靠它知道图在哪个仓）
+async function registerImgHost(mainRepo, token, name, target, cfg, statusEl) {
+  const raw = (cfg.raw && typeof cfg.raw === 'object') ? cfg.raw : { hosts: {} };
+  const next = JSON.parse(JSON.stringify(raw));
+  next.hosts = next.hosts && typeof next.hosts === 'object' ? next.hosts : {};
+  next.hosts[name] = target;
+  next.active = cfg.active || next.active || '';
+  await putFile(mainRepo, token, IMG_HOSTS_FILE,
+    btoa(unescape(encodeURIComponent(JSON.stringify(next, null, 2) + '\n'))),
+    '发布: 登记图片仓库 ' + name, statusEl, IMG_HOSTS_FILE);
+  _imgHostsCache = { repo: mainRepo, cfg: { hosts: next.hosts, active: next.active, raw: next } };
+}
+
+// 仓库里的图片在 Pages 上的绝对地址
+function imgPageUrl(repo, name, file) {
+  const repoName = String(repo || '').split('/').pop();
+  return 'https://tkporl.github.io/' + repoName + '/assets/' + name + '/' + file;
 }
 
 async function updateJson(repo, token, file, key, value, statusEl, allowCreate) {
@@ -5254,7 +5336,12 @@ $('pubForm').onclick = async () => {
     }
     if (!/^[A-Za-z0-9._-]+$/.test(name)) throw new Error('文件名只能包含英文/数字/点和横线，不要中文');
     if (!title) throw new Error('请填写帖子标题');
-    const imagePaths = await uploadGameImages(repo, token, name, cards, stF);
+    // 2026-12-13：多仓库图片分发——先定这个帖子的图放哪个仓；新帖首次发布时登记进 img-hosts.json
+    const pick = await pickImgRepo(repo, token, name);
+    if (pick.register) {
+      await registerImgHost(repo, token, name, pick.repo, pick.cfg, stF);
+    }
+    const imagePaths = await uploadGameImages(repo, token, name, cards, stF, pick.repo);
     // 已上传的图片立刻回填成链接：紧接着再点一次发布（例如刚调整了卡片顺序）不会重复上传
     const moved = applyUploadedUrls(cards, imagePaths);
     if (moved) toast('已把 ' + moved + ' 个游戏的图片转为链接，再次发布不会重复上传');

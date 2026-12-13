@@ -3,6 +3,7 @@ const path = require('path');
 const crypto = require('crypto');
 const sharp = require('sharp');
 const { execSync } = require('child_process');
+const os = require('os');
 const { loadImgHosts, repoForTag, baseForImgPath, DEFAULT_REPO } = require('./img-hosts');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1561,6 +1562,7 @@ async function makeThumb() { return false; }
 const THUMB_SIZES = { home: [120, 120], post: [360, 270] };
 const thumbJobs = new Map(); // 输出路径 -> { src, w, h, out }（★按输出路径去重：同一原图可同时要 120/360 两种尺寸，用原图路径当 key 会互相覆盖）
 
+const PAGES_BASE = 'https://tkporl.github.io/mrhyfx';  // 主仓 Pages 根：缩略图统一存主仓
 function thumbUrlOf(url, kind) {
   const i = url.indexOf('/assets/');
   if (i < 0) return null;
@@ -1569,8 +1571,15 @@ function thumbUrlOf(url, kind) {
   const size = THUMB_SIZES[kind];
   const name = rel.replace(/^assets\//, '').replace(/\//g, '__').replace(/\.[^.]*$/, '');
   const out = 'assets/thumb/' + name + '@' + size[0] + 'x' + size[1] + '.webp';
-  thumbJobs.set(out, { src: rel, w: size[0], h: size[1], out: out });
-  return url.slice(0, i + 1) + out;
+  thumbJobs.set(out, { src: rel, url: url, w: size[0], h: size[1], out: out });
+  const prefix = url.slice(0, i + 1);
+  // 2026-12-13：卫星仓（多仓库图片分发）的图，缩略图文件仍生成在主仓，
+  //   地址必须回主仓，否则 404；主仓自己的图保持原前缀不变。
+  let outPrefix = prefix;
+  if (prefix.startsWith('https://tkporl.github.io/') && !prefix.startsWith(PAGES_BASE + '/')) {
+    outPrefix = PAGES_BASE + '/';
+  }
+  return outPrefix + out;
 }
 
 function thumbifyImgTag(tag, kind) {
@@ -1662,7 +1671,30 @@ async function generateThumbs() {
   for (const entry of thumbJobs) {
     const job = entry[1], rel = job.src;
     try {
-      if (!fs.existsSync(rel)) { missing++; continue; } // 本地无图（图片只存线上）→ 交给 onerror 兜底
+      if (!fs.existsSync(rel)) {
+        // 2026-12-13：卫星仓的图片本地没有副本 → 从线上下载原图再生成缩略图。
+        //   优先原地址（Pages），Pages 还没部署完就退回 jsDelivr（直读 GitHub，无需等部署）。
+        const cands = [];
+        if (job.url && /^https?:\/\//i.test(job.url)) cands.push(job.url);
+        const m = /^https://////tkporl//.github//.io///([^/]+)////i.exec(job.url || '');
+        if (m) cands.push('https://cdn.jsdelivr.net/gh/TKPORL/' + m[1] + '@main/' + rel);
+        let got = false;
+        for (const cand of cands) {
+          try {
+            const res = await fetch(cand);
+            if (!res.ok) continue;
+            const buf = Buffer.from(await res.arrayBuffer());
+            const tmp = path.join(os.tmpdir(), 'mrhx-thumb-' + crypto.createHash('md5').update(job.out).digest('hex') + '.img');
+            fs.writeFileSync(tmp, buf);
+            await sharp(tmp).resize(job.w, job.h, { fit: 'cover' }).webp({ quality: 62, alphaQuality: 100, lossless: false }).toFile(job.out);
+            try { fs.unlinkSync(tmp); } catch (e) {}
+            made++; got = true;
+            break;
+          } catch (e) { /* 换下一条线路 */ }
+        }
+        if (!got) { missing++; continue; }  // 拿不到就交给 onerror 兜底（退回原图）
+        continue;
+      }
       if (fs.existsSync(job.out) && fs.statSync(job.out).size > 0) { skipped++; continue; }
       await sharp(rel).resize(job.w, job.h, { fit: 'cover' }).webp({ quality: 62, alphaQuality: 100, lossless: false }).toFile(job.out);
       made++;
