@@ -1233,6 +1233,12 @@ async function localize(html, tag) {
     const _repo = String(IMG_HOSTS.hosts[_t] || '').split('/').pop();
     if (!_repo) continue;
     if (html.indexOf(_from) >= 0) html = html.split(_from).join(`https://tkporl.github.io/${_repo}/assets/${_t}/`);
+    // 2026-12-14：有的帖子页 HTML 里只有缩略图地址（原图当初就没落进正文），
+    //   上面的 `assets/<tag>/` 前缀一条都不匹配 → 卡片图会继续指主仓。这里把 thumb 前缀也一起换。
+    const _thumbFrom = `https://tkporl.github.io/mrhyfx/assets/thumb/${_t}__`;
+    if (html.indexOf(_thumbFrom) >= 0) {
+      html = html.split(_thumbFrom).join(`https://tkporl.github.io/${_repo}/assets/thumb/${_t}__`);
+    }
     // 2026-12-14：该 tag 的 onerror 兜底也从主仓 jsDelivr 切到卫星仓 jsDelivr（主仓原图删除后不留 404 兜底）
     const _onerr = `https://cdn.jsdelivr.net/gh/TKPORL/mrhyfx@main/assets/${_t}/`;
     if (html.indexOf(_onerr) >= 0) html = html.split(_onerr).join(`https://cdn.jsdelivr.net/gh/TKPORL/${_repo}@main/assets/${_t}/`);
@@ -1449,7 +1455,11 @@ function verify(days, index, searchIndex) {
     const _residual = (label, text) => {
       for (const _t of _hostTags) {
         const needle = `https://tkporl.github.io/mrhyfx/assets/${_t}/`;
-        if (String(text).indexOf(needle) >= 0) errors.push(`残留主仓图片地址（${label}）: assets/${_t}/`);
+        const needleThumb = `https://tkporl.github.io/mrhyfx/assets/thumb/${_t}__`;
+        const s2 = String(text);
+        if (s2.indexOf(needle) >= 0) errors.push(`残留主仓图片地址（${label}）: assets/${_t}/`);
+        // 2026-12-14：帖子页可能只带缩略图地址，thumb 前缀也要查，否则漏检
+        if (s2.indexOf(needleThumb) >= 0) errors.push(`残留主仓缩略图地址（${label}）: assets/thumb/${_t}__`);
       }
     };
     _residual('首页', index);
