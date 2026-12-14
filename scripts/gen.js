@@ -1607,13 +1607,9 @@ function thumbUrlOf(url, kind) {
   const out = 'assets/thumb/' + name + '@' + size[0] + 'x' + size[1] + '.webp';
   thumbJobs.set(out, { src: rel, url: url, w: size[0], h: size[1], out: out });
   const prefix = url.slice(0, i + 1);
-  // 2026-12-13：卫星仓（多仓库图片分发）的图，缩略图文件仍生成在主仓，
-  //   地址必须回主仓，否则 404；主仓自己的图保持原前缀不变。
-  let outPrefix = prefix;
-  if (prefix.startsWith('https://tkporl.github.io/') && !prefix.startsWith(PAGES_BASE + '/')) {
-    outPrefix = PAGES_BASE + '/';
-  }
-  return outPrefix + out;
+  // 2026-12-14：缩略图跟着原图走在同一个仓（迁移时 thumb 也一起搬），
+  //   所以这里直接用原图的前缀，不再强行指回主仓。
+  return prefix + out;
 }
 
 function thumbifyImgTag(tag, kind) {
@@ -1706,7 +1702,11 @@ async function generateThumbs() {
     const job = entry[1], rel = job.src;
     try {
       if (!fs.existsSync(rel)) {
-        // 2026-12-13：卫星仓的图片本地没有副本 → 从线上下载原图再生成缩略图。
+        // 2026-12-14：原图在卫星仓的，缩略图也已随帖子一起迁到卫星仓 → 这里不再生成到主仓，
+        //   否则主仓会重新长出一份重复缩略图，和「图片只留线上/分仓」的目标打架。
+        const _sat = /^https:\/\/tkporl\.github\.io\/([^/]+)\//i.exec(job.url || '');
+        if (_sat && _sat[1] !== 'mrhyfx') { missing++; continue; }
+        // 2026-12-13：其余情况（本地无副本但仍在主仓）→ 从线上下载原图再生成缩略图。
         //   优先原地址（Pages），Pages 还没部署完就退回 jsDelivr（直读 GitHub，无需等部署）。
         const cands = [];
         if (job.url && /^https?:\/\//i.test(job.url)) cands.push(job.url);

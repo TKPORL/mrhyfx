@@ -41,6 +41,16 @@ function main() {
       const meta = rec.slice(0, tab).trim().split(/\s+/);
       return { type: meta[1], sha: meta[2], path: rec.slice(tab + 1) };
     }).filter((e) => e.type === 'blob');
+    // 2026-12-14：缩略图（assets/thumb/<tag>__*.webp）也属于这个帖子，必须一起迁。
+    //   文件名以 `<tag>__` 打头，用双下划线判归属，避免 20261107pc 命中 20261107pcaz。
+    const thumbRaw = String(git(['ls-tree', '-r', '-l', '-z', 'origin/main', '--', 'assets/thumb']));
+    const thumbEntries = thumbRaw.split('\0').filter(Boolean).map((rec) => {
+      const tab = rec.indexOf('\t');
+      const meta = rec.slice(0, tab).trim().split(/\s+/);
+      return { type: meta[1], sha: meta[2], path: rec.slice(tab + 1) };
+    }).filter((e) => e.type === 'blob' && path.basename(e.path).startsWith(tag + '__'));
+    entries.push(...thumbEntries);
+
     const images = entries.filter((e) => !/\.mrhx-new-upload$/i.test(e.path));
     const skipped = entries.filter((e) => /\.mrhx-new-upload$/i.test(e.path)).map((e) => e.path);
 
@@ -61,6 +71,7 @@ function main() {
       file_count: files.length,
       total_bytes: total,
       skipped_marker_files: skipped,
+      thumb_count: entries.filter((e) => path.basename(e.path).startsWith(tag + '__')).length,
       files,
       migration_status: 'listed'
     };
