@@ -2564,7 +2564,6 @@ ${NAV_CSS}
 main{max-width:1280px;margin:0 auto;padding:24px 24px 40px}
 .page-head{margin-bottom:18px}
 .page-head h1{font-size:26px;font-weight:800;letter-spacing:.5px}
-  .upd-note{font-size:12.5px;color:#9a9690;margin:0 0 18px;padding-left:4px;line-height:1.7}
   .dyx-btn{display:inline-flex;align-items:center;padding:5px 14px;border-radius:99px;background:#e5484d;color:#fff;font-size:12px;font-weight:600;text-decoration:none;transition:.2s;white-space:nowrap;margin-left:8px}
   .dyx-btn:hover{background:#c93a3f;transform:translateY(-1px);box-shadow:0 4px 12px rgba(229,72,77,.35)}
   .pcmt{color:#e58d0a}
@@ -2679,7 +2678,6 @@ footer .foot-mail{font-size:13.5px;font-weight:600}
 footer .disc-link:hover{text-decoration:underline}
 @media (max-width:720px){
   main{padding:18px 14px 32px}
-  .upd{padding:12px 14px;font-size:13px}
   .post{flex-wrap:wrap;gap:12px;padding:14px}
   .date{width:52px;height:52px;border-radius:10px}
   .date b{font-size:19px}
@@ -2712,7 +2710,6 @@ ${navHeaderHtml('')}
 </header>
 <main>
   <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Tsinho黄油站</h1>
-  <div class="upd-note">右上角可搜索游戏（搜"关键词"NO全名）；没搜到的，可在置顶评论区留言游戏全名，站长看到会尽快补上</div>
   <div class="sect"><h2>全部合集</h2><span>${days.length} 期 · 共 ${days.reduce((s, d) => s + (Number(d.gameCount) || 0), 0)} 款</span></div>
   <div id="dayLis">${dayLis || '<div class="empty">暂无分享</div>'}</div>
 </main>
