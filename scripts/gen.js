@@ -2564,10 +2564,7 @@ ${NAV_CSS}
 main{max-width:1280px;margin:0 auto;padding:24px 24px 40px}
 .page-head{margin-bottom:18px}
 .page-head h1{font-size:26px;font-weight:800;letter-spacing:.5px}
-.upd{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #f2e2e2;border-left:4px solid #e5484d;border-radius:12px;padding:14px 18px;margin-bottom:26px;font-size:14px;color:#666;box-shadow:0 1px 3px rgba(0,0,0,.04);animation:mrhxCard .5s ease both;flex-wrap:wrap}
-.upd b{color:#e5484d}
-.upd .tag{background:#fdf1f1;color:#e5484d;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
-  .upd-note{font-size:12.5px;color:#999;margin:-14px 0 16px;padding-left:4px;line-height:1.7}
+  .upd-note{font-size:12.5px;color:#9a9690;margin:0 0 18px;padding-left:4px;line-height:1.7}
   .dyx-btn{display:inline-flex;align-items:center;padding:5px 14px;border-radius:99px;background:#e5484d;color:#fff;font-size:12px;font-weight:600;text-decoration:none;transition:.2s;white-space:nowrap;margin-left:8px}
   .dyx-btn:hover{background:#c93a3f;transform:translateY(-1px);box-shadow:0 4px 12px rgba(229,72,77,.35)}
   .pcmt{color:#e58d0a}
@@ -2715,7 +2712,6 @@ ${navHeaderHtml('')}
 </header>
 <main>
   <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Tsinho黄油站</h1>
-  <div class="upd"><span class="tag">游戏资源</span>本站点共上传了 <b>${days.reduce((s, d) => s + (Number(d.gameCount) || 0), 0)}</b> 款游戏资源</div>
   <div class="upd-note">右上角可搜索游戏（搜"关键词"NO全名）；没搜到的，可在置顶评论区留言游戏全名，站长看到会尽快补上</div>
   <div class="sect"><h2>全部合集</h2><span>${days.length} 期 · 共 ${days.reduce((s, d) => s + (Number(d.gameCount) || 0), 0)} 款</span></div>
   <div id="dayLis">${dayLis || '<div class="empty">暂无分享</div>'}</div>
