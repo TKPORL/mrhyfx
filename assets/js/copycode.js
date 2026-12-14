@@ -4,15 +4,28 @@
   // 2026-11-30：一个游戏可能有两组解压码（主码 + 备用码）。只做精确匹配，
   // game123 / game攻略 之类不会被误补；正文若已写「A 或 B」就地拆开，不重复追加。
   var CODE_ALIAS = { 'game': 'aPassword', '摸摸鱼acg': 'CC' };
+  // 2026-12-14（站长反馈「点复制出来是 解压码：解压码：1234567」）：
+  //   正文常被重复拼标签（后台拼装/抓取时二次追加），码本身不该带任何标签前缀。
+  //   循环剥掉开头的「解压码/解压密码/作弊码/赞助码 + 冒号」，最多 4 层。
+  var CODE_LABEL_RE = /^(?:解压码|解压密码|作弊码|赞助码|备用码|解压密码是)\s*[:：]?\s*/;
+  function stripLabel(s) {
+    var t = String(s || '').trim();
+    for (var i = 0; i < 4; i++) {
+      var n = t.replace(CODE_LABEL_RE, '');
+      if (n === t) break;
+      t = n.trim();
+    }
+    return t;
+  }
   function splitCodes(code) {
-    var s = String(code || '').trim();
+    var s = stripLabel(String(code || ''));
     if (!s) return [];
     var seps = [' 或者 ', '或者', ' 或 ', '或', ' | ', '|', '｜'];
     for (var i = 0; i < seps.length; i++) {
       var at = s.indexOf(seps[i]);
       if (at > 0) {
-        var a = s.slice(0, at).trim();
-        var b = s.slice(at + seps[i].length).trim();
+        var a = stripLabel(s.slice(0, at));
+        var b = stripLabel(s.slice(at + seps[i].length));
         if (a && b) return [a, b];
       }
     }
@@ -23,7 +36,8 @@
   // 主：xxx / 备：yyy / 该游戏有两个解压码 请自测；单码维持原样，不额外加字。
   function codeText(code) {
     var parts = splitCodes(code);
-    if (parts.length < 2) return String(code || '').trim();
+    if (parts.length === 2 && parts[0] === parts[1]) parts = [parts[0]];   // 拆出两段同值 → 当单码
+    if (parts.length < 2) return stripLabel(String(code || ''));
     return '主：' + parts[0] + '\n备：' + parts[1] + '\n该游戏有两个解压码 请自测';
   }
   function enhance(scope) {
@@ -47,12 +61,12 @@
       //   修法：抓到的内容再过一道 sanitize，把明显是正文的判掉；同时第二趟要求「解压码」出现在
       //   行首 / 标签后 / 换行后，句中出现的三个字一律不认。
       function sanitize(raw) {
-        var c = cleanCode(raw);
+        var c = stripLabel(cleanCode(raw));   // 先剥标签前缀，避免被后面的冒号截断成「解压码」
         if (!c) return '';
         c = c.split(/[\[【（(]/)[0].trim();            // 遇标签或左括号就截断（16620662[国产RPG… → 16620662）
         c = c.split(/[。，、！？；：:]/)[0].trim();     // 遇句读就截断（，点击屏幕左上角… → 空）
         if (/^[+＋]/.test(c)) return '';               // 以 + 开头 = 容量/平台说明，不是码
-        if (/[\u4e00-\u9fa5]{9,}/.test(c) && !/或者|或/.test(c)) return '';  // 连续 9 个以上汉字 = 正文，不是码
+        if (/[\u4e00-\u9fa5]{12,}/.test(c) && !/或者|或/.test(c)) return '';  // 连续 12 个以上汉字 = 正文；9 个的「上老王论坛当老王」是真码，不能杀
         if (c.length > 40) return '';
         return c;
       }
