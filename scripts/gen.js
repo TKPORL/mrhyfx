@@ -334,7 +334,11 @@ const annCfg = () => {
 const ANN_SKIP = /^(QQ群[:：]|站长QQ|站长邮箱|Telegram|三、联系方式|-Tsinho)/;
 const annLinesHtml = lines => lines
   .filter(l => !ANN_SKIP.test(String(l).trim()))
-  .map(l => `<p>${esc(l)}</p>`).join('\n');
+  .map(l => {
+    const _t = String(l).trim();
+    const _age = /^(🔞|未满.*18|未成年)/.test(_t) ? ' class="mrhx-age-warn"' : '';
+    return `<p${_age}>${esc(l)}</p>`;
+  }).join('\n');
 // 2026-11-02（站长）：公告顶部固定放三个帮助入口 —— 小白不会去看菜单，
 //   进群就问怎么解压，所以「解压教程」必须第一眼能看到。
 const ANN_TOOLS = [
@@ -1150,6 +1154,7 @@ const popupHtml = (() => {
 .mrhx-popup-content h3{font-size:16px;color:#2b2b2b;margin-bottom:10px}
 .mrhx-popup-content p{font-size:13px;color:#666;line-height:1.4;margin-bottom:0;white-space:pre-wrap}
 .mrhx-popup-content p a{color:inherit;text-decoration:none}
+.mrhx-popup-content p.mrhx-age-warn{background:#fff1f1;border:2px solid #e5484d;color:#c81e1e;font-weight:800;font-size:15px;line-height:1.5;padding:9px 12px;border-radius:10px;margin:0 0 10px;letter-spacing:.5px}
 .mrhx-popup-content .mrhx-ann-block{margin-top:14px}
 .mrhx-ann-h{font-size:12px;font-weight:700;color:#2b2b2b;margin:0 0 3px}
 .mrhx-ann-sub{font-size:11px;color:#a8a29b;line-height:1.5;margin:0 0 9px}
