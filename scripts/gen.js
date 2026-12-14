@@ -590,16 +590,17 @@ function injectJsdelivrFallback(html) {
   // （访客能打开网站 = Pages 域名在其网络下可达，图片就在仓库里），jsDelivr 降级为 onerror 备用源。
   // 情况1：src 仍是 jsDelivr（无论有无旧 onerror）——主链改 Pages，onerror 统一切 jsDelivr
   html = html.replace(
-    /(<img\b[^>]*?\bsrc=")https:\/\/cdn\.jsdelivr\.net\/gh\/TKPORL\/mrhyfx@[^\/"]+(\/assets\/[^"]+)("[^>]*?>)/g,
-    (m, pre, path, post) => {
+    /(<img\b[^>]*?\bsrc=")https:\/\/cdn\.jsdelivr\.net\/gh\/TKPORL\/(mrhyfx(?:-img\d+)?)@[^\/"]+(\/assets\/[^"]+)("[^>]*?>)/g,
+    (m, pre, repoName, path, post) => {
       // pre 已含 <img 和 src="，post 已含 src 闭引号"和结尾 >——都不能再写（2026-10-01 双<img/双src/双> 各踩过一次）
-      return `${pre}https://tkporl.github.io/mrhyfx${path}" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/TKPORL/mrhyfx@main${path}'${post}`;
+      // 2026-12-14：支持卫星仓（mrhyfx-img2/img3…），主链 Pages、兜底同仓 jsDelivr
+      return `${pre}https://tkporl.github.io/${repoName}${path}" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/gh/TKPORL/${repoName}@main${path}'${post}`;
     }
   );
   // 情况2：src 已是 Pages 但 onerror 还指向 Pages（上一版兜底产物）——把 onerror 反转为 jsDelivr
   html = html.replace(
-    /(<img\b[^>]*?\bsrc="https:\/\/tkporl\.github\.io\/mrhyfx)(\/assets\/[^"]+)("[^>]*?onerror="this\.onerror=null;this\.src=')https:\/\/tkporl\.github\.io\/mrhyfx(\/assets\/[^']*)(')/g,
-    (m, head, path, mid, path2, tail) => `${head}${path}${mid}https://cdn.jsdelivr.net/gh/TKPORL/mrhyfx@main${path2}'${tail}`
+    /(<img\b[^>]*?\bsrc="https:\/\/tkporl\.github\.io\/(mrhyfx(?:-img\d+)?))(\/assets\/[^"]+)("[^>]*?onerror="this\.onerror=null;this\.src=')https:\/\/tkporl\.github\.io\/mrhyfx(\/assets\/[^']*)(')/g,
+    (m, head, repoName, path, mid, path2, tail) => `${head}${path}${mid}https://cdn.jsdelivr.net/gh/TKPORL/${repoName}@main${path2}'${tail}`
   );
   return html;
 }
@@ -1229,10 +1230,12 @@ async function localize(html, tag) {
   for (const _t of Object.keys((IMG_HOSTS && IMG_HOSTS.hosts) || {})) {
     if (!_t) continue;
     const _from = `https://tkporl.github.io/mrhyfx/assets/${_t}/`;
-    if (html.indexOf(_from) < 0) continue;
     const _repo = String(IMG_HOSTS.hosts[_t] || '').split('/').pop();
     if (!_repo) continue;
-    html = html.split(_from).join(`https://tkporl.github.io/${_repo}/assets/${_t}/`);
+    if (html.indexOf(_from) >= 0) html = html.split(_from).join(`https://tkporl.github.io/${_repo}/assets/${_t}/`);
+    // 2026-12-14：该 tag 的 onerror 兜底也从主仓 jsDelivr 切到卫星仓 jsDelivr（主仓原图删除后不留 404 兜底）
+    const _onerr = `https://cdn.jsdelivr.net/gh/TKPORL/mrhyfx@main/assets/${_t}/`;
+    if (html.indexOf(_onerr) >= 0) html = html.split(_onerr).join(`https://cdn.jsdelivr.net/gh/TKPORL/${_repo}@main/assets/${_t}/`);
   }
   // 移除幕布导出的内嵌字体（@font-face base64）
   html = html.replace(/@font-face\s*\{[^}]*font-family\s*:\s*['"]?mm-iconfont['"]?;[^}]*\}/g, '');
