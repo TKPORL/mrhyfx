@@ -2281,7 +2281,7 @@ ${navHeaderHtml('')}
       const _s = _t.match(/\s(?:data-)?src="([^"]+)"/);
       if (_d && _s && _s[1].indexOf("/assets/thumb/") >= 0) _thumbOrig.set(_s[1], _d[1]);
     }
-    const covers = [...new Set([...dayHtml.matchAll(new RegExp('src="(https:\\/\\/(?:cdn|gcore|fastly|testingcf)\\.jsdelivr\\.net\\/gh\\/TKPORL\\/mrhyfx@[^\\/]+\\/assets\\/[^"]+|https:\\/\\/tkporl\\.github\\.io\\/mrhyfx\\/assets\\/[^"]+|(?:' + _bedRe + ')\\/[^"]+)', 'g'))].map(m => m[1]))]
+    const covers = [...new Set([...dayHtml.matchAll(new RegExp('src="(https:\\/\\/(?:cdn|gcore|fastly|testingcf)\\.jsdelivr\\.net\\/gh\\/TKPORL\\/mrhyfx@[^\\/]+\\/assets\\/[^"]+|https:\\/\\/tkporl\\.github\\.io\\/mrhyfx(?:-img\\d+)?\\/assets\\/[^"]+|(?:' + _bedRe + ')\\/[^"]+)', 'g'))].map(m => m[1]))]
       .filter(src => src !== SITE_LOGO_IMG && src !== SITE_ICON_IMG).slice(0, 5)
       .map(s => _thumbOrig.get(s) || s)
       .map(src => `<img src="${src}" alt="${esc(disp)}" loading="lazy">`).join('');
