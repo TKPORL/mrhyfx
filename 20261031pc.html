@@ -5622,7 +5622,7 @@ HCG 共 16 张（包含差分共 21 张）。
     if (noteEl) {
       var noteClone = noteEl.cloneNode(true);
       noteClone.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-      fromText = noteClone.textContent.replace(/\s+/g, ' ').trim();
+      fromText = noteClone.textContent.replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     }
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
@@ -5647,7 +5647,7 @@ HCG 共 16 张（包含差分共 21 张）。
       if (noteEl) {
         var noteDesc = noteEl.cloneNode(true);
         noteDesc.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-        var descText = noteDesc.textContent.replace(/\s+/g, ' ').trim();
+        var descText = noteDesc.textContent.replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
         if (descText) text.textContent = descText;
       }
       openFrom(img);

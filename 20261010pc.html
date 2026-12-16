@@ -3361,7 +3361,7 @@ C. 留在下北泽，开设24小时光影画廊
     if (noteEl) {
       var noteClone = noteEl.cloneNode(true);
       noteClone.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-      fromText = noteClone.textContent.replace(/\s+/g, ' ').trim();
+      fromText = noteClone.textContent.replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     }
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
@@ -3386,7 +3386,7 @@ C. 留在下北泽，开设24小时光影画廊
       if (noteEl) {
         var noteDesc = noteEl.cloneNode(true);
         noteDesc.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-        var descText = noteDesc.textContent.replace(/\s+/g, ' ').trim();
+        var descText = noteDesc.textContent.replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
         if (descText) text.textContent = descText;
       }
       openFrom(img);

@@ -1916,7 +1916,7 @@ iOS端的适配实际上非常困难。综合来看，目前很难提供移动�
     if (noteEl) {
       var noteClone = noteEl.cloneNode(true);
       noteClone.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-      fromText = noteClone.textContent.replace(/\s+/g, ' ').trim();
+      fromText = noteClone.textContent.replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     }
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
@@ -1941,7 +1941,7 @@ iOS端的适配实际上非常困难。综合来看，目前很难提供移动�
       if (noteEl) {
         var noteDesc = noteEl.cloneNode(true);
         noteDesc.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-        var descText = noteDesc.textContent.replace(/\s+/g, ' ').trim();
+        var descText = noteDesc.textContent.replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
         if (descText) text.textContent = descText;
       }
       openFrom(img);
