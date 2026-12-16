@@ -834,7 +834,8 @@ const nodeExpandScript = `<!--mrhx-expand--><script>
       var clone = contentEl.cloneNode(true);
       var emInClone = clone.querySelector('.mrhx-plat');
       if (emInClone) emInClone.remove();
-      gameName = clone.textContent.replace(/\s+/g, ' ').trim();
+      // 2026-12-16：模板字符串里单反斜杠会被吃掉（/\s/ 变 /s/，连续 s 被替换成空格 → aPassword 显示成 aPa word），必须双写
+      gameName = clone.textContent.replace(/\\s+/g, ' ').trim();
     }
     // 提取来源（从 note 或 content）
     var noteEl = n.querySelector('.note');
@@ -842,7 +843,7 @@ const nodeExpandScript = `<!--mrhx-expand--><script>
     if (noteEl) {
       var noteClone = noteEl.cloneNode(true);
       noteClone.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-      fromText = noteClone.textContent.replace(/\s+/g, ' ').trim();
+      fromText = noteClone.textContent.replace(/\\s+/g, ' ').trim();
     }
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
@@ -867,7 +868,7 @@ const nodeExpandScript = `<!--mrhx-expand--><script>
       if (noteEl) {
         var noteDesc = noteEl.cloneNode(true);
         noteDesc.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-        var descText = noteDesc.textContent.replace(/\s+/g, ' ').trim();
+        var descText = noteDesc.textContent.replace(/\\s+/g, ' ').trim();
         if (descText) text.textContent = descText;
       }
       openFrom(img);
@@ -1388,9 +1389,8 @@ function extractExtras(html) {
 
 function emptyIndex(navLinks) {
   return `<!DOCTYPE html>
-<html lang="zh-CN" translate="no">
+<html lang="zh-CN">
 <head>
-<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>${SITE_NAME} · 每日更新</title>
@@ -2044,11 +2044,6 @@ ${navHeaderHtml('')}
     const injected = `<!--mrhx-->\n<link rel="stylesheet" href="assets/css/site.css?v=${CSS_VER}">\n<script>document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('img.image,.covers img,.gcard .cover img');for(var i=0;i<imgs.length;i++){if(!imgs[i].complete){imgs[i].classList.add('mrhx-img-loading');imgs[i].addEventListener('load',function(){this.classList.remove('mrhx-img-loading')});imgs[i].addEventListener('error',function(){this.classList.remove('mrhx-img-loading')})}}});</script>\n${bar}\n<script src="assets/js/nav.js?v=${NAVJS_VER}"></script>\n${SMOOTH_SCRIPTS}\n<!--mrhx-end-->`;
     // Add lang="zh-CN" to <html> if missing
     html = html.replace(/<html(?![^>]*\slang)/i, '<html lang="zh-CN"');
-    // 2026-12-16 禁翻译保护：设备端翻译/改写会把解压码 aPassword 变成「aPa word」，用户照着输当然解压失败。
-    //   给 <html> 加 translate="no" + head 里放标准 notranslate meta（先删旧再插，保证幂等）。
-    html = html.replace(/<html(?![^>]*\stranslate=)/i, '<html translate="no"');
-    html = html.replace(/\s*<meta\s+name=["']google["']\s+content=["']notranslate["']\s*\/?>/gi, '');
-    html = html.replace(/<\/head>/i, '<meta name="google" content="notranslate">\n</head>');
     html = html.replace(/<body([^>]*)>/, (m, a) => a.includes('class') ? m : `<body class="narrow">`);
     html = html.replace(/\s*<!--mrhx-->[\s\S]*?<!--mrhx-end-->\s*/g, `\n  ${injected}\n  `);
     if (!html.includes('<!--mrhx-->')) {
@@ -2555,9 +2550,8 @@ ${navHeaderHtml('')}
 </script>`;
 
   const index = `<!DOCTYPE html>
-<html lang="zh-CN" translate="no">
+<html lang="zh-CN">
 <head>
-<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>${SITE_NAME} · 全部合集</title>
@@ -2743,9 +2737,8 @@ ${SMOOTH_SCRIPTS}
   {
     const dailyList = dayLis || '<div class="empty">暂无分享</div>';
     const dailyPage = `<!DOCTYPE html>
-<html lang="zh-CN" translate="no">
+<html lang="zh-CN">
 <head>
-<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>往期合集 - ${esc(SITE_NAME)}</title>
@@ -2968,9 +2961,8 @@ ${SMOOTH_SCRIPTS}
   verify(days, index, searchIndex);
 
   const searchPage = `<!DOCTYPE html>
-<html lang="zh-CN" translate="no">
+<html lang="zh-CN">
 <head>
-<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>搜索 · ${esc(SITE_NAME)}</title>
@@ -3842,9 +3834,8 @@ function relTime(iso){
 })();
 </script>` : '';
       const page = `<!DOCTYPE html>
-<html lang="zh-CN" translate="no">
+<html lang="zh-CN">
 <head>
-<meta name="google" content="notranslate">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>${esc(g.title)} - ${esc(SITE_NAME)}</title>
