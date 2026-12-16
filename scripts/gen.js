@@ -1687,7 +1687,7 @@ function collectThumbJobs(html) {
     const tm = am[1].match(/\/assets\/thumb\/(.+)@(\d+)x(\d+)\.webp/);
     if (!tm) continue;
     const out = 'assets/thumb/' + tm[1] + '@' + tm[2] + 'x' + tm[3] + '.webp';
-    thumbJobs.set(out, { src: rel, w: Number(tm[2]), h: Number(tm[3]), out: out });
+    thumbJobs.set(out, { src: rel, w: Number(tm[2]), h: Number(tm[3]), out: out, url: dm[1] });
   }
 }
 
@@ -1721,12 +1721,12 @@ async function generateThumbs() {
         //   优先原地址（Pages），Pages 还没部署完就退回 jsDelivr（直读 GitHub，无需等部署）。
         const cands = [];
         if (job.url && /^https?:\/\//i.test(job.url)) cands.push(job.url);
-        const m = /^https://////tkporl//.github//.io///([^/]+)////i.exec(job.url || '');
+        const m = /^https?:\/\/tkporl\.github\.io\/([^/]+)\//i.exec(job.url || '');
         if (m) cands.push('https://cdn.jsdelivr.net/gh/TKPORL/' + m[1] + '@main/' + rel);
         let got = false;
         for (const cand of cands) {
           try {
-            const res = await fetch(cand);
+            const res = await fetch(cand, { signal: AbortSignal.timeout(8000) });
             if (!res.ok) continue;
             const buf = Buffer.from(await res.arrayBuffer());
             const tmp = path.join(os.tmpdir(), 'mrhx-thumb-' + crypto.createHash('md5').update(job.out).digest('hex') + '.img');
