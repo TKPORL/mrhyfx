@@ -2042,8 +2042,13 @@ html = (function reorderNodes(str) {
 ${navHeaderHtml('')}
 </header>`;
     const injected = `<!--mrhx-->\n<link rel="stylesheet" href="assets/css/site.css?v=${CSS_VER}">\n<script>document.addEventListener('DOMContentLoaded',function(){var imgs=document.querySelectorAll('img.image,.covers img,.gcard .cover img');for(var i=0;i<imgs.length;i++){if(!imgs[i].complete){imgs[i].classList.add('mrhx-img-loading');imgs[i].addEventListener('load',function(){this.classList.remove('mrhx-img-loading')});imgs[i].addEventListener('error',function(){this.classList.remove('mrhx-img-loading')})}}});</script>\n${bar}\n<script src="assets/js/nav.js?v=${NAVJS_VER}"></script>\n${SMOOTH_SCRIPTS}\n<!--mrhx-end-->`;
-    // Add lang="zh-CN" to <html> if missing
-    html = html.replace(/<html(?![^>]*\slang)/i, '<html lang="zh-CN"');
+    // Add lang="zh-CN" to <html> if missing（2026-12-17：先收敛历史重复 lang，再补缺失）
+    html = html.replace(/<html\b([^>]*)>/i, (m, a) => {
+      const rest = a.replace(/\s+lang\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+      const lm = a.match(/\slang\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i);
+      const lang = lm ? lm[1] : '"zh-CN"';
+      return '<html lang=' + lang + rest + '>';
+    });
     html = html.replace(/<body([^>]*)>/, (m, a) => a.includes('class') ? m : `<body class="narrow">`);
     html = html.replace(/\s*<!--mrhx-->[\s\S]*?<!--mrhx-end-->\s*/g, `\n  ${injected}\n  `);
     if (!html.includes('<!--mrhx-->')) {
