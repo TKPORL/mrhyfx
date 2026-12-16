@@ -7,12 +7,14 @@
   /* 详情弹窗锁滚动时滚动条会消失，用常驻槽位避免整页横向跳（2026-11-15） */
   html{scrollbar-gutter:stable}
   body.narrow{max-width:1280px !important;margin:0 auto !important;padding:0 20px 40px !important}
+  /* 2026-12-17：帖子页顶栏与首页顶栏对齐——body.narrow 的左右 padding 只留给正文，header 不再叠一层内边距 */
+  body.narrow>header{padding-left:0;padding-right:0}
   /* ===== 全站统一顶部导航（与 scripts/gen.js 的 NAV_CSS 保持一致，改一处要同步改另一边）===== */
   /* 帖子页左右留白由 body.narrow 提供，header 只留下方间距，保证导航与正文左右对齐。
      header 本身保持透明——只有那条 .hd-bar 是实体 UI，滚动时正文从它下面穿过。
      顶部不留缝、导航卡片上圆角改为直角（方案 B）：避免滚动时正文在导航上方露出一条被切一半的内容。 */
   header{position:sticky;top:0;z-index:20;padding:0 20px;background:rgba(250,249,247,.62);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(236,235,233,.55)}
-  .hd-bar{max-width:1320px;margin:0 auto;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;gap:14px;padding:10px 14px;min-height:62px}
+  .hd-bar{max-width:1280px;margin:0 auto;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;gap:14px;padding:10px 14px;min-height:62px}
   .hd-bar .logo{display:flex;align-items:center;flex-shrink:0;text-decoration:none}
   .hd-bar .logo img{width:134px;height:auto;border-radius:8px;display:block}
   /* 菜单项是带边框的胶囊按钮，在可用宽度里自动铺开（space-evenly）：窗口变宽时逐级拉开、

@@ -115,10 +115,12 @@ const NAV_MENU = (() => {
   items.push({ label: '网盘不限速教程', url: 'download.html',
     ic: '<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>' });
   // 2026-10-09 站长定稿：桌面导航与备用站一致，含免责声明；往期合集只在手机抽屉
-  items.push({ label: '免责声明', url: 'mianze.html',
+  // 2026-12-17（站长）：桌面横排不再显示「免责声明」「备用站」——只在菜单抽屉里出现，
+  //   给横排腾出空间、降低拥挤；两页本身不变，仍可从抽屉进入。
+  items.push({ label: '免责声明', url: 'mianze.html', mobileOnly: true,
     ic: '<path d="M12 3 4.5 6v5.2c0 4.6 3.2 8 7.5 9.8 4.3-1.8 7.5-5.2 7.5-9.8V6L12 3Z"/>' });
   // 备用站（单游戏站）：外链，新标签打开
-  items.push({ label: '备用站', url: 'https://tkporl.github.io/hyfxdyx/',
+  items.push({ label: '备用站', url: 'https://tkporl.github.io/hyfxdyx/', mobileOnly: true,
     ic: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9s1.4-6.4 3.9-9Z"/>' });
   // 2026-10-10 站长要求：往期合集从手机抽屉移除（daily.html 页面保留，仅不进导航）
   return items.map(n => Object.assign({}, n, { ext: /^https?:/i.test(n.url) }));
@@ -155,7 +157,7 @@ const navLinksHtml = (indent, current, includeMobileOnly, withIcon) => NAV_MENU
   ).join('\n');
 
 const NAV_CSS = `header{position:sticky;top:0;z-index:20;padding:0 20px;background:rgba(250,249,247,.62);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(236,235,233,.55)}
-.hd-bar{max-width:1320px;margin:0 auto;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;gap:14px;padding:10px 14px;min-height:62px}
+.hd-bar{max-width:1280px;margin:0 auto;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;gap:14px;padding:10px 14px;min-height:62px}
 .hd-bar .logo{display:flex;align-items:center;flex-shrink:0;text-decoration:none}
 .hd-bar .logo img{width:134px;height:auto;border-radius:8px;display:block}
 .hd-bar .menu{display:flex;align-items:center;justify-content:center;gap:12px;flex:1;min-width:0;flex-wrap:nowrap;overflow:hidden;max-width:1000px;transition:max-width .34s cubic-bezier(.2,.8,.2,1),transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s linear 0s}
