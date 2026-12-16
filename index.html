@@ -1772,7 +1772,7 @@ footer .disc-link:hover{text-decoration:underline}
       });
     }
     function pull() {
-      fetch(CURL + '/rest/v1/comments?select=url&limit=' + PAGE + '&offset=' + from,
+      fetch(CURL + '/rest/v1/comments_public?select=url&limit=' + PAGE + '&offset=' + from,
         { headers: { 'apikey': CANON, 'Authorization': 'Bearer ' + CANON } })
         .then(function (r) { return r.json(); })
         .then(function (rows) {
