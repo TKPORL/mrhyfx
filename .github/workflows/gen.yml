@@ -12,7 +12,7 @@ concurrency:
 jobs:
   gen:
     runs-on: ubuntu-latest
-    timeout-minutes: 15  # #46：防止卡死任务无限占用 runner
+    timeout-minutes: 45  # 2026-12-16：15 分钟已不够（主仓文件多+新帖游戏多，实测跑到 14分32秒 被取消 → 首页没更新）
     permissions:
       contents: write
     steps:

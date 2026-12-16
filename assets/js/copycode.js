@@ -1,6 +1,24 @@
 /* 解压码/作弊码：把介绍文本里的「解压码：xxx」「作弊码：xxx」移除，
    在下载按钮行（.mrhx-dl）末尾渲染成「解压码」「作弊码」按钮——点击即复制。 */
 (function () {
+  // 2026-12-16：防设备端翻译/改写插件把解压码改掉（站长反馈页面显示「aPa word」，源码其实是 aPassword，
+  //   无扩展环境实测正常 → 是翻译类扩展/浏览器改写 DOM 文本）。translate="no" 是 HTML 标准属性，
+  //   Google/浏览器翻译与常见翻译扩展都会跳过带该属性的节点；顶层再加 meta 兜底。
+  try {
+    document.documentElement.setAttribute('translate', 'no');
+    document.documentElement.classList.add('notranslate');
+    if (!document.querySelector('meta[name="google"][content="notranslate"]')) {
+      var _nt = document.createElement('meta');
+      _nt.setAttribute('name', 'google');
+      _nt.setAttribute('content', 'notranslate');
+      (document.head || document.documentElement).appendChild(_nt);
+    }
+    var _ntEls = document.querySelectorAll('.note.mm-editor, .result .intro');
+    for (var _ni = 0; _ni < _ntEls.length; _ni++) {
+      _ntEls[_ni].setAttribute('translate', 'no');
+      _ntEls[_ni].classList.add('notranslate');
+    }
+  } catch (e) {}
   // 2026-11-30：一个游戏可能有两组解压码（主码 + 备用码）。只做精确匹配，
   // game123 / game攻略 之类不会被误补；正文若已写「A 或 B」就地拆开，不重复追加。
   var CODE_ALIAS = { 'game': 'aPassword', '摸摸鱼acg': 'CC' };
