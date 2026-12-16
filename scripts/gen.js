@@ -145,10 +145,10 @@ const RES_LINKS = [
 const resLinkA = (l, cls) =>
   `<a${cls ? ` class="${cls}"` : ''} href="${esc(l.url)}"${/^https?:/i.test(l.url) ? ' target="_blank" rel="noreferrer"' : ''}>${esc(l.name)}</a>`;
 
-// 桌面横排与手机抽屉共用同一份菜单（首页在最上）
-// 首页不显示「首页」项——当前页不需要自我导航（2026-10-06 站长要求）
+// 桌面横排与手机抽屉共用同一份菜单
+// 所有页面都不显示「首页」项——logo 即回首页入口，帖子页顶栏与首页保持一致（2026-12-16 站长要求）
 const navLinksHtml = (indent, current, includeMobileOnly, withIcon) => NAV_MENU
-  .filter(n => !(current === 'index.html' && n.url === 'index.html'))
+  .filter(n => n.url !== 'index.html')
   .filter(n => includeMobileOnly || !n.mobileOnly)
   .map(n =>
     `${indent}<a href="${esc(n.url)}"${n.ext ? ' target="_blank" rel="noreferrer"' : ''}${current === n.url ? ' class="on" aria-current="page"' : ''}>${withIcon && n.ic ? '<svg class="nic" viewBox="0 0 24 24">' + n.ic + '</svg>' : ''}${esc(n.label)}</a>`
