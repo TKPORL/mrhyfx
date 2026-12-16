@@ -7952,9 +7952,9 @@ CV：乙女雨
 })();
 </script>
   
-  <!--mrhx-daynav--><div class="mrhx-navrow"><a class="mrhx-btn mrhx-btn-nav" href="qzt.html">← 上一期</a><div class="mrhx-navmid"><a class="mrhx-btn mrhx-btn-nav" href="https://link3.cc/Tsinho" target="_blank" rel="noreferrer">官网</a>
+  <!--mrhx-daynav--><div class="mrhx-navrow"><a class="mrhx-btn mrhx-btn-nav" href="20261211pcaz.html">← 上一期</a><div class="mrhx-navmid"><a class="mrhx-btn mrhx-btn-nav" href="https://link3.cc/Tsinho" target="_blank" rel="noreferrer">官网</a>
     <a class="mrhx-btn mrhx-btn-nav" href="guide.html">新手指南</a>
-    <a class="mrhx-btn mrhx-btn-nav mrhx-btn-sponsor" href="sponsor.html">赞助本站</a></div><span class="mrhx-btn mrhx-btn-nav" style="opacity:.35;cursor:default">下一期 →</span></div><!--mrhx-daynav-end-->
+    <a class="mrhx-btn mrhx-btn-nav mrhx-btn-sponsor" href="sponsor.html">赞助本站</a></div><a class="mrhx-btn mrhx-btn-nav" href="20261216pc.html">下一期 →</a></div><!--mrhx-daynav-end-->
   <!--mrhx-comments-->
 <script>window.MRHXC={sb:'https://kydmccknlbpczeqppbtc.supabase.co',key:'sb_publishable_OfNqFNohTdrmzZ8dtu5bZQ_LcTk5iF9',path:'/20261213pc.html',fold:6};</script>
 <script src="assets/js/comments.js"></script>
@@ -8151,7 +8151,8 @@ CV：乙女雨
       var clone = contentEl.cloneNode(true);
       var emInClone = clone.querySelector('.mrhx-plat');
       if (emInClone) emInClone.remove();
-      gameName = clone.textContent.replace(/s+/g, ' ').trim();
+      // 2026-12-16：模板字符串里单反斜杠会被吃掉（/s/ 变 /s/，连续 s 被替换成空格 → aPassword 显示成 aPa word），必须双写
+      gameName = clone.textContent.replace(/\s+/g, ' ').trim();
     }
     // 提取来源（从 note 或 content）
     var noteEl = n.querySelector('.note');
@@ -8159,7 +8160,7 @@ CV：乙女雨
     if (noteEl) {
       var noteClone = noteEl.cloneNode(true);
       noteClone.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-      fromText = noteClone.textContent.replace(/s+/g, ' ').trim();
+      fromText = noteClone.textContent.replace(/\s+/g, ' ').trim();
     }
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
@@ -8184,7 +8185,7 @@ CV：乙女雨
       if (noteEl) {
         var noteDesc = noteEl.cloneNode(true);
         noteDesc.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-        var descText = noteDesc.textContent.replace(/s+/g, ' ').trim();
+        var descText = noteDesc.textContent.replace(/\s+/g, ' ').trim();
         if (descText) text.textContent = descText;
       }
       openFrom(img);
@@ -8197,7 +8198,7 @@ CV：乙女雨
   });
 })();
 </script>
-<script src="assets/js/copycode.js?v=b66b6ba1"></script>
+<script src="assets/js/copycode.js?v=6c5d3f23"></script>
   </body>
     </html>
   

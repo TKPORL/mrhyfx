@@ -4868,7 +4868,8 @@ RPG要素仅限地图探索&amp; sanity值。
       var clone = contentEl.cloneNode(true);
       var emInClone = clone.querySelector('.mrhx-plat');
       if (emInClone) emInClone.remove();
-      gameName = clone.textContent.replace(/s+/g, ' ').trim();
+      // 2026-12-16：模板字符串里单反斜杠会被吃掉（/s/ 变 /s/，连续 s 被替换成空格 → aPassword 显示成 aPa word），必须双写
+      gameName = clone.textContent.replace(/\s+/g, ' ').trim();
     }
     // 提取来源（从 note 或 content）
     var noteEl = n.querySelector('.note');
@@ -4876,7 +4877,7 @@ RPG要素仅限地图探索&amp; sanity值。
     if (noteEl) {
       var noteClone = noteEl.cloneNode(true);
       noteClone.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-      fromText = noteClone.textContent.replace(/s+/g, ' ').trim();
+      fromText = noteClone.textContent.replace(/\s+/g, ' ').trim();
     }
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
@@ -4901,7 +4902,7 @@ RPG要素仅限地图探索&amp; sanity值。
       if (noteEl) {
         var noteDesc = noteEl.cloneNode(true);
         noteDesc.querySelectorAll('.mrhx-btn,.mrhx-dl').forEach(function(b){b.remove();});
-        var descText = noteDesc.textContent.replace(/s+/g, ' ').trim();
+        var descText = noteDesc.textContent.replace(/\s+/g, ' ').trim();
         if (descText) text.textContent = descText;
       }
       openFrom(img);
@@ -4914,7 +4915,7 @@ RPG要素仅限地图探索&amp; sanity值。
   });
 })();
 </script>
-<script src="assets/js/copycode.js?v=b66b6ba1"></script>
+<script src="assets/js/copycode.js?v=6c5d3f23"></script>
   </body>
     </html>
   
