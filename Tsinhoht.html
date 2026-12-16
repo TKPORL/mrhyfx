@@ -4237,7 +4237,7 @@ async function loadComments() {
     while (true) {
       const url = `${base}/rest/v1/comments?select=*&order=created_at.desc,id.desc&limit=${PAGE_SIZE}&offset=${offset}`;
       console.log('[comments] fetching:', url);
-      const res = await fetch(url, { headers: sbHeaders() });
+      const res = await fetch(url, { headers: Object.assign(sbHeaders(), { 'x-admin-key': $('sbSecret').value.trim() }) });
       console.log('[comments] response status:', res.status, res.ok);
       if (!res.ok) { const d = await res.json().catch(() => null); console.error('[comments] error body:', d); throw new Error(`加载评论失败（HTTP ${res.status}）：${(d && (d.message || d.details || d.hint)) || '请检查 Supabase 配置'}`); }
       const batch = await res.json();
@@ -4611,7 +4611,7 @@ async function loadStats() {
     let todayComments = [];
     {
       const bjRange = bjDayUtcRange();
-      const cRes = await _safeFetch(`${sbUrl}/rest/v1/comments?select=id,nick,content,url,created_at&created_at=gte.${bjRange.start}&created_at=lt.${bjRange.end}&order=created_at.desc`, {
+      const cRes = await _safeFetch(`${sbUrl}/rest/v1/comments_public?select=id,nick,content,url,created_at&created_at=gte.${bjRange.start}&created_at=lt.${bjRange.end}&order=created_at.desc`, {
         headers: Object.assign(sbHeaders(), { 'Prefer': 'count=exact' })
       }, 'comments');
       if (cRes) {
@@ -4919,7 +4919,7 @@ async function loadSnapshots() {
     const cmByDay = {};
     { let off = 0;
       while (true) {
-        const r = await fetch(`${sbUrl}/rest/v1/comments?select=created_at&limit=1000&offset=${off}`, { headers: H });
+        const r = await fetch(`${sbUrl}/rest/v1/comments_public?select=created_at&limit=1000&offset=${off}`, { headers: H });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const b = await r.json();
         b.forEach(x => {

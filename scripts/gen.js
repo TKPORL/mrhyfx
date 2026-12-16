@@ -2362,7 +2362,7 @@ ${navHeaderHtml('')}
       });
     }
     function pull() {
-      fetch(CURL + '/rest/v1/comments?select=url&limit=' + PAGE + '&offset=' + from,
+      fetch(CURL + '/rest/v1/comments_public?select=url&limit=' + PAGE + '&offset=' + from,
         { headers: { 'apikey': CANON, 'Authorization': 'Bearer ' + CANON } })
         .then(function (r) { return r.json(); })
         .then(function (rows) {
@@ -2460,7 +2460,7 @@ ${navHeaderHtml('')}
     })
     .catch(function () {});
   // 评论数（comments 表按 url 聚合；取最近 1000 条前端计数，避免复杂聚合）
-  fetch(SB + '/rest/v1/comments?select=url&limit=1000', { headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY } })
+  fetch(SB + '/rest/v1/comments_public?select=url&limit=1000', { headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY } })
     .then(function (r) { return r.json(); })
     .then(function (rows) {
       (rows || []).forEach(function (r) {

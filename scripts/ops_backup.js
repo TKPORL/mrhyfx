@@ -85,10 +85,10 @@ async function safeFetch(url, opts, safetyOpts) {
     }
     try {
       const tables = {};
-      const commentsRes = await supabaseFetch('/rest/v1/comments?select=*&order=created_at.asc');
+      const commentsRes = await supabaseFetch('/rest/v1/comments_public?select=*&order=created_at.asc');
       if (!commentsRes.ok) throw new Error('HTTP ' + commentsRes.status);
       const comments = await commentsRes.json();
-      tables.comments = { count: comments.length, rows: comments };
+      tables.comments = { count: comments.length, rows: comments.map(function (r) { var c = Object.assign({}, r); delete c.email; return c; }) };
       if (adminKey) {
         const views = await supabaseFetch('/rest/v1/page_views?select=*&order=page_viewed_at.asc&limit=50000');
         if (views.ok) { const j = await views.json(); tables.page_views = { count: j.length, rows: j }; }

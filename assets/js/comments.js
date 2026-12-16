@@ -328,7 +328,7 @@ var MRHX_SKELETON = "<!--mrhx-comments-->\n<div class=\"mrhx-comments\" id=\"mrh
   function fetchPage(reset, full) {
     if (reset) { list.innerHTML = '<p class="mrhx-loading">评论加载中...</p>'; offset = 0; totalKnown = null; }
     // 排序：置顶永远第一（折叠态也可见不被截断），其余按时间倒序
-    var q = SB + '/rest/v1/comments?url=eq.' + encodeURIComponent(PATH) + '&select=id,pid,nick,email,is_admin,pinned,content,created_at&order=pinned.desc,created_at.desc' + (full ? '' : '&limit=' + PAGE + '&offset=' + offset);
+    var q = SB + '/rest/v1/comments_public?url=eq.' + encodeURIComponent(PATH) + '&select=id,pid,nick,is_admin,pinned,content,created_at&order=pinned.desc,created_at.desc' + (full ? '' : '&limit=' + PAGE + '&offset=' + offset);
     fetch(q, { headers: headers() })
       .then(function (r) {
         if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + (t ? '：' + t.slice(0, 200) : '')); });
@@ -355,7 +355,7 @@ var MRHX_SKELETON = "<!--mrhx-comments-->\n<div class=\"mrhx-comments\" id=\"mrh
           all.forEach(function (c) { if (c.pid && !have[c.pid]) missing.push(c.pid); });
           if (missing.length) {
             var uniq = missing.filter(function (v, i, a) { return a.indexOf(v) === i; });
-            return fetch(SB + '/rest/v1/comments?id=in.(' + uniq.map(encodeURIComponent).join(',') + ')&select=id,pid,nick,email,is_admin,pinned,content,created_at', { headers: headers() })
+            return fetch(SB + '/rest/v1/comments_public?id=in.(' + uniq.map(encodeURIComponent).join(',') + ')&select=id,pid,nick,is_admin,pinned,content,created_at', { headers: headers() })
               .then(function (r2) { return r2.ok ? r2.json() : []; })
               .then(function (extra) { all = dedupe(all.concat(extra || [])); render(); });
           }
