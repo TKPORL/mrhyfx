@@ -181,7 +181,7 @@ const NAV_CSS = `header{position:sticky;top:0;z-index:20;padding:0 20px;backgrou
 .plat-menu button:hover{background:#fdf3f3;color:#e5484d}
 .plat-menu button.on{background:#fdf3f3;color:#e5484d;font-weight:700}
 /* 手机端：顶栏里的平台下拉隐藏，搬进抽屉 */
-@media (max-width:900px){.hd-bar .plat-dd{display:none}}
+@media (max-width:1200px){.hd-bar .plat-dd{display:none}}
 /* 抽屉里的平台下拉：按钮与菜单项同宽同款，避免大小不一显得不协调 */
 #mrhxMoreDrop .plat-dd{display:block;width:100%;box-sizing:border-box;padding:0 14px 12px;margin-top:-4px}
 #mrhxMoreDrop .plat-btn{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;box-sizing:border-box;font-size:15px;font-weight:600;color:#3a3a3a;background:#faf9f7;border:1px solid #ecebe9;border-radius:12px;padding:13px 14px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
@@ -214,7 +214,7 @@ const NAV_CSS = `header{position:sticky;top:0;z-index:20;padding:0 20px;backgrou
    形态：点/悬停后**竖着一条一条**铺下来（站长 2026-10-24 明确：不要横着排一行）。
    .res-dd 设 relative，面板贴着按钮右下垂下去；.menu 桌面端必须 overflow:visible，
    否则面板会被 .menu 的 overflow:hidden 裁掉（窄屏收起时仍靠 .menu 自身隐藏）。 */
-@media (min-width:901px){.hd-bar .menu{overflow:visible}}
+@media (min-width:1201px){.hd-bar .menu{overflow:visible}}
 .res-dd{position:relative;flex-shrink:0}
 .res-btn{display:flex;align-items:center;gap:6px;font-size:14px;color:#555;background:#fff;border:1px solid #ecebe9;border-radius:10px;padding:9px 16px;cursor:pointer;font-family:inherit;transition:.18s;white-space:nowrap}
 .res-btn:hover,.res-dd.open .res-btn{color:#e5484d;border-color:#f0b4b6;background:#fdf3f3}
@@ -224,7 +224,7 @@ const NAV_CSS = `header{position:sticky;top:0;z-index:20;padding:0 20px;backgrou
 .res-dd.open .res-menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .res-menu a{display:block;font-size:13px;color:#555;text-decoration:none;padding:9px 11px;border-radius:8px;white-space:nowrap;transition:.16s}
 .res-menu a:hover{color:#e5484d;background:#fdf3f3}
-@media (max-width:900px){.res-dd{display:none}}
+@media (max-width:1200px){.res-dd{display:none}}
 
 .hd-bar .icon-btn:hover{background:#fdf3f3;border-color:#f0b4b6}
 .hd-bar .icon-btn svg{width:18px;height:18px;stroke:#666;fill:none;stroke-width:1.6;stroke-linecap:round}
@@ -261,12 +261,12 @@ const NAV_CSS = `header{position:sticky;top:0;z-index:20;padding:0 20px;backgrou
 .nav-drop .drop-menu{display:flex;flex-wrap:wrap;gap:4px;padding:4px}
 .nav-drop .drop-menu a{font-size:13.5px;color:#555;text-decoration:none;padding:9px 13px;border-radius:9px;background:#faf9f7;border:1px solid #f0eeec;white-space:nowrap;transition:.18s}
 .nav-drop .drop-menu a:hover,.nav-drop .drop-menu a.on{color:#e5484d;border-color:#f0b4b6;background:#fdf3f3}
-@media (min-width:901px){.hd-bar .more-btn{opacity:0;transform:scale(.88);width:0;border-width:0;pointer-events:none;visibility:hidden;transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1),width .28s cubic-bezier(.2,.8,.2,1),border-width .28s ease,visibility 0s linear .3s}}
-@media (max-width:900px){.hd-bar .menu{max-width:0;transform:translateX(26px);pointer-events:none;visibility:hidden;transition:max-width .34s cubic-bezier(.2,.8,.2,1),transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s}.hd-bar .menu a{opacity:0;transform:translateX(22px)}.hd-bar .menu a:nth-child(1){transition-delay:0s,0s,0s,0s}.hd-bar .menu a:nth-child(2){transition-delay:0s,0s,.03s,.03s}.hd-bar .menu a:nth-child(3){transition-delay:0s,0s,.06s,.06s}.hd-bar .menu a:nth-child(4){transition-delay:0s,0s,.09s,.09s}.nav-drop .drop-menu a{flex:1 1 auto;text-align:center}}
+@media (min-width:1201px){.hd-bar .more-btn{opacity:0;transform:scale(.88);width:0;border-width:0;pointer-events:none;visibility:hidden;transition:opacity .28s cubic-bezier(.2,.8,.2,1),transform .28s cubic-bezier(.2,.8,.2,1),width .28s cubic-bezier(.2,.8,.2,1),border-width .28s ease,visibility 0s linear .3s}}
+@media (max-width:1200px){.hd-bar .menu{max-width:0;transform:translateX(26px);pointer-events:none;visibility:hidden;transition:max-width .34s cubic-bezier(.2,.8,.2,1),transform .34s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s}.hd-bar .menu a{opacity:0;transform:translateX(22px)}.hd-bar .menu a:nth-child(1){transition-delay:0s,0s,0s,0s}.hd-bar .menu a:nth-child(2){transition-delay:0s,0s,.03s,.03s}.hd-bar .menu a:nth-child(3){transition-delay:0s,0s,.06s,.06s}.hd-bar .menu a:nth-child(4){transition-delay:0s,0s,.09s,.09s}.nav-drop .drop-menu a{flex:1 1 auto;text-align:center}}
 /* 901-1280 小窗/中屏：导航收紧间距防截断（与 site.css 同步维护） */
-@media (min-width:901px) and (max-width:1280px){.hd-bar{gap:10px}.hd-bar .menu{gap:8px}.hd-bar .menu a{padding:9px 10px;font-size:13px}.hd-bar .logo img{width:112px}.hd-bar .acts{margin-left:8px}}
+@media (min-width:1201px) and (max-width:1400px){.hd-bar{gap:10px}.hd-bar .menu{gap:8px}.hd-bar .menu a{padding:9px 10px;font-size:13px}.hd-bar .logo img{width:112px}.hd-bar .acts{margin-left:8px}}
 @media (max-width:720px){.hd-bar{padding:9px 14px;gap:12px}.hd-bar .logo img{width:104px}.hd-bar .icon-btn{width:34px;height:34px}.nav-drop .drop-menu a{font-size:13px;padding:8px 10px}}
-@media (max-width:900px){
+@media (max-width:1200px){
   /* 手机端：「更多」菜单改为左侧抽屉（2026-10-03 用户定稿，替代原来横排展开的 drop-menu） */
   .nav-mask{position:fixed;inset:0;background:rgba(20,18,17,.34);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:40}
   .nav-mask.open{opacity:1;pointer-events:auto}
@@ -312,7 +312,7 @@ const NAV_CSS = `header{position:sticky;top:0;z-index:20;padding:0 20px;backgrou
 #mrhxMoreDrop .drawer-ann .nic{width:16px;height:16px;stroke:#999;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 #mrhxMoreDrop .drawer-ann:hover{color:#e5484d;border-color:#f0b4b6;background:#fdf3f3}
 #mrhxMoreDrop .drawer-ann:hover .nic{stroke:#e5484d}
-@media (min-width:901px){#mrhxMoreDrop .drawer-ann{display:none}}
+@media (min-width:1201px){#mrhxMoreDrop .drawer-ann{display:none}}
 .mrhx-ann-groups{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:9px auto 2px}
 .mrhx-ann-groups--qq{max-width:250px}
 .mrhx-ann-groups--ct{max-width:340px}
@@ -2526,7 +2526,7 @@ ${navHeaderHtml('')}
   }
   function placePlatDd() {
     var dd = document.getElementById('gwPlatDd') || buildPlatDd();
-    var mobile = window.matchMedia('(max-width: 900px)').matches;
+    var mobile = window.matchMedia('(max-width: 1200px)').matches;
     // 两种文案只让可见的那份被辅助技术读到
     var deskSpan = dd.querySelector('.pl-desk'), headSpan = dd.querySelector('.pl-head');
     if (deskSpan) deskSpan.setAttribute('aria-hidden', mobile ? 'true' : 'false');
@@ -2541,7 +2541,7 @@ ${navHeaderHtml('')}
   }
   window.addEventListener('load', placePlatDd);
   placePlatDd();
-  var mqPlat = window.matchMedia('(max-width: 900px)');
+  var mqPlat = window.matchMedia('(max-width: 1200px)');
   if (mqPlat.addEventListener) mqPlat.addEventListener('change', placePlatDd);
   else if (mqPlat.addListener) mqPlat.addListener(placePlatDd);
   // 2026-10-09 站长定稿：首页「显示更多」点击直接追加一批（60 款），不再弹窗；弹窗交互只保留在求助帖 qzt
