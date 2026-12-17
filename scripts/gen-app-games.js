@@ -39,6 +39,12 @@ function dateOf(file) {
   return '';
 }
 
+function coverKey(u) {
+  const s = String(u || '').split('?')[0];
+  const i = s.lastIndexOf('/');
+  return i >= 0 ? s.slice(i + 1) : s;
+}
+
 function parseBlock(block, file, seq) {
   const titleM = /<div class="content mm-editor"[^>]*>\s*<span[^>]*>([\s\S]*?)<\/span>/.exec(block);
   const title = strip(titleM ? titleM[1] : '');
@@ -91,8 +97,15 @@ function parseBlock(block, file, seq) {
   const sizeM = /(\d+(?:\.\d+)?)\s*([GMT])B?(?![A-Za-z])/i.exec(note);
   const size = sizeM ? sizeM[1] + sizeM[2].toUpperCase() : '';
 
-  const codeM = /解压码[：:]\s*([^\s<【]+)/.exec(block);
-  const code = codeM ? strip(codeM[1]) : '';
+  // 2026-12-17：改「取到行尾」——旧正则遇空格就截断，把 "Love And Peace" 截成 "Love"。
+  //   与前台 copycode.js 对齐：剥标签前缀、去【…】/（…）备注、遇句读截断。
+  const codeM = /解压码[：:][ \t]*([^\n<]+)/.exec(block);
+  let code = '';
+  if (codeM) {
+    code = strip(codeM[1]).replace(/^(?:解压码|解压密码)\s*[:：]?\s*/, '').trim();
+    code = code.split(/[\[【（(]/)[0].split(/[。，、！？；：]/)[0].trim();
+    if (!code || /^[+＋]/.test(code) || code.length > 40) code = '';
+  }
 
   return {
     id: hashId(file + '|' + title + '|' + seq),
@@ -137,6 +150,10 @@ async function main() {
     .sort((a, b) => (timeOf(b) - timeOf(a)) || (a < b ? 1 : -1));
 
   const games = [];
+  const IDS_FILE = path.join(ROOT, 'scripts', 'app-ids.json');
+  let appIds = {};
+  let idsDirty = false;
+  try { appIds = JSON.parse(fs.readFileSync(IDS_FILE, 'utf8')); } catch (e) {}
   for (const file of files) {
     let html;
     try { html = fs.readFileSync(path.join(ROOT, file), 'utf8'); } catch (e) { continue; }
@@ -145,11 +162,29 @@ async function main() {
     for (const p of parts) {
       const g = parseBlock(p, file, games.length);
       if (!g) continue;
+      {
+        // 2026-12-17：id 改「稳定键 → 冻结 id」。
+        //   旧 id = hashId(file|title|全局seq)，seq 是全局下标：新帖/求助帖插条会让所有 id 一起漂移，
+        //   APP 的 reconcileFavs 把收藏/最近浏览当无效项清空（站长反馈「过段时间消失」）。
+        //   app-ids.json 记着现有 7403 条旧的 id（键 = page|title|封面文件名），有记录就用旧 id；
+        //   新游戏才按同一键算新 id。旧 id 一个都不动，用户现有收藏不会丢。
+        const k = g.page + '|' + g.title + '|' + coverKey(g.cover);
+        if (appIds[k] === undefined) {
+          let nid = hashId(k), n = 1;
+          const taken = new Set(Object.values(appIds));
+          while (taken.has(nid)) nid = hashId(k + '#' + (n++));
+          appIds[k] = nid;
+          idsDirty = true;
+        }
+        g.id = appIds[k];
+      }
       // 不去重：同一游戏的不同版本（甚至同名不同版）都要保留
       g.uid = file.replace(/\.html$/i, '') + '#' + games.length;
       games.push(g);
     }
   }
+
+  if (idsDirty) fs.writeFileSync(IDS_FILE, JSON.stringify(appIds));
 
   // 求助帖：页面底部才是最新 → 用 qztRank 标出（1 = 最新），首页只放前 10 条
   const qztAll = games.filter(g => g.page === 'qzt');
