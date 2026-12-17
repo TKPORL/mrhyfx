@@ -15,6 +15,10 @@
      顶部不留缝、导航卡片上圆角改为直角（方案 B）：避免滚动时正文在导航上方露出一条被切一半的内容。 */
   header{position:sticky;top:0;z-index:20;padding:0 20px;background:rgba(250,249,247,.62);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(236,235,233,.55)}
   .hd-bar{max-width:1280px;margin:0 auto;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;gap:14px;padding:10px 14px;min-height:62px}
+  /* 2026-12-17 性能：低端机/省流（nav.js 给 body 加 .mrhx-lite）→ 顶栏不要毛玻璃，改纯色底 */
+  body.mrhx-lite header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(250,249,247,.97)}
+  body.mrhx-lite .node{animation:none!important}
+  body.mrhx-lite .node-list>.node{animation-delay:0s!important}
   .hd-bar .logo{display:flex;align-items:center;flex-shrink:0;text-decoration:none}
   .hd-bar .logo img{width:134px;height:auto;border-radius:8px;display:block}
   /* 菜单项是带边框的胶囊按钮，在可用宽度里自动铺开（space-evenly）：窗口变宽时逐级拉开、
@@ -191,7 +195,11 @@
   .mrhx-grid{display:flex;flex-wrap:wrap;gap:10px;max-width:560px}
   .mrhx-grid .mrhx-btn{justify-content:center;text-align:center}
   @keyframes mrhxDimIn{from{opacity:0}to{opacity:1}}
-  @keyframes mrhxFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}    .node{animation:mrhxFade .3s cubic-bezier(.22,.61,.36,1) both;position:relative;background:#fff;border:1px solid #ecebe9;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04);list-style:none;transition:border-color .2s,box-shadow .2s,transform .18s cubic-bezier(.2,.8,.2,1)}
+  @keyframes mrhxFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  /* 2026-12-17 性能：① 入场动画只给前 6 张（原为 500 张一起动画+逐张延迟）；② 屏幕外卡片不参与布局/绘制 */
+  .node-list>.node:nth-child(n+7){animation:none}
+  .node-list>.node{content-visibility:auto;contain-intrinsic-size:auto 320px}
+  .node{animation:mrhxFade .3s cubic-bezier(.22,.61,.36,1) both;position:relative;background:#fff;border:1px solid #ecebe9;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04);list-style:none;transition:border-color .2s,box-shadow .2s,transform .18s cubic-bezier(.2,.8,.2,1)}
 /* 2026-11-24 入场节奏：前 6 张错峰 15ms，之后统一 90ms，整段控制在 400ms 内（动效库·元素进场节奏） */
 .node-list>.node:nth-child(2){animation-delay:15ms}
 .node-list>.node:nth-child(3){animation-delay:30ms}

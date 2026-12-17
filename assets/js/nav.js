@@ -1,6 +1,47 @@
 // 全站统一顶部导航的交互：宽屏把菜单项铺开，窄屏（≤540px）收进「更多」按钮，
 // 搜索点图标就地展开输入行。结构与样式见 scripts/gen.js 的 navHeaderHtml / NAV_CSS。
 (function () {
+  /* ===== 2026-12-17 性能：低端机 / 省流 → body 加 .mrhx-lite（CSS 关毛玻璃与卡片动画）=====
+     判据取浏览器自带的三个信号，都是「不确定就当不是」，不猜机型：
+       · navigator.hardwareConcurrency ≤ 4（核少）
+       · navigator.deviceMemory ≤ 4（内存小，安卓 Chrome 有，其它浏览器没有就跳过）
+       · navigator.connection.saveData（用户自己开了省流）
+     提前到最前面：要在首屏绘制前把类挂上，别等滚动/点击才生效。 */
+  try {
+    var nc = navigator.hardwareConcurrency || 0;
+    var dm = navigator.deviceMemory || 0;
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+    var lite = (nc && nc <= 4) || (dm && dm <= 4) || !!conn.saveData;
+    if (lite) document.body.classList.add('mrhx-lite');
+  } catch (e) {}
+  /* ===== 2026-12-17 图片兜底：GitHub Pages 图裂时改走 gh-proxy.com =====
+     gh-proxy 是第三方公益转发（把 GitHub 公开文件转给国内），实测能拿到同一张图；
+     它挂了也不影响正常加载，只在 tkporl.github.io 的 /assets/ 图真的 error 时才触发一次。
+     用 capture 监听（error 不冒泡但能捕获），并 stopPropagation 抢在 img 自带 onerror 前面，
+     免得被它的 this.src=this.dataset.full 直接覆盖掉。 */
+  (function () {
+    document.addEventListener('error', function (ev) {
+      var el = ev.target;
+      if (!el || el.tagName !== 'IMG' || !el.src) return;
+      var st = el.getAttribute('data-mrhx-proxy');
+      // 第二跳：代理也失败 → 退回 data-full 原图（与原来 onerror 的兜底一致）
+      if (st === '1') {
+        el.setAttribute('data-mrhx-proxy', '2');
+        if (el.dataset && el.dataset.full && el.src !== el.dataset.full) {
+          try { ev.stopPropagation(); } catch (e) {}
+          el.onerror = null;
+          el.src = el.dataset.full;
+        }
+        return;
+      }
+      if (st) return;
+      var m = /^https://////tkporl//.github//.io///(mrhyfx(?:-img//d+)?)///(assets///.+)$/.exec(el.src);
+      if (!m) return;
+      el.setAttribute('data-mrhx-proxy', '1');
+      try { ev.stopPropagation(); } catch (e) {}
+      el.src = 'https://gh-proxy.com/https://raw.githubusercontent.com/TKPORL/' + m[1] + '/main/' + m[2];
+    }, true);
+  })();
   var searchBtn = document.querySelector('.hd-bar .search-btn');
   var moreBtn = document.querySelector('.hd-bar .more-btn');
   var searchDrop = document.getElementById('mrhxSearchDrop');

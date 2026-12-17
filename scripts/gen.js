@@ -322,7 +322,10 @@ const NAV_CSS = `header{position:sticky;top:0;z-index:20;padding:0 20px;backgrou
 .mrhx-ann-g{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#fdf0f0;border:1px solid #f6d5d6;color:#c93a3f;font-size:12px;font-weight:600;text-decoration:none;transition:.18s;line-height:1.5}
 .mrhx-ann-g b{font-weight:700;font-variant-numeric:tabular-nums}
 .mrhx-ann-g:hover{background:#e5484d;border-color:#e5484d;color:#fff}
-@media (prefers-reduced-motion: reduce){.hd-bar .dot,.nav-drop,.nav-drop .drop-inner,.hd-bar .more-btn,.hd-bar .menu,.hd-bar .menu a{transition:none}.hd-bar .ann-btn.has-dot::after{animation:none}}`;
+@media (prefers-reduced-motion: reduce){.hd-bar .dot,.nav-drop,.nav-drop .drop-inner,.hd-bar .more-btn,.hd-bar .menu,.hd-bar .menu a{transition:none}.hd-bar .ann-btn.has-dot::after{animation:none}}
+body.mrhx-lite header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(250,249,247,.97)!important}
+body.mrhx-lite .node,body.mrhx-lite .post{animation:none!important}
+`;
 
 /* ===== 2026-11-01（站长）：公告入口 + 多群防迷路 =====
  * 群列表在 site.json 的 groups（name / qq / url），后台要加群只需加一条，不用改代码。
@@ -2569,6 +2572,8 @@ body{background:#faf9f7;color:#2b2b2b;font-family:-apple-system,BlinkMacSystemFo
 ${NAV_CSS}
 @keyframes mrhxDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @keyframes mrhxCard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.post:nth-child(n+7){animation:none}
+.post{content-visibility:auto;contain-intrinsic-size:auto 120px}
 main{max-width:1280px;margin:0 auto;padding:24px 24px 40px}
 .page-head{margin-bottom:18px}
 .page-head h1{font-size:26px;font-weight:800;letter-spacing:.5px}
