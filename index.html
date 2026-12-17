@@ -187,8 +187,13 @@ header{position:sticky;top:0;z-index:20;padding:0 20px;background:rgba(250,249,2
 .mrhx-ann-g b{font-weight:700;font-variant-numeric:tabular-nums}
 .mrhx-ann-g:hover{background:#e5484d;border-color:#e5484d;color:#fff}
 @media (prefers-reduced-motion: reduce){.hd-bar .dot,.nav-drop,.nav-drop .drop-inner,.hd-bar .more-btn,.hd-bar .menu,.hd-bar .menu a{transition:none}.hd-bar .ann-btn.has-dot::after{animation:none}}
+body.mrhx-lite header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(250,249,247,.97)!important}
+body.mrhx-lite .node,body.mrhx-lite .post{animation:none!important}
+
 @keyframes mrhxDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @keyframes mrhxCard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.post:nth-child(n+7){animation:none}
+.post{content-visibility:auto;contain-intrinsic-size:auto 120px}
 main{max-width:1280px;margin:0 auto;padding:24px 24px 40px}
 .page-head{margin-bottom:18px}
 .page-head h1{font-size:26px;font-weight:800;letter-spacing:.5px}
@@ -1785,7 +1790,7 @@ footer .disc-link:hover{text-decoration:underline}
 })();
 </script>
 
-<script src="assets/js/nav.js?v=ee28720a"></script>
+<script src="assets/js/nav.js?v=9739953a"></script>
 <script src="assets/js/smooth.js?v=a53dfb02"></script>
 <script>(function(){function mark(im){if(im.complete)return;im.classList.add('mrhx-img-loading');im.addEventListener('load',function(){this.classList.remove('mrhx-img-loading')});im.addEventListener('error',function(){this.classList.remove('mrhx-img-loading')})}function init(){var imgs=document.querySelectorAll('.covers img,.gcard .cover img,img.image');if(!('IntersectionObserver' in window)){for(var i=0;i<imgs.length;i++)mark(imgs[i]);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){mark(e.target);io.unobserve(e.target)}})},{rootMargin:'300px'});for(var i=0;i<imgs.length;i++)io.observe(imgs[i])}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
 <script src="assets/js/app-card.js"></script>
