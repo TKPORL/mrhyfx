@@ -196,7 +196,22 @@ function blocksFromCard(cardHtml, toolIcons) {
         const icon = saveIcon(
           (/<img[^>]*src="(data:image\/[^"]+)"/i.exec(x[2]) || [])[1] || ''
         );
-        return { name, url: decode(x[1]), icon };
+        // 2026-12-18：多链接工具（guide 的 pill 上带 data-pick='[{label,url},…]'）→ 带出可选项，
+        //   APP 端点击时弹窗让用户选版本（与网页 toolpick.js 同源同数据）
+        let pick;
+        const pm = /data-pick='([^']*)'/.exec(x[0]);
+        if (pm) {
+          try {
+            const arr = JSON.parse(pm[1]);
+            if (Array.isArray(arr) && arr.length > 1) {
+              pick = arr.map((o) => ({ label: String(o.label || ''), url: String(o.url || '') })).filter((o) => o.url);
+              if (pick.length < 2) pick = undefined;
+            }
+          } catch (e) {}
+        }
+        const out = { name, url: decode(x[1]), icon };
+        if (pick) out.pick = pick;
+        return out;
       })
       .filter((x) => x.name);
     if (items.length) push(m.index, 'pills', { t: 'pills', items });
