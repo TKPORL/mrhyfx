@@ -64,3 +64,17 @@ jobs:
             echo "❌ 自动生成提交推送重试仍未成功"
             exit 1
           fi
+
+      # 2026-12-19 主站镜像：主站生成并推送成功后，把「除图片外的整站文件」复制到备用站 hyfxdyx。
+      #   为什么不用无条件 git reset --hard：若上一步「提交生成结果」因无变化提前 exit 0，
+      #   工作区里仍是刚生成、尚未提交的产物，reset 会把它们冲掉。所以先比 HEAD 与 origin/main：
+      #   相同 → 不 reset（保留工作区）；不同 → reset 到最新远端（拿后台直推的内容）。
+      - name: 镜像到 hyfxdyx
+        env:
+          MIRROR_TOKEN: ${{ secrets.HYFXDYX_TOKEN }}
+        run: |
+          git fetch origin main -q
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            git reset --hard origin/main
+          fi
+          node scripts/mirror_hyfxdyx.js
