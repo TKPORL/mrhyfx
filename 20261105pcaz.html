@@ -4406,15 +4406,33 @@ V0.9.9 现已推出！
     return _r;
   }
   function _targetYRaw() {
-    // 2026-10-14（站长）：滚到底不要贴页面最底，停在评论区——让用户"看得见评论区"，暗示下面能评论。
-    //   优先评论区，其次上一期/下一期导航，都没有才回退真底部；视口 30%（最多 200px）留给上一屏内容。
-    var el = document.getElementById('mrhx-comments') || document.querySelector('.mrhx-navrow');
-    if (!el) return maxScroll();
-    // 2026-10-14（站长实测反馈）：原来留视口 30%（最多 200px）会导致"钳到页面最底"时正好把
-    //   发表评论表单切在屏幕底边。改成小偏移：让"评论区"标题落在靠近顶部，整段评论区完整可见；
-    //   配合 site.css 给评论区加的底部留白，评论区后面有落脚空间。
-    var off = Math.min(Math.round((window.innerHeight || 800) * 0.08), 72);
-    return Math.min(el.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop) - off, maxScroll());
+    // 2026-12-19（站长反馈「点↓快到底时卡一下、停在底部上面一点」）：
+    //   页面卡片用了 content-visibility:auto（.node / .post），未渲染卡片的高度是估算值，
+    //   在顶部量到的 scrollHeight / 评论区位置都偏小（实测 13678 vs 真实 15114，差 1400+px）。
+    //   滑下去时卡片陆续渲染、页面被撑高，原来算的目标落点就停在页面中间。
+    //   修法：测量前给 body 加 .mrhx-measure 临时关掉 content-visibility（注入一条 style），量完立刻移除（实测 ~12ms）。
+    var _ms = document.getElementById('mrhxMeasureStyle');
+    if (!_ms) {
+      _ms = document.createElement('style');
+      _ms.id = 'mrhxMeasureStyle';
+      _ms.textContent = '.mrhx-measure .node,.mrhx-measure .post{content-visibility:visible!important;contain-intrinsic-size:auto!important}';
+      document.head.appendChild(_ms);
+    }
+    document.body.classList.add('mrhx-measure');
+    var _max = document.documentElement.scrollHeight - window.innerHeight;
+    var _el = document.getElementById('mrhx-comments') || document.querySelector('.mrhx-navrow');
+    var _ty;
+    if (!_el) {
+      _ty = _max;
+    } else {
+      // 2026-10-14（站长实测反馈）：原来留视口 30%（最多 200px）会导致"钳到页面最底"时正好把
+      //   发表评论表单切在屏幕底边。改成小偏移：让"评论区"标题落在靠近顶部，整段评论区完整可见；
+      //   配合 site.css 给评论区加的底部留白，评论区后面有落脚空间。
+      var off = Math.min(Math.round((window.innerHeight || 800) * 0.08), 72);
+      _ty = Math.min(_el.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop) - off, _max);
+    }
+    document.body.classList.remove('mrhx-measure');
+    return _ty;
   }
   // 2026-11-01（站长反馈「连点两次会先往下再猛往上」）：
   //   根因是两套滚动同时在跑 —— 向下用自绘逐帧、向上用浏览器 smooth，第二次点击叠到第一条动画上；
@@ -4439,6 +4457,7 @@ V0.9.9 现已推出！
   function glide(d) {
     stopAnim();
     dir = d;
+    _tyCache = 0;  // 每次点击都重新量（防 250ms 缓存给的是旧高度）
     var ty = d > 0 ? targetY() : 0;
     var y0 = window.scrollY || document.documentElement.scrollTop || 0;
     if (Math.abs(ty - y0) <= 2) { dir = 0; t(); return; }
