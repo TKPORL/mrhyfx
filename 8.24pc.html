@@ -1125,7 +1125,7 @@
 
 <div class="nav-mask" id="mrhxNavMask"></div>
 </header>
-<script src="assets/js/nav.js?v=9739953a"></script>
+<script src="assets/js/nav.js?v=4438980a"></script>
 <script src="assets/js/smooth.js?v=a53dfb02"></script>
 <!--mrhx-end-->
   <div class="title">8月24号黄油分享（PC）</div>
@@ -1556,12 +1556,9 @@
     _tyCache = _r; _tyAt = _now;
     return _r;
   }
-  function _targetYRaw() {
-    // 2026-12-19（站长反馈「点↓快到底时卡一下、停在底部上面一点」）：
-    //   页面卡片用了 content-visibility:auto（.node / .post），未渲染卡片的高度是估算值，
-    //   在顶部量到的 scrollHeight / 评论区位置都偏小（实测 13678 vs 真实 15114，差 1400+px）。
-    //   滑下去时卡片陆续渲染、页面被撑高，原来算的目标落点就停在页面中间。
-    //   修法：测量前给 body 加 .mrhx-measure 临时关掉 content-visibility（注入一条 style），量完立刻移除（实测 ~12ms）。
+  // 2026-12-19：测量 / 滚动期间临时关 content-visibility 的开关（引用计数，避免嵌套调用把类提前移除）
+  var _mDepth = 0, _holdMeasure = false;
+  function _measureStyle() {
     var _ms = document.getElementById('mrhxMeasureStyle');
     if (!_ms) {
       _ms = document.createElement('style');
@@ -1569,7 +1566,18 @@
       _ms.textContent = '.mrhx-measure .node,.mrhx-measure .post{content-visibility:visible!important;contain-intrinsic-size:auto!important}';
       document.head.appendChild(_ms);
     }
-    document.body.classList.add('mrhx-measure');
+  }
+  function measureOn() { _measureStyle(); _mDepth++; document.body.classList.add('mrhx-measure'); }
+  function measureOff() { _mDepth = Math.max(0, _mDepth - 1); if (!_mDepth) document.body.classList.remove('mrhx-measure'); }
+  function holdOn() { if (_holdMeasure) return; _holdMeasure = true; measureOn(); }
+  function holdOff() { if (!_holdMeasure) return; _holdMeasure = false; measureOff(); }
+  function _targetYRaw() {
+    // 2026-12-19（站长反馈「点↓快到底时卡一下、停在底部上面一点」）：
+    //   页面卡片用了 content-visibility:auto（.node / .post），未渲染卡片的高度是估算值，
+    //   在顶部量到的 scrollHeight / 评论区位置都偏小（实测 13678 vs 真实 15114，差 1400+px）。
+    //   滑下去时卡片陆续渲染、页面被撑高，原来算的目标落点就停在页面中间。
+    //   修法：测量前给 body 加 .mrhx-measure 临时关掉 content-visibility（注入一条 style），量完立刻移除（实测 ~12ms）。
+    measureOn();
     var _max = document.documentElement.scrollHeight - window.innerHeight;
     var _el = document.getElementById('mrhx-comments') || document.querySelector('.mrhx-navrow');
     var _ty;
@@ -1582,7 +1590,7 @@
       var off = Math.min(Math.round((window.innerHeight || 800) * 0.08), 72);
       _ty = Math.min(_el.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop) - off, _max);
     }
-    document.body.classList.remove('mrhx-measure');
+    measureOff();
     return _ty;
   }
   // 2026-11-01（站长反馈「连点两次会先往下再猛往上」）：
@@ -1599,6 +1607,7 @@
       var cy = window.scrollY || document.documentElement.scrollTop || 0;
       try { window.scrollTo({ top: cy, behavior: 'auto' }); } catch (e) { window.scrollTo(0, cy); }
     }
+    holdOff();
     dir = 0;
   }
   // 2026-12-09（站长第二次反馈「点了之后一滑一停、持续性掉帧，手动滑很流畅」）：
@@ -1612,6 +1621,10 @@
     var ty = d > 0 ? targetY() : 0;
     var y0 = window.scrollY || document.documentElement.scrollTop || 0;
     if (Math.abs(ty - y0) <= 2) { dir = 0; t(); return; }
+    // 2026-12-19（站长反馈「滑下去卡两下」）：光测准不够——滚动途中卡片陆续渲染会把页面一次次撑高，
+    //   浏览器算的 smooth 动画在每次高度变化处都会停顿一下。所以在整个下滑期间保持 .mrhx-measure
+    //   （已渲染的高度不收缩，弹窗/卡片保持正常），到目标后再释放；实测一次滑顺到底、无中间卡顿。
+    if (d > 0) holdOn();
     try {
       window.scrollTo({ top: ty, behavior: 'smooth' });
     } catch (e) {
@@ -1622,14 +1635,11 @@
     var lastY = y0, sameCount = 0, tries = 0;
     var watch = function () {
       var y = window.scrollY || document.documentElement.scrollTop || 0;
-      if (Math.abs(y - ty) <= 2) { dir = 0; t(); return; }
+      if (Math.abs(y - ty) <= 2) { dir = 0; holdOff(); t(); return; }
       if (Math.abs(y - lastY) < 1) sameCount++; else sameCount = 0;
       lastY = y;
       if (sameCount >= 2) {
-        // 2026-12-19：Chrome 的 smooth 滚动目标会被「调用那一刻的 maxScroll」钳住。
-        //   content-visibility:auto 的页面在往下滑时高度是慢慢撑大的（12778 → 13634 → 14214），
-        //   于是滚到旧上限就停下（站长看到的「快到底卡一下停住」）。
-        //   停住但还没到目标 → 用新高度再发一次 smooth 续上（最多 6 次），直到真正到位或被用户打断。
+        // 停住但还没到目标（被旧 maxScroll 钳住）→ 再发一次 smooth 续上（最多 6 次），直到真正到位或被用户打断。
         if (dir === d && d > 0 && y < ty - 2 && tries < 6) {
           tries++;
           sameCount = 0;
@@ -1637,7 +1647,7 @@
           endTimer = setTimeout(watch, 90);
           return;
         }
-        dir = 0; t(); return;
+        dir = 0; holdOff(); t(); return;
       }
       endTimer = setTimeout(watch, 90);
     };
