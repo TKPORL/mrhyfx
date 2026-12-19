@@ -135,6 +135,8 @@ header{position:sticky;top:0;z-index:20;padding:0 20px;background:rgba(250,249,2
 /* 901-1280 小窗/中屏：导航收紧间距防截断（与 site.css 同步维护） */
 @media (min-width:1201px) and (max-width:1400px){.hd-bar{gap:10px}.hd-bar .menu{gap:8px}.hd-bar .menu a{padding:9px 10px;font-size:13px}.hd-bar .logo img{width:112px}.hd-bar .acts{margin-left:8px}}
 @media (max-width:720px){.hd-bar{padding:9px 14px;gap:12px}.hd-bar .logo img{width:104px}.hd-bar .icon-btn{width:34px;height:34px}.nav-drop .drop-menu a{font-size:13px;padding:8px 10px}}
+/* 2026-12-19：极窄屏（≤360px，如 320px 老机型）顶栏 3 图标+logo 挤不下会横向溢出 10px → 全部收紧。与 site.css 同步维护 */
+@media (max-width:360px){header{padding:0 10px}.hd-bar{padding:7px 8px;gap:8px}.hd-bar .logo img{width:86px}.hd-bar .icon-btn{width:30px;height:30px}.hd-bar .acts{gap:8px;margin-left:8px}}
 @media (max-width:1200px){
   /* 手机端：「更多」菜单改为左侧抽屉（2026-10-03 用户定稿，替代原来横排展开的 drop-menu） */
   .nav-mask{position:fixed;inset:0;background:rgba(20,18,17,.34);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:40}
