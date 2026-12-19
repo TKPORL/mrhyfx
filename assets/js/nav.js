@@ -35,7 +35,7 @@
         return;
       }
       if (st) return;
-      var m = /^https://////tkporl//.github//.io///(mrhyfx(?:-img//d+)?)///(assets///.+)$/.exec(el.src);
+      var m = /^https:\/\/tkporl\.github\.io\/(mrhyfx(?:-img\d+)?)\/(assets\/.+)$/.exec(el.src);
       if (!m) return;
       el.setAttribute('data-mrhx-proxy', '1');
       try { ev.stopPropagation(); } catch (e) {}
