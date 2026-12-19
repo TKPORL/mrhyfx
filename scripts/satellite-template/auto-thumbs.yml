@@ -1,0 +1,63 @@
+name: auto-thumbs
+
+# 给新上传的帖子图片自动补缩略图（360x270 + 120x120）并提交。
+# 背景（2026-12-19）：主站 gen.js 的 generateThumbs 遇到「原图在卫星仓」会跳过（缩略图跟图走），
+#   所以每个卫星图片仓都要有自己的生成器；没有的话新帖 thumb 一直 404，
+#   页面只能回退下载原图（直连很慢）。
+# 防循环：paths-ignore 掉 assets/thumb/**（本工作流唯一的写入目标）。
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'assets/thumb/**'
+      - 'README.md'
+      - '.github/**'
+  workflow_dispatch:
+
+concurrency:
+  group: auto-thumbs
+  cancel-in-progress: false
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: 安装依赖
+        run: npm install --no-audit --no-fund
+
+      - name: 生成缺失的缩略图
+        run: node scripts/gen-thumbs.js
+
+      - name: 提交缩略图
+        run: |
+          git config user.name "mrhx-bot"
+          git config user.email "mrhx-bot@users.noreply.github.com"
+          git add assets/thumb
+          if git diff --cached --quiet; then echo "无新增缩略图，跳过提交"; exit 0; fi
+          git commit -m "chore: 自动补缩略图 $(date -u '+%F %T')"
+          ok=0
+          for i in 1 2 3 4 5; do
+            git fetch origin main || true
+            if git rebase origin/main; then
+              if git push origin HEAD:main; then ok=1; break; fi
+            else
+              git rebase --abort 2>/dev/null || true
+              git reset --hard origin/main
+              node scripts/gen-thumbs.js
+              git add assets/thumb
+              if git diff --cached --quiet; then ok=1; break; fi
+              git commit -m "chore: 自动补缩略图（重试 $i）"
+            fi
+            sleep $(( RANDOM % 4 + 2 ))
+          done
+          if [ "$ok" != "1" ]; then echo "❌ 缩略图提交推送未成功"; exit 1; fi

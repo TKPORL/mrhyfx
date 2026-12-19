@@ -1,0 +1,11 @@
+{
+  "name": "mrhyfx-img-thumbs",
+  "private": true,
+  "description": "卫星图片仓专用：自动给 assets/<tag>/*.webp 补 360x270 / 120x120 缩略图（规则与主站 gen.js thumbUrlOf 一致）",
+  "scripts": {
+    "thumbs": "node scripts/gen-thumbs.js"
+  },
+  "dependencies": {
+    "sharp": "^0.35.3"
+  }
+}
