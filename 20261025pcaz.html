@@ -3901,13 +3901,26 @@ v0.12
     }
     // 原生 smooth 没有可靠的结束回调：scrollend 只有新浏览器有，所以用「位置不再变」兜底
     clearTimeout(endTimer);
-    var lastY = y0, sameCount = 0;
+    var lastY = y0, sameCount = 0, tries = 0;
     var watch = function () {
       var y = window.scrollY || document.documentElement.scrollTop || 0;
       if (Math.abs(y - ty) <= 2) { dir = 0; t(); return; }
       if (Math.abs(y - lastY) < 1) sameCount++; else sameCount = 0;
       lastY = y;
-      if (sameCount >= 2) { dir = 0; t(); return; }   // 连续两拍没动 = 停了（被用户打断或到了）
+      if (sameCount >= 2) {
+        // 2026-12-19：Chrome 的 smooth 滚动目标会被「调用那一刻的 maxScroll」钳住。
+        //   content-visibility:auto 的页面在往下滑时高度是慢慢撑大的（12778 → 13634 → 14214），
+        //   于是滚到旧上限就停下（站长看到的「快到底卡一下停住」）。
+        //   停住但还没到目标 → 用新高度再发一次 smooth 续上（最多 6 次），直到真正到位或被用户打断。
+        if (dir === d && d > 0 && y < ty - 2 && tries < 6) {
+          tries++;
+          sameCount = 0;
+          try { window.scrollTo({ top: ty, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, ty); }
+          endTimer = setTimeout(watch, 90);
+          return;
+        }
+        dir = 0; t(); return;
+      }
       endTimer = setTimeout(watch, 90);
     };
     endTimer = setTimeout(watch, 90);
