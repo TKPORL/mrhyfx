@@ -4,6 +4,9 @@
 --   1. 新建 comment_guard 表记录提交日志（邮箱+时间）
 --   2. 新建 guard_comment 函数：蜜罐/频率/重复 三重校验后插入评论
 --   3. 页面表单仅通过该函数提交，防护服务不可用时拒绝写入
+--   4. 2026-12-19：站长前台评论自动识别——昵称 Tsinho + 邮箱 tsinhos@qq.com 同时匹配即 is_admin=true（与后台回复等效）。
+--      前端表单走本函数，之前只有 cf_worker.js 有这个判断、Supabase 侧一直没加，所以前台发评论没「站长」标。
+--      末尾那条 update 把历史上站长自己发的评论补上标记（可重复执行）。
 
 create table if not exists comment_guard (
   id bigint generated always as identity primary key,
@@ -26,6 +29,7 @@ declare
   v_last int;
   v_recent int;
   v_id uuid;
+  v_is_admin boolean;
 begin
   if p_url is null or char_length(p_url) < 1 or char_length(p_url) > 120 then
     return json_build_object('ok', false, 'error', '页面参数无效');
@@ -63,8 +67,11 @@ begin
     return json_build_object('ok', false, 'error', '请勿重复提交相同内容');
   end if;
 
-  insert into comments (url, pid, nick, email, content)
-  values (p_url, p_pid, p_nick, v_email, p_content)
+  -- 2026-12-19：站长前台评论识别（与 cf_worker.js 同一规则）：昵称+邮箱同时匹配才打标，普通访客无法伪造
+  v_is_admin := (p_nick = 'Tsinho' and v_email = 'tsinhos@qq.com');
+
+  insert into comments (url, pid, nick, email, content, is_admin)
+  values (p_url, p_pid, p_nick, v_email, p_content, v_is_admin)
   returning id into v_id;
 
   insert into comment_guard (email) values (v_email);
@@ -75,3 +82,9 @@ $$;
 
 revoke all on function guard_comment(text, text, text, text, uuid) from public;
 grant execute on function guard_comment(text, text, text, text, uuid) to anon, authenticated;
+
+-- 2026-12-19：把历史上前台发的站长评论补打 is_admin（旧数据当时函数没打标）。可重复执行；只认昵称+邮箱同时匹配。
+update comments set is_admin = true
+where is_admin = false
+  and nick = 'Tsinho'
+  and lower(btrim(email)) = 'tsinhos@qq.com';
