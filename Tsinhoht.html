@@ -1560,11 +1560,21 @@ function attachDraft() {
   });
   box.addEventListener('change', e => { if (e.target.classList.contains('g-files')) { previewFiles(e.target); saveDraft(); saveCardImages(); } });
   $('clearFormDraft').onclick = () => {
-    lsDel(DRAFT_FORM);
-    lsDel(DRAFT_HTML);
+    // 2026-12-22：清空要连 _tmp 一起删（否则刷新时 _tmp 兜底又把刚清掉的草稿恢复回来），
+    //   并且把表单也清空成一张新空卡，方便站长直接重新添加。
+    clearTimeout(draftTimer);
+    lsDel(DRAFT_FORM); lsDel(DRAFT_FORM + '_tmp');
+    lsDel(DRAFT_HTML); lsDel(DRAFT_HTML + '_tmp');
     idbClear();
+    $('fName').value = ''; $('fTitle').value = ''; $('fCount').value = '';
+    $('gameBox').innerHTML = '';
     $('draftBar').classList.remove('show');
-    toast('草稿已清空');
+    $('editBar').classList.remove('show');
+    // 清完立刻写一份「只有一张空卡 + 空表单」的草稿，避免刷新时启动逻辑又默认补卡、
+    // 也避免 _tmp 兜底把旧草稿捞回来（clear 已把正式/_tmp 都删掉并重新写空草稿）
+    addGameCard();
+    writeDraftNow();
+    toast('草稿已清空，可以重新添加了');
   };
   // 找回按钮：仅在草稿卡片带图片记录（files 字段非空）时显示
   (async () => {
