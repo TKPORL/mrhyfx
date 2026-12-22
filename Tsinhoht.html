@@ -2140,14 +2140,25 @@ function impParseCrawler(text) {
     // 现在：PC 那条进「百度网盘」框，安卓那条进「UC网盘」框（复用现有第二个输入框）。
     const bd = [...card.querySelectorAll('a.link-btn')]
       .filter(a => /pan\.baidu\.com/i.test(a.getAttribute('href') || ''))
-      .map(a => ({ url: a.getAttribute('href') || '', label: (a.textContent || '').trim() }));
-    const pcOne = bd.find(x => /PC/i.test(x.label));
-    const adOne = bd.find(x => /安卓|android|APK/i.test(x.label));
-    const linkB = (pcOne || bd[0] || {}).url || '';
+      .map(a => ({ url: (a.getAttribute('href') || '').trim(), label: (a.textContent || '').trim() }))
+      .filter(x => x.url);
+    // 2026-12-22 站长：一卡多条百度链接（分卷 001/002、PC+安卓、备用分享）导入后只剩一条。
+    // 旧写法只认「PC/安卓」双端 + 只取 bd[0]，其余链接静默丢失。
+    // 现在：去重后第一条进 linkB；明确 PC+安卓 时安卓仍进 linkM（兼容旧行为）；
+    // 剩下的每一条存进 extraLinks（导入时落到卡片「自定义链接」，发布成独立按钮）。
+    const uniqBd = [];
+    bd.forEach(x => { const k = _dupKey(x.url); if (k && !uniqBd.some(y => _dupKey(y.url) === k)) uniqBd.push(x); });
+    const pcOne = uniqBd.find(x => /PC/i.test(x.label));
+    const adOne = uniqBd.find(x => /安卓|android|APK/i.test(x.label));
+    const linkB = (pcOne || uniqBd[0] || {}).url || '';
     // 只有「明确标了 PC 和安卓两条」才把第二条放进 UC 框；
     // 之前用「任意另一条百度链接」兜底，会把同款的补丁/汉化/备用链接也塞进去，
     // 表现为 UC 框里莫名其妙多一条原下载链接（2026-11-11 站长反馈）
     const linkM = (pcOne && adOne && pcOne.url !== adOne.url) ? adOne.url : '';
+    const usedKeys = [_dupKey(linkB), _dupKey(linkM)].filter(Boolean);
+    const extraLinks = uniqBd
+      .filter(x => usedKeys.indexOf(_dupKey(x.url)) < 0)
+      .map((x, i) => ({ url: x.url, name: (x.label && x.label !== '百度网盘') ? x.label : ('百度网盘 ' + (i + 2)) }));
     // 热度：产物 meta 区是「<span>LIKE</span> 130」，取 LIKE 后面那个数（2026-11-02 站长要）
     let like = 0;
     const metaEl = card.querySelector('.card-meta');
@@ -2158,7 +2169,7 @@ function impParseCrawler(text) {
     const imgs = [...card.querySelectorAll('img')]
       .map(i => i.getAttribute('src') || '')
       .filter(s => /^images\//i.test(s.replace(/^\.\//, '')));
-    games.push({ title, intro, unzip, cheat, sponsor, linkB, linkM, like, imgs, picked: 0 });
+    games.push({ title, intro, unzip, cheat, sponsor, linkB, linkM, extraLinks, like, imgs, picked: 0 });
   });
   return games;
 }
@@ -2241,7 +2252,10 @@ function impRender() {
       g.like ? `<span class="imp-like">♥ ${g.like}</span>` : '',
       g.unzip ? `解压码 <b>${esc(g.unzip)}</b>` : '',
       g.cheat ? `作弊码 <b>${esc(g.cheat)}</b>` : '',
-      g.linkB ? (g.linkM ? '百度 ✓ 双链' : '百度 ✓') : '无下载链接'
+      (() => {
+        const n = (g.linkB ? 1 : 0) + (g.linkM ? 1 : 0) + ((g.extraLinks || []).length);
+        return n > 1 ? ('百度 ✓ ' + n + ' 条链接') : (n ? '百度 ✓' : '无下载链接');
+      })()
     ].filter(Boolean).join('');
     return `<div class="imp-item ${IMP.checked.has(i) ? 'on' : ''} ${done ? 'done' : ''}" data-i="${i}">
       <input type="checkbox" data-i="${i}" ${IMP.checked.has(i) ? 'checked' : ''}>
@@ -2538,15 +2552,18 @@ $('impGo').onclick = async () => {
     const g = IMP.games[idx[k]];
     if (!g) continue;
     // 编辑区已有同一款（链接路径相同）→ 跳过，不重复插卡；已有卡本身不动
-    const gKeys = [_dupKey(g.linkB), _dupKey(g.linkM)].filter(Boolean);
+    const gKeys = [_dupKey(g.linkB), _dupKey(g.linkM)].concat((g.extraLinks || []).map(x => _dupKey(x.url))).filter(Boolean);
     if (gKeys.some(k => existKeys[k])) { skipped++; IMP.done.add(impKey(g)); continue; }
     gKeys.forEach(k => { existKeys[k] = 1; });
     const name = pickName(g.title) || g.title.slice(0, 40);
     const intro = g.title + (g.intro ? '\n' + g.intro : '');
+    const extraLines = (g.extraLinks || []).map(x => x.url + ' ｜ ' + x.name).join('\n');
     const card = addGameCard({
       name, intro, srcTitle: g.title,
       unzip: g.unzip, cheat: g.cheat, sponsor: g.sponsor,
-      imgs: '', linkB: g.linkB, linkM: g.linkM || ''
+      imgs: '', linkB: g.linkB, linkM: g.linkM || '',
+      customName: (g.extraLinks && g.extraLinks[0] ? g.extraLinks[0].name : ''),
+      customUrl: extraLines
     });
     if (card) card.dataset.src = g.title;
     const src = (g.imgs || [])[g.picked || 0];
@@ -3509,15 +3526,34 @@ function parseCollectionDoc(doc) {
     if (note) {
       const sp = note.querySelector(':scope > span');
       if (sp) intro = sp.textContent.trim();
+      // 2026-12-22：一个游戏可能有多条下载链接（分卷 001/002、多个百度分享）。
+      // 旧写法 linkB/linkM/customUrl 各自只留最后一条 → 编辑旧帖再保存就丢掉其余链接。
+      // 现在：第一条百度 → linkB；其余百度/其它网盘 → 自定义链接逐行「链接 ｜ 按钮名」，一条不丢。
+      const customLines = [];
+      const seenHref = {};
       [...li.querySelectorAll('.mrhx-dl a, a.content-link')].forEach(a => {
-        const href = a.getAttribute('href') || '';
-        if (/pan\.baidu\.com/.test(href) || /度盘/.test(a.textContent)) linkB = href;
-        else if (/yun\.139\.com/.test(href) || /移动/.test(a.textContent)) linkM = href;
-        else {
-          customName = a.textContent.replace(/[：:]\s*$/, '').trim();
-          customUrl = href;
+        const href = (a.getAttribute('href') || '').trim();
+        if (!href || seenHref[href]) return;
+        seenHref[href] = 1;
+        const label = a.textContent.replace(/[：:]\s*$/, '').trim();
+        if (/yun\.139\.com/.test(href)) {
+          if (!linkM) { linkM = href; return; }
+          customLines.push(href + ' ｜ ' + (label || ('移动云盘 ' + (customLines.length + 2))));
+          return;
         }
+        if (/pan\.baidu\.com/.test(href) || /度盘/.test(a.textContent)) {
+          if (!linkB) { linkB = href; return; }
+          // 第二条若是「安卓端」→ 仍进 linkM（沿用 2026-11-07 双端行为，前台自动排 UC 框）
+          if (!linkM && /安卓|android|APK/i.test(label)) { linkM = href; return; }
+          customLines.push(href + ' ｜ ' + (label && label !== '百度网盘' ? label : ('百度网盘 ' + (customLines.length + 2))));
+          return;
+        }
+        customLines.push(href + ' ｜ ' + (label || '下载'));
       });
+      if (customLines.length) {
+        customUrl = customLines.join('\n');
+        customName = (customLines[0].split(/[|｜]/)[1] || '').trim();
+      }
     }
     // 2026-10-11：兼容延迟加载卡（qzt 第 100 张之后图片是 data-src 无 src），否则后台读不到图
     const imgs = [...li.querySelectorAll('.image-list img')].map(i => i.getAttribute('src') || i.getAttribute('data-src') || '').filter(Boolean).join('\n');
@@ -5405,7 +5441,15 @@ function openPreview(cards, title) {
     let links = '';
      if (c.linkM) links += `<a href="${esc(c.linkM)}" style="display:inline-block;padding:7px 14px;border-radius:8px;background:#e5484d;color:#fff;font-size:13px;font-weight:600;text-decoration:none;margin:4px">移动云盘</a>`;
      if (c.linkB) links += `<a href="${esc(c.linkB)}" style="display:inline-block;padding:7px 14px;border-radius:8px;background:#e6f4ea;color:#1a7f37;font-size:13px;font-weight:600;text-decoration:none;margin:4px">百度网盘</a>`;
-     if (c.customName && c.customUrl) links += `<a href="${esc(c.customUrl)}" style="display:inline-block;padding:7px 14px;border-radius:8px;background:#6366f1;color:#fff;font-size:13px;font-weight:600;text-decoration:none;margin:4px">${esc(c.customName)}</a>`;
+     if (c.customUrl) {
+       String(c.customUrl).split(/\r?\n/).forEach(function (line, idx) {
+         const parts = String(line).split(/[|｜]/);
+         const u = (parts[0] || '').trim(); if (!u) return;
+         const nm = (parts[1] || '').trim() || (idx === 0 ? (c.customName || '').trim() : '') || '下载';
+         const bc = /pan\.baidu\.com/.test(u) ? 'background:#e6f4ea;color:#1a7f37' : (/uc\.cn/.test(u) ? 'background:#e8f0fe;color:#1a56db' : 'background:#6366f1;color:#fff');
+         links += `<a href="${esc(u)}" style="display:inline-block;padding:7px 14px;border-radius:8px;${bc};font-size:13px;font-weight:600;text-decoration:none;margin:4px">${esc(nm)}</a>`;
+       });
+     }
     const prevImgs = [...(c._prev || [])].map(u => `<img src="${esc(u)}" style="width:70px;height:50px;object-fit:cover;border-radius:6px;margin:2px;border:1px solid #ecebe9">`).join('');
     html += `<li style="padding:12px 0;border-bottom:1px dashed #ecebe9">
       <div style="font-size:15px;font-weight:700;color:#2b2b2b;margin-bottom:6px;display:flex;align-items:center;gap:8px"><span style="color:#e5484d;font-size:12px">${i + 1}</span>${esc(c.name || '游戏 ' + (i + 1))}${prevImgs ? `<span style="display:flex;gap:2px">${prevImgs}</span>` : ''}</div>
