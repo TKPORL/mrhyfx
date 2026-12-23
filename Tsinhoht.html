@@ -1383,8 +1383,7 @@ function collectDraft() {
       }),
       removedImageUrls: [...removedImageUrls]
     },
-    html: { name: $('hName').value, title: $('hTitle').value, content: $('html').value },
-    editingTag: window.__editingTag || ''
+    html: { name: $('hName').value, title: $('hTitle').value, content: $('html').value }
   };
 }
 let _draftWarned = false;
@@ -1395,6 +1394,8 @@ function writeDraftNow() {
   //   之前顺序相反（先 _tmp 再正式）：正式 key 写失败（配额满了）时只剩 _tmp，
   //   而 restoreDraft 只读正式 key → 表现成「关掉再开草稿全没了」。
   const d = collectDraft();
+  // 2026-12-23：编辑中的帖子文件名要一起存进 form（写的是 d.form，之前放在顶层会被丢掉）
+  d.form.editingTag = window.__editingTag || '';
   const fJson = JSON.stringify(d.form);
   const hJson = JSON.stringify(d.html);
   const okF = lsSet(DRAFT_FORM, fJson);
