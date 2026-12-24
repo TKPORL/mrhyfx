@@ -1,7 +1,2235 @@
 {
-  "updated": "2026-12-24T04:34:03.524Z",
-  "count": 7727,
+  "updated": "2026-12-24T04:39:05.058Z",
+  "count": 7860,
   "games": [
+    {
+      "id": 291470326,
+      "title": "异世界看护人的生活～驯服傲娇丰满的精灵v0.5 安卓+",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/z530uxdt2c.webp",
+      "platform": "PC+安卓",
+      "size": "820M",
+      "tags": [
+        "日式SLG",
+        "中文",
+        "动态",
+        "官中版",
+        "更新"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 392241226,
+      "title": "凤凰Phoenixes v0.18",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/7kkj3q8aq3.webp",
+      "platform": "PC+安卓",
+      "size": "9G",
+      "tags": [
+        "欧美SLG",
+        "中文",
+        "动态",
+        "官中版",
+        "更新"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1236340181,
+      "title": "xxxFiles v0.3.4",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/lhfsb3iaa0.webp",
+      "platform": "PC+安卓",
+      "size": "9.6G",
+      "tags": [
+        "欧美SLG",
+        "中文",
+        "动态",
+        "官中步兵版",
+        "更新"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 219203222,
+      "title": "樱色之云＊绯色之恋 ~完全版",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/qfrm5jhup0.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "ADV",
+        "悬疑",
+        "恋爱"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1608130636,
+      "title": "弗利姆村的夏天v0.1.5",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/6nvfbllbla.webp",
+      "platform": "PC+安卓",
+      "size": "2.3G",
+      "tags": [
+        "欧美SLG",
+        "中文",
+        "动态",
+        "官中步兵版",
+        "新作"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 55342344,
+      "title": "Clause Love v0.2.1",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/v3vmjwbme9.webp",
+      "platform": "PC+安卓",
+      "size": "460M",
+      "tags": [
+        "像素SLG",
+        "中文",
+        "动态",
+        "官中步兵版",
+        "新作"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 448676223,
+      "title": "らぶおぶ恋愛皇帝",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/ihdknanry2.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "ADV",
+        "纯爱",
+        "校园",
+        "恋爱",
+        "喜剧"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1009366285,
+      "title": "疯狂好教官",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/ccwiow1dwx.webp",
+      "platform": "PC+安卓",
+      "size": "11G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1501510484,
+      "title": "冲动爱恋",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/t1ud9ymt7n.webp",
+      "platform": "PC+安卓",
+      "size": "1.5G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 322462610,
+      "title": "重新发现玛丽亚",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/4qy8djmdf7.webp",
+      "platform": "PC+安卓",
+      "size": "7.3G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 793741292,
+      "title": "错误聊天",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/0299jm9oys.webp",
+      "platform": "PC+安卓",
+      "size": "203M",
+      "tags": [
+        "SLG",
+        "NTR",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 192200803,
+      "title": "维姬的调查",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/rpzatcydmg.webp",
+      "platform": "PC+安卓",
+      "size": "642M",
+      "tags": [
+        "SLG",
+        "日式",
+        "官方中文版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1034465085,
+      "title": "备孕按摩.触碰并让熟女堕落的触摸模拟",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/5l5e4c6e6s.webp",
+      "platform": "PC+安卓",
+      "size": "9.15G",
+      "tags": [
+        "SLG",
+        "日式",
+        "官方中文版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 4369576,
+      "title": "从最底层开始的冒险",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/bvts0qfhpi.webp",
+      "platform": "PC+安卓",
+      "size": "7.42G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1279609248,
+      "title": "C.X协议-意识入侵",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/mnidhcg0f4.webp",
+      "platform": "PC+安卓",
+      "size": "1.35G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1956090406,
+      "title": "璀璨时刻.与女同事暧昧不清的亲密关系",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/blmbdzz72g.webp",
+      "platform": "PC+安卓",
+      "size": "1.86G",
+      "tags": [
+        "SLG",
+        "日式",
+        "官方中文版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1563718586,
+      "title": "小姐.别耽误我上分",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/4sg3tzd3cf.webp",
+      "platform": "PC+安卓",
+      "size": "1.6G",
+      "tags": [
+        "SLG",
+        "日式",
+        "官方中文步兵版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1460164796,
+      "title": "失效连线",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/e7j7x1f3av.webp",
+      "platform": "PC+安卓",
+      "size": "314M",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 366976704,
+      "title": "英雄派对极限版",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/mmowj6sz60.webp",
+      "platform": "PC+安卓",
+      "size": "6.53G",
+      "tags": [
+        "SLG",
+        "动态",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 399438859,
+      "title": "漂亮士兵.美少女战士XXX恶搞版",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/ja7u6v70i7.webp",
+      "platform": "PC+安卓",
+      "size": "482M",
+      "tags": [
+        "RPG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1031594010,
+      "title": "精灵王国",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/8lyy5c9n0b.webp",
+      "platform": "PC+安卓",
+      "size": "3.71G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1801020470,
+      "title": "罪恶的快感",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/l9vhiglqjh.webp",
+      "platform": "PC+安卓",
+      "size": "5.02G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 229954198,
+      "title": "巧克力烘焙",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/utcbrucgwt.webp",
+      "platform": "PC+安卓",
+      "size": "2.21G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1429694286,
+      "title": "熟女痴迷",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/bvun52bj76.webp",
+      "platform": "PC+安卓",
+      "size": "4.1G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1705289265,
+      "title": "阿瑞斯陨落",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/av8a20o57k.webp",
+      "platform": "PC+安卓",
+      "size": "1.63G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1970920210,
+      "title": "月红神姬柯妮莉亚",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/dh1zthx0mf.webp",
+      "platform": "PC+安卓",
+      "size": "6.6G",
+      "tags": [
+        "RPG",
+        "日式",
+        "官方中文版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1181930088,
+      "title": "跪下停留",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/rqcgn88oka.webp",
+      "platform": "PC+安卓",
+      "size": "482M",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 419791784,
+      "title": "NTR勇者.让好友的妈妈怀孕即可通关",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/9lykyk68kg.webp",
+      "platform": "PC+安卓",
+      "size": "414M",
+      "tags": [
+        "RPG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 255828675,
+      "title": "我们最看重什么",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/3id5l0xecy.webp",
+      "platform": "PC+安卓",
+      "size": "1.45G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 222641145,
+      "title": "超淫荡妈妈♪～我的妈妈是（性方面）过度保护",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/qido1ko7dh.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "内射",
+        "中出",
+        "潮吹",
+        "巨乳"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1543795357,
+      "title": "无职转色",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/2q9oa0dmvt.webp",
+      "platform": "PC+安卓",
+      "size": "2G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 600647159,
+      "title": "被清洁工偷走",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/lxiv7h76an.webp",
+      "platform": "PC+安卓",
+      "size": "520M",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1473743527,
+      "title": "幸福岛幻想",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/qbtc0symeu.webp",
+      "platform": "PC+安卓",
+      "size": "6.8G",
+      "tags": [
+        "SLG",
+        "日式",
+        "官方中文步兵版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 75318104,
+      "title": "封锁28 Lockdown ’28 v0.2.5",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/si7ztfm111.webp",
+      "platform": "PC+安卓",
+      "size": "320M",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1549804176,
+      "title": "太阳之神",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/hkmcq2osx6.webp",
+      "platform": "PC+安卓",
+      "size": "5.67G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 445937943,
+      "title": "难以割舍的爱",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/4khm03jkfx.webp",
+      "platform": "PC+安卓",
+      "size": "4.3G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1418118604,
+      "title": "彼方的人鱼姬",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/rodwujgvvq.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "恋爱"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 51396847,
+      "title": "自由度假村",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/szmhdtwsiu.webp",
+      "platform": "PC+安卓",
+      "size": "2.06G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 47277274,
+      "title": "埃及的乐趣",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/mu58sdevc6.webp",
+      "platform": "PC+安卓",
+      "size": "9G",
+      "tags": [
+        "SLG",
+        "动态",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1063009078,
+      "title": "和存在感薄弱的妹妹简单的生活",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/1danty7bkx.webp",
+      "platform": "PC+安卓",
+      "size": "2.72G",
+      "tags": [
+        "RPG",
+        "日式",
+        "官方中文版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 848925868,
+      "title": "盐海之境",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/6cc5c9afm0.webp",
+      "platform": "PC+安卓",
+      "size": "689M",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1480860175,
+      "title": "艾米莉安娜之魔契圣女",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/v82dn7qjis.webp",
+      "platform": "PC+安卓",
+      "size": "666M",
+      "tags": [
+        "RPG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1910534992,
+      "title": "歌手",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/9cvym7584a.webp",
+      "platform": "PC+安卓",
+      "size": "8.4G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 674919758,
+      "title": "爱的启程",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/qj4toi9qnd.webp",
+      "platform": "PC+安卓",
+      "size": "1.35G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 110159721,
+      "title": "彼女は友達ですか？ 恋人ですか？ それともトメフレですか？ Ｗ | Heroine wa Tomodachi Desu",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/zd2svjxqc9.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "纯爱",
+        "后宫",
+        "孕交",
+        "巨乳"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 263068430,
+      "title": "异世界缘交",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/p8qnlr2in6.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "乱交"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 241802129,
+      "title": "隔壁的美艳人妻",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/99fh6bsjj5.webp",
+      "platform": "PC+安卓",
+      "size": "10.3G",
+      "tags": [
+        "SLG",
+        "日式",
+        "官方中文版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 185501482,
+      "title": "乡村狂想曲-小牧场 0.5.0",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/8db13xbp1t.webp",
+      "platform": "PC+安卓",
+      "size": "670M",
+      "tags": [
+        "SLG",
+        "日式",
+        "官方中文版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1499508881,
+      "title": "封闭的极乐我已超越人类欲望",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/895x1dzioi.webp",
+      "platform": "PC+安卓",
+      "size": "12.5G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 480784818,
+      "title": "侠女恩仇录",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/b8fi1x0gl5.gif",
+      "platform": "PC+安卓",
+      "size": "1.55G",
+      "tags": [
+        "SLG",
+        "动态",
+        "步兵",
+        "官中版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 844727671,
+      "title": "凤凰",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/s78hdddd5b.webp",
+      "platform": "PC+安卓",
+      "size": "8.6G",
+      "tags": [
+        "SLG",
+        "动态",
+        "日式",
+        "官方中文版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1684050438,
+      "title": "被崇拜的婚姻",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/kej8vv4xgd.webp",
+      "platform": "PC+安卓",
+      "size": "3.1G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 275838202,
+      "title": "约会APP～与有故事的女性在交友应用中进行甜蜜的性爱",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/k7nbpjgzr6.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1684103270,
+      "title": "疑心暗鬼的协议.清纯系女友被残忍、卑劣地NTR v20261114",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/4qrdthhhwv.webp",
+      "platform": "PC+安卓",
+      "size": "1.5G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1561030150,
+      "title": "克洛伊：我的网络摄像头女神",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/c56x4fbtzj.webp",
+      "platform": "PC+安卓",
+      "size": "540M",
+      "tags": [
+        "SLG",
+        "动态",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 511646261,
+      "title": "呼叫你的口袋",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/0l8cue09gw.webp",
+      "platform": "PC+安卓",
+      "size": "588M",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1548928457,
+      "title": "美女与暴徒",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/i7t73kyvdr.webp",
+      "platform": "PC+安卓",
+      "size": "16G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 173127247,
+      "title": "NTR Tower",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/zac1fdor5w.gif",
+      "platform": "PC+安卓",
+      "size": "595M",
+      "tags": [
+        "SLG",
+        "动态",
+        "步兵",
+        "官中版",
+        "NTR"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 332359865,
+      "title": "勇者伊尔米娜英雄传",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/jsyjznb8sh.webp",
+      "platform": "PC+安卓",
+      "size": "1.2G",
+      "tags": [
+        "RPG",
+        "日式",
+        "官方中文步兵版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1536284736,
+      "title": "龙珠F Dragon Ball F v1.9.1",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/ar2hu4b2i5.webp",
+      "platform": "PC+安卓",
+      "size": "1.2G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1715176266,
+      "title": "日本的新开始",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/6eqgkrokim.webp",
+      "platform": "PC+安卓",
+      "size": "10G",
+      "tags": [
+        "SLG",
+        "欧美",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 653128249,
+      "title": "与狐妖的同居生活",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/b544b1m8dm.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "纯爱",
+        "调教",
+        "與狐妖的同居生活",
+        "与狐仙的同居生活",
+        "与狐妖的同居生活"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1159797377,
+      "title": "猩红监狱",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/bvouocqi6f.webp",
+      "platform": "PC+安卓",
+      "size": "4.55G",
+      "tags": [
+        "SLG",
+        "日式",
+        "AI汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 411137825,
+      "title": "孤毒直播 : 深",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/wtikmafnr2.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "恐怖"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 738869259,
+      "title": "情趣娃娃变成人",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/sn72uetu2d.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "SLG",
+        "情趣娃娃變成人",
+        "情趣娃娃变成人",
+        "洗澡",
+        "吃饭",
+        "学习"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1673666619,
+      "title": "千金的奴隶家家酒",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/yqkub330l5.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "SLG",
+        "拔作",
+        "恋爱",
+        "纯爱",
+        "千金的奴隸家家酒",
+        "千金的奴隶家家酒"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1955253875,
+      "title": "魔女的性爱囚禁",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/litst2u74o.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "纯爱",
+        "潮吹",
+        "SM",
+        "调教"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 198322453,
+      "title": "交换配偶温泉旅行 ～被邻居夫妇弄到高潮不断的我与妻子",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/qkqrk84hhj.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "NTR"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 864038636,
+      "title": "城市支配",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/hpp2byabhh.webp",
+      "platform": "PC+安卓",
+      "size": "6.90G",
+      "tags": [
+        "更新",
+        "亚洲风SLG",
+        "动态",
+        "汉化版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 208467731,
+      "title": "索命倒数-背德的欲望清单",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/4830p0spng.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "内射",
+        "中出",
+        "后宫",
+        "装备",
+        "药品"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1649366136,
+      "title": "ふわあま彼女の濃厚密着ミルク搾りっ♪ ~できない日でも手コキエッチ",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/b4q08qlab2.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "接吻",
+        "舔耳"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1659154586,
+      "title": "逃不掉了库拉拉酱",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/ebakpimky2.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 30643454,
+      "title": "对宅男温柔的辣妹与被寝取学园生活",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/09bhuzvt3j.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "内射",
+        "中出",
+        "同人",
+        "被NTR",
+        "淫乱"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1685024352,
+      "title": "帝国后宫计划",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/5o0ehyh8i1.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "羞辱",
+        "肛交",
+        "后宫"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1850014220,
+      "title": "在无限重生中守护妳",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/s75vo5dctz.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "触手",
+        "恐怖",
+        "被NTR",
+        "悬疑"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1606200175,
+      "title": "幽灵尽情抚慰苦逼打工人的生活～辅佐通通交给我吧",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/2lx6hbd2y6.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "纯爱",
+        "汉化"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1668264632,
+      "title": "卢特拉利亚的封印",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/o8bzf7w2sd.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "奇幻",
+        "同人"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1912448865,
+      "title": "刘婵育成计划",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/di9nrbosxs.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "内射",
+        "中出",
+        "后宫",
+        "多人运动"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 187534313,
+      "title": "魔女与两名弟子 ～纯真的爱徒与欲望满满的杂鱼弟子",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/f5bhld6rqy.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "奇幻",
+        "同人",
+        "被NTR"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1437108021,
+      "title": "认真的优等生班长竟然悄悄记录自慰笔记.",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/7jvkyhgtia.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "肛交",
+        "同人",
+        "动态CG"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1088138891,
+      "title": "催眠雌小鬼症候群",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/fa4or3nwce.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "萝莉"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 792753720,
+      "title": "死神薇儿",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/d4q3dp716s.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "ADV",
+        "SLG",
+        "喜剧",
+        "纯爱",
+        "汉化",
+        "动态CG"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 660623480,
+      "title": "境界知能姉と母とまいにちショタH生活",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/98vbndg2b0.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1269114158,
+      "title": "把嚣张妹妹给调教了",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/54b5mlvzmt.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "羞辱",
+        "肛交",
+        "被NTR"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1353299473,
+      "title": "炙热的岛国生活2 ―整座岛都是抽插播种性活",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/6ytc18sn76.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "纯爱",
+        "人妻",
+        "后宫",
+        "巨乳"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 595741224,
+      "title": "工作的咲夜小姐",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/c4u5md3ht5.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "同人",
+        "女仆",
+        "动态CG"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1221292915,
+      "title": "和隔壁大婶做了爱",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/q1dly339h6.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "被NTR",
+        "人妻"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 885558556,
+      "title": "对毫无抵抗的美少女强行硬上!!内射为所欲为尽情玩弄!! |",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/roo9bv0b56.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "内射",
+        "中出",
+        "强X",
+        "被NTR",
+        "学生NPC奸"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 50784372,
+      "title": "悄语承诺DAYS~与杏奈的同居14日",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/n5tvmipk8s.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "纯爱"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 552378869,
+      "title": "小春日和R。～与巨乳JK甜蜜处男丧失性爱",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/m6e62i6py3.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "同人"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1690161470,
+      "title": "与女大生的同居生活",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/cf8aw3z7qv.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "纯爱",
+        "汉化",
+        "动态CG"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 133197850,
+      "title": "魔法鸡鸡转生异世界",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/b0rbkyxdqm.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "奇幻"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1406665756,
+      "title": "时奸停止幻想乡",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/7j9ysn2y9w.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "羞辱",
+        "同人",
+        "强X"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 262741741,
+      "title": "拧入模拟器TMA01 软绵绵女仆的限定里配信 【用强力活塞振动棒连续高潮调教巨乳女仆】",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/xin0qy6fxr.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "女仆",
+        "动态CG"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1614496785,
+      "title": "OBSCURITE MAGIE ~ 女神的精灵石",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/r9zolnxys5.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "羞辱"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1740105850,
+      "title": "隐居军师的救国方针",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/e6d7opi6t1.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "奇幻",
+        "萝莉",
+        "女主角",
+        "动态CG"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 594064330,
+      "title": "绑匪们!",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/5kzh9q4j6p.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "萝",
+        "后宫"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1447750107,
+      "title": "深夜露出~直到身为女大学生的我沉迷于露出",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/ejtn1pij13.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "羞耻"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 731949494,
+      "title": "眼眸之城与梦境少女",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/3jqsbmsvyv.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "内射",
+        "中出"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1777197802,
+      "title": "邂逅电车",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/jlo1y1ry0u.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "制服",
+        "羞耻",
+        "耻辱",
+        "露出",
+        "放尿"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1173606855,
+      "title": "卧底女特工",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/yeuc77mbxg.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "同人",
+        "官中"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 830969308,
+      "title": "妹妹交流",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/xrnovpnxca.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1867589513,
+      "title": "The Fallen Angel Next Door",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/72fzbduetw.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "制服"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 856784662,
+      "title": "异世界出身的我在歌舞伎町打黑工",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/kwp1gac0ry.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "肛交",
+        "露出",
+        "沉迷快乐"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1697371620,
+      "title": "路人娘牧场",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/xbm16lb7ql.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "女仆"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 417892139,
+      "title": "雌小鬼夏日生活",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/4ooc6dta82.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "内射",
+        "中出",
+        "萝"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 661272875,
+      "title": "致命浪漫～被小红帽拘束逆强奸直到堕落",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/a0h410up55.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "内射",
+        "中出",
+        "拘束"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 298992690,
+      "title": "女王游戏 | クイーンズ - 対戦型カジノソリティア -",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/dyho31wtou.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "奇幻",
+        "萝",
+        "后宫"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 116255173,
+      "title": "letnie'stra -与你共度的一个夏日的- | letnie'stra -あなたと過ごすひと夏の-",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/8012ffla76.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "巨乳",
+        "爆乳"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1960947173,
+      "title": "红线与兄妹的性偏好 | 赤い紐と兄妹のパラフィリア",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/9wiyl5we0n.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "羞辱",
+        "汉化"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 864314880,
+      "title": "水管工传说 | Handyman Legend",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/us283modqi.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "内射",
+        "中出",
+        "被NTR"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1126051346,
+      "title": "真利酱千钧一发",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/95wfcyswef.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "内射",
+        "中出"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1957905450,
+      "title": "個人塾の実験～無防備なあの子にイタズラ～",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/mosg8d569h.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1322649331,
+      "title": "归途-累之夜 | 還道 | The Way Home",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/uw8p48xdd0.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "同人",
+        "恐怖",
+        "露出",
+        "汉化"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 36024273,
+      "title": "援交幻想～用爱与勇气与援交拯救世界",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/2yd31ezgm1.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "Android版"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 901306406,
+      "title": "五封印和传说中的圣剑",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/2da7ayshmn.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "肛交"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1115385614,
+      "title": "失足女友",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/9l7ap32p1g.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "被NTR"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 443469659,
+      "title": "内裤问答型自慰辅助游戏ASMR",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/qsyrjdec3u.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "萝"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1474677834,
+      "title": "自动售货机的少女",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/rm9i98xfxu.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "潮吹",
+        "拘束"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 416695712,
+      "title": "堕落RPG- 圣骑士露比莉亚丝",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/p3vo1bibtg.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "羞辱",
+        "萝",
+        "同人",
+        "怀孕",
+        "格拉齐奥帝国"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 915566525,
+      "title": "PEEP INTO KANOKO",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/dk0dt2qpb0.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "羞辱",
+        "强X"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 360260286,
+      "title": "冲击！OL姐姐的办公室直播",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/mjukbz3kvq.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "纯爱",
+        "被NTR"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1606351022,
+      "title": "公主的逃脱",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/ode712sswb.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "羞辱",
+        "强X",
+        "拘束"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1159051706,
+      "title": "我与索菲娅的秘密",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/e0wvo69q5z.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "同人"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 521214264,
+      "title": "库贝尔的枷锁+",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/s7uxmf3qpk.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "被NTR",
+        "羞耻",
+        "耻辱",
+        "出轨",
+        "CV：汤木千百合"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 151947715,
+      "title": "堕欲天使",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/skwtm1zchd.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "羞辱",
+        "同人"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1374646926,
+      "title": "借金少女ニ○ちゃん",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/msi7azqfuj.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "巨乳",
+        "爆乳",
+        "肛交",
+        "潮吹"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1036391581,
+      "title": "苗床圣女索菲亚",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/6uk2lhm5mq.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "奇幻",
+        "羞辱",
+        "强X"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 1023291503,
+      "title": "おさわり痴漢電車",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/teew28izfn.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "巨乳",
+        "爆乳",
+        "内射",
+        "中出",
+        "放尿",
+        "小便"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 913346409,
+      "title": "和妹妹看家!2",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/ods1eh4uek.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "内射",
+        "中出",
+        "萝"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 647712661,
+      "title": "NTR姐妹 希耶拉与露西埃拉",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/lfndvnyvm4.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "被NTR"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 981436809,
+      "title": "紧缚妖梦点击器",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/94lhh8g808.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "羞耻",
+        "耻辱",
+        "潮吹",
+        "拘束"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
+    {
+      "id": 751686592,
+      "title": "我的催〇小镇～被侵蚀的少女们",
+      "cover": "https://tkporl.github.io/mrhyfx-img2/assets/20261224pcaz/v9fwxve88i.webp",
+      "platform": "PC+安卓",
+      "size": "",
+      "tags": [
+        "拔作",
+        "巨乳",
+        "爆乳",
+        "奇幻",
+        "同人",
+        "后宫"
+      ],
+      "date": "2026-12-24",
+      "source": "post",
+      "page": "20261224pcaz",
+      "qztRank": 0
+    },
     {
       "id": 1635376926,
       "title": "如果继续这样下去，弟弟可能会因为技术性突破而死，所以要生孩子！",
