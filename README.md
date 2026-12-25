@@ -35,7 +35,7 @@
 ## 评论功能（Supabase 免费版，一次配置永久使用）
 
 1. 注册 https://supabase.com → 登录后点「New project」（名称随意，地区选 Singapore / Tokyo 国内访问更快），等一两分钟
-2. 左侧「SQL Editor」→ 把下面这段 SQL 全部粘贴进去，**先把最后一行的 `你的管理密钥` 换成你自己编的一串随机字符**（如 `MrhxAdmin@2026#Abc`，要记住它，后台删除评论要用），再点 Run：
+2. 左侧「SQL Editor」→ 把下面这段 SQL 全部粘贴进去，**先把最后一行的 `你的管理密钥` 换成你自己编的一串随机字符**（比如随手编一串，记住它，后台删除评论要用），再点 Run：
 
 ```sql
 drop table if exists comments cascade;
@@ -189,7 +189,7 @@ alter table page_views enable row level security;
 drop policy if exists "page_views_select_admin" on page_views;
 create policy "page_views_select_admin" on page_views
   for select using (
-    coalesce(current_setting('request.headers', true)::jsonb->>'x-admin-key', '') = 'MrhxAdmin@2026#Abc'
+    coalesce(current_setting('request.headers', true)::jsonb->>'x-admin-key', '') = '你的管理密钥'
   );
 
 create or replace function inc_page_view(p_url text)
@@ -226,7 +226,7 @@ alter table daily_page_views enable row level security;
 drop policy if exists "daily_page_views_select_admin" on daily_page_views;
 create policy "daily_page_views_select_admin" on daily_page_views
   for select using (
-    coalesce(current_setting('request.headers', true)::jsonb->>'x-admin-key', '') = 'MrhxAdmin@2026#Abc'
+    coalesce(current_setting('request.headers', true)::jsonb->>'x-admin-key', '') = '你的管理密钥'
   );
 
 create or replace function inc_daily_view(p_url text, p_day date)
