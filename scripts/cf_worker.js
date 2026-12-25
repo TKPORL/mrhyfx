@@ -5,7 +5,7 @@
  *   - DATA_MODE 三档：auto（默认，D1 主 SB 备）/ d1（只用 D1，禁回退）/ supabase（只用 SB，D1 维护时用）
  *   - 模式优先级：D1 app_config 表（后台按钮写入，15s 缓存）> 环境变量 DATA_MODE > auto
  *   - 写入兜底补全：聚合缓冲（浏览/点击）落 D1 失败时，原样转投 Supabase（浏览走 SB 自增 RPC、点击直插）
- *   - /v1/admin/set-mode（POST {mode}）/ /v1/admin/mode（GET）——后台 Tsinhoht「数据源切换」按钮用
+ *   - /v1/admin/set-mode（POST {mode}）/ /v1/admin/mode（GET）——后台 ht-52555b25「数据源切换」按钮用
  *   - 注意：强制 supabase 期间新数据只进 SB，切回 auto 后需跑一次对账脚本补 D1
  *
  * v2（2026-10-10 双写容灾 + 聚合上报）：
@@ -87,7 +87,7 @@ function jres(data, status = 200, cacheSec = 0, extra) {
 function jerr(msg, status = 400) { return jres({ message: msg }, status); }
 
 async function adminOk(request, env, bodyToken) {
-  // 2026-10-19：兼容 X-Admin-Key 头（后台 Tsinhoht 的评论管理用它带密钥）
+  // 2026-10-19：兼容 X-Admin-Key 头（后台 ht-52555b25 的评论管理用它带密钥）
   const cand = [request.headers.get('X-Admin-Token') || '', request.headers.get('X-Admin-Key') || '', bodyToken || ''];
   const list = String(env.ADMIN_TOKENS || '').split(',').map(s => s.trim()).filter(Boolean);
   if (!list.length) return false;
@@ -417,7 +417,7 @@ async function reportClick(request, env) {
   return jok(null, 201);
 }
 
-/* ---------- v3.1 评论管理直改通道（后台 Tsinhoht 用）：D1 为主、SB 镜像，保持两端一致 ---------- */
+/* ---------- v3.1 评论管理直改通道（后台 ht-52555b25 用）：D1 为主、SB 镜像，保持两端一致 ---------- */
 async function adminCommentWrite(request, env, method) {
   if (!(await adminOk(request, env))) return jerr('TOKEN_INVALID', 401);
   if (!sbReady()) return jerr('SUPABASE_NOT_CONFIGURED', 503);
@@ -572,7 +572,7 @@ export default {
         if (t && TABLES.includes(t[1])) return await listTable(request, env, t[1]);
       }
       if (request.method === 'POST' && url.pathname === '/rest/v1/download_clicks') return await reportClick(request, env);
-      // v3.1 评论管理直改（后台 Tsinhoht 的回复/置顶/删除走这里，D1+SB 双写）
+      // v3.1 评论管理直改（后台 ht-52555b25 的回复/置顶/删除走这里，D1+SB 双写）
       if (url.pathname === '/rest/v1/comments' && (request.method === 'POST' || request.method === 'PATCH' || request.method === 'DELETE')) {
         return await adminCommentWrite(request, env, request.method);
       }
