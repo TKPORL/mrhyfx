@@ -23,7 +23,10 @@ const DST_PREFIX = 'https://tkporl.github.io/hyfxdyx/';
 // 这些文件整页原样复制、不做地址改写（后台页里的 /mrhyfx/assets/ 工具链要原样）
 const SKIP_REWRITE = new Set(['ht-52555b25.html']);
 
-const ROOT_STATIC = new Set(['logo.webp', 'favicon.webp', 'favicon1.webp', 'robots.txt', 'sitemap.xml', 'style.css']);
+const ROOT_STATIC = new Set(['logo.webp', 'favicon.webp', 'favicon1.webp', 'robots.txt', 'sitemap.xml', 'style.css', 'llms.txt']);
+// 2026-12-26：hyfxdyx 仓库自己的 README.md（不在主站白名单里）镜像时清目录前先留住、写完放回，
+//   否则每次镜像都会被「清空 clone 目录」删掉。
+const KEEP_FROM_REMOTE = ['README.md'];
 const EXT_OK = /\.(png|jpg|jpeg|gif|webp|svg)$/i;
 
 function argOf(name) {
@@ -69,9 +72,12 @@ const PAGE_RE = /https:\/\/tkporl\.github\.io\/mrhyfx\/(?=(?:[\w\-.%]+\.html)?["
 
 function rewrite(name, text) {
   if (SKIP_REWRITE.has(name)) return { text, n: 0 };
-  if (name === 'robots.txt') {
+  if (name === 'robots.txt' || name === 'llms.txt') {
     const n = (text.match(/https:\/\/tkporl\.github\.io\/mrhyfx\//g) || []).length;
-    return { text: text.split(SRC_PREFIX).join(DST_PREFIX), n };
+    let out = text.split(SRC_PREFIX).join(DST_PREFIX);
+    // llms.txt 里「备用站」一行在镜像站应写成「主站」并指回主站（本站=hyfxdyx）
+    if (name === 'llms.txt') out = out.replace('> 备用站：https://tkporl.github.io/hyfxdyx/', '> 主站：https://tkporl.github.io/mrhyfx/');
+    return { text: out, n };
   }
   if (name.endsWith('.html') || name === 'sitemap.xml') {
     let n = 0;
@@ -94,7 +100,7 @@ function loadAndRewrite(srcDir) {
     const abs = path.join(srcDir, rel);
     const st = fs.statSync(abs);
     let buf = fs.readFileSync(abs);
-    if (rel.endsWith('.html') || rel === 'sitemap.xml' || rel === 'robots.txt') {
+    if (rel.endsWith('.html') || rel === 'sitemap.xml' || rel === 'robots.txt' || rel === 'llms.txt') {
       const before = buf.toString('utf8');
       const r = rewrite(rel, before);
       if (r.n) { buf = Buffer.from(r.text, 'utf8'); rewrites += r.n; }
@@ -187,6 +193,12 @@ function main() {
     gitRun(work, ['reset', '--hard', 'FETCH_HEAD']);
 
     // 清空 clone 目录（除 .git）→ 复制白名单文件（旧 hyfxdyx 的 crawl.yml / data / game.html 会被删）
+    // 2026-12-26：README.md 是 hyfxdyx 自己维护的文件（不在主站镜像里），清空前先读出来、写完放回
+    const keep = {};
+    for (const k of KEEP_FROM_REMOTE) {
+      const kp = path.join(work, k);
+      if (fs.existsSync(kp)) keep[k] = fs.readFileSync(kp);
+    }
     for (const name of fs.readdirSync(work)) {
       if (name === '.git') continue;
       fs.rmSync(path.join(work, name), { recursive: true, force: true });
@@ -195,6 +207,9 @@ function main() {
       const abs = path.join(work, item.rel);
       fs.mkdirSync(path.dirname(abs), { recursive: true });
       fs.writeFileSync(abs, item.buf);
+    }
+    for (const k of KEEP_FROM_REMOTE) {
+      if (keep[k] && !r.files.some(f => f.rel === k)) fs.writeFileSync(path.join(work, k), keep[k]);
     }
 
     gitRun(work, ['add', '-A']);

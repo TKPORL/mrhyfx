@@ -620,7 +620,7 @@ const GRID2_POSTS = new Set(files.map(f => path.parse(f).name));
 // ===== SEO =====
 const SITE_URL = ((SITE.seo && SITE.seo.url) || 'https://tkporl.github.io/mrhyfx/').replace(/\/+$/, '') + '/';
 const SEO_DESCRIPTION = (SITE.seo && SITE.seo.description) ||
-  'Tsinho黄油站（Tsinho黄油推荐站·Tsinho工作室）每日更新：PC+安卓双平台黄油游戏分享，AI汉化、官方中文，移动云盘与百度网盘直达下载，支持游戏求助与补档。';
+  'Tsinho黄油站（Tsinho黄油推荐站·Tsinho工作室）每日更新：PC+安卓双平台黄油游戏分享，汉化整合，百度网盘与UC网盘下载，支持游戏求助与补档。';
 // #27：meta keywords 搜索引擎早已不用，删除（不再注入）
 function seoHead(file, pageTitle, opts) {
   // #25：opts.desc —— 帖子页拼本期游戏名；#24：opts.ogImg —— 帖子页/首页用首期游戏封面作分享卡
@@ -2603,6 +2603,21 @@ ${navHeaderHtml('')}
 })();
 </script>`;
 
+  // 2026-12-26：首页 JSON-LD（WebSite + SearchAction），帮助搜索引擎 / AI 识别站点与站内搜索入口
+  const indexLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    alternateName: 'Tsinho黄油推荐站',
+    url: SITE_URL,
+    description: SEO_DESCRIPTION,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: SITE_URL + 'search.html?q={search_term_string}' },
+      'query-input': 'required name=search_term_string'
+    }
+  }).replace(/</g, '\\u003c');
+
   const index = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -2610,6 +2625,7 @@ ${navHeaderHtml('')}
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>${SITE_NAME} · 全部合集</title>
 ${seoHead('', null, { ogImg: (days[0] && days[0].cover) || (CDN_URL + '/logo.webp') })}
+<script type="application/ld+json">${indexLd}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#faf9f7;color:#2b2b2b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;min-height:100vh}
@@ -3024,6 +3040,13 @@ ${SMOOTH_SCRIPTS}
 <title>搜索 · ${esc(SITE_NAME)}</title>
 ${seoHead('search.html', '搜索')}
 <meta name="robots" content="noindex,follow">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SearchResultsPage',
+  name: '搜索 · ' + SITE_NAME,
+  url: SITE_URL + 'search.html',
+  isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL }
+}).replace(/</g, '\\u003c')}</script>
 ${SITE_ICON_TAGS}
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -4165,6 +4188,17 @@ ${likeScript}
   // ===== SEO: sitemap.xml + robots.txt =====
   const today = new Date().toISOString().slice(0, 10);
   const smEntries = [{ loc: SITE_URL, pri: '1.0', mod: today }];
+  // 2026-12-26：独立页补进 sitemap（原先只收录首页 + 帖子 + qzt，guide/tools/download/mianze 全漏；search 是 noindex 不收）
+  for (const sp of [
+    { file: 'guide.html', pri: '0.7' },
+    { file: 'tools.html', pri: '0.6' },
+    { file: 'download.html', pri: '0.6' },
+    { file: 'daily.html', pri: '0.5' },
+    { file: 'sponsor.html', pri: '0.4' },
+    { file: 'mianze.html', pri: '0.3' }
+  ]) {
+    if (fs.existsSync(sp.file)) smEntries.push({ loc: SITE_URL + sp.file, pri: sp.pri, mod: today });
+  }
   for (const gp of gamePages) {
     smEntries.push({ loc: gp.loc, pri: gp.pri, mod: gp.mod || today });
   }
@@ -4183,6 +4217,45 @@ ${likeScript}
   fs.writeFileSync('robots.txt',
     'User-agent: *\nAllow: /\nDisallow: /comments-preview.html\nDisallow: /email-preview.html\nDisallow: /site-preview.html\nDisallow: /ht-52555b25.html\n\nSitemap: ' + SITE_URL + 'sitemap.xml\n');
   console.log('robots.txt ok');
+  // 2026-12-26：llms.txt（llmstxt.org 约定）——给 AI 搜索引擎 / 大模型看的站点说明；内容随数据自动更新
+  {
+    const llms = `# ${SITE_NAME}
+> ${SEO_DESCRIPTION}
+> 站点地址：${SITE_URL}
+> 备用站：https://tkporl.github.io/hyfxdyx/
+> 更新日期：${today}
+
+## 站点是什么
+- 每日更新黄油游戏（galgame / 绅士游戏）合集，PC 与安卓双平台，汉化整合。
+- 首页列出每一期合集；每期帖子页列出该期全部游戏（名称、介绍、封面图、下载按钮）。
+- 下载链接指向百度网盘 / UC 网盘等第三方网盘，本站不托管文件本体。
+- 求助贴（qzt.html）汇总网友求的游戏与补档进度；支持在帖内评论区留言求游戏。
+- 本站资源永久免费、无广告、无付费功能。
+
+## 页面
+- 首页（全部合集）：${SITE_URL}
+- 求助贴：${SITE_URL}qzt.html
+- 新手指南：${SITE_URL}guide.html
+- 游戏/解压工具：${SITE_URL}tools.html
+- 网盘不限速教程：${SITE_URL}download.html
+- 往期合集：${SITE_URL}daily.html
+- 免责声明：${SITE_URL}mianze.html
+- 赞助：${SITE_URL}sponsor.html
+- 安卓 APP：https://tkporl.github.io/mrhyfx-app/ （安装包走 version.json 里的网盘链接）
+
+## 索引文件
+- 站点地图：${SITE_URL}sitemap.xml
+- 游戏数据（APP 用）：${SITE_URL}app-games.json
+- 搜索索引：${SITE_URL}search_index.json
+
+## 说明
+- 目前约 ${days.length} 期、${totalGames} 款游戏（按首页统计，随更新变化）。
+- 仅限 18 岁以上成人访问；资源来自公开渠道与网友投稿，版权归原作者所有。
+- 欢迎搜索引擎与 AI 搜索读取本文件与站内公开页面；请勿恶意批量抓取或镜像。
+`;
+    fs.writeFileSync('llms.txt', llms);
+    console.log('llms.txt ok');
+  }
   await cleanupMarkedRawImages();
   // ===== 缩略图（2026-10-14）：全部页面写完后再统一改写 + 生成（必须在 verify 之后）=====
   // 搜索页卡片图也走缩略图：URL 由搜索页前端从原图推导（不写进 search_index.json，
