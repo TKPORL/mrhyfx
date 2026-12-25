@@ -1,0 +1,33 @@
+# Tsinho黄油站
+> Tsinho黄油站收录 7800+ 款黄油游戏：galgame合集、PC黄油、安卓黄油每日更新，免费下载附解压工具与新手指南。
+> 站点地址：https://tkporl.github.io/mrhyfx/
+> 备用站：https://tkporl.github.io/hyfxdyx/
+> 更新日期：2026-12-25
+
+## 站点是什么
+- 每日更新黄油游戏（galgame / 绅士游戏）合集，PC 与安卓双平台，汉化整合。
+- 首页列出每一期合集；每期帖子页列出该期全部游戏（名称、介绍、封面图、下载按钮）。
+- 下载链接指向百度网盘 / UC 网盘等第三方网盘，本站不托管文件本体。
+- 求助贴（qzt.html）汇总网友求的游戏与补档进度；支持在帖内评论区留言求游戏。
+- 本站资源永久免费、无广告、无付费功能。
+
+## 页面
+- 首页（全部合集）：https://tkporl.github.io/mrhyfx/
+- 求助贴：https://tkporl.github.io/mrhyfx/qzt.html
+- 新手指南：https://tkporl.github.io/mrhyfx/guide.html
+- 游戏/解压工具：https://tkporl.github.io/mrhyfx/tools.html
+- 网盘不限速教程：https://tkporl.github.io/mrhyfx/download.html
+- 往期合集：https://tkporl.github.io/mrhyfx/daily.html
+- 免责声明：https://tkporl.github.io/mrhyfx/mianze.html
+- 赞助：https://tkporl.github.io/mrhyfx/sponsor.html
+- 安卓 APP：https://tkporl.github.io/mrhyfx-app/ （安装包走 version.json 里的网盘链接）
+
+## 索引文件
+- 站点地图：https://tkporl.github.io/mrhyfx/sitemap.xml
+- 游戏数据（APP 用）：https://tkporl.github.io/mrhyfx/app-games.json
+- 搜索索引：https://tkporl.github.io/mrhyfx/search_index.json
+
+## 说明
+- 目前约 111 期、7871 款游戏（按首页统计，随更新变化）。
+- 仅限 18 岁以上成人访问；资源来自公开渠道与网友投稿，版权归原作者所有。
+- 欢迎搜索引擎与 AI 搜索读取本文件与站内公开页面；请勿恶意批量抓取或镜像。
