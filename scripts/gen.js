@@ -4200,7 +4200,7 @@ ${likeScript}
 
   // 全站注入 APP 悬浮卡片（幂等；关闭按页面路径记 10 分钟，见 assets/js/app-card.js）
   const CARD_SKIP = new Set(['ht-52555b25.html', 'email-preview.html', 'comments-preview.html',
-    'site-preview.html', '_preview-app-float.html', '卡片布局原型.html', '图床对接演示.html']);
+    'site-preview.html', '_preview-app-float.html', '卡片布局原型.html', '图床对接演示.html', '404.html']);
   for (const f of fs.readdirSync(POST_DIR).filter(x => x.endsWith('.html') && !CARD_SKIP.has(x))) {
     const fp = path.join(POST_DIR, f);
     const h = fs.readFileSync(fp, 'utf8');
