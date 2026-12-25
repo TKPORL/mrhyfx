@@ -3932,7 +3932,7 @@ async function loadPosts() {
   try {
     const tree = await fetch(`https://api.github.com/repos/${repo}/git/trees/main?recursive=1`,
       { headers: { 'Authorization': 'token ' + token } }).then(r => r.json());
-    const posts = tree.tree.filter(t => t.type === 'blob' && /\.html$/.test(t.path) && !['index.html', 'Tsinhoht.html', 'search.html', 'publish.html', 'email-preview.html'].includes(t.path));
+    const posts = tree.tree.filter(t => t.type === 'blob' && /\.html$/.test(t.path) && !['index.html', 'ht-52555b25.html', 'search.html', 'publish.html', 'email-preview.html'].includes(t.path));
     const titles = await fetch(`${RAW_BASE}/${repo}/main/titles.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     const counts = await fetch(`${RAW_BASE}/${repo}/main/counts.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
     const pins = await fetch(`${RAW_BASE}/${repo}/main/pins.json`).then(r => r.ok ? r.json() : []).catch(() => []);
@@ -5459,7 +5459,7 @@ $('tpl').onclick = async () => {
     if (token && repo.includes('/')) {
       try {
         const tree = await fetch(`https://api.github.com/repos/${repo}/git/trees/main?recursive=1`, { headers: { 'Authorization': 'token ' + token } }).then(r => r.json());
-        const htmlFiles = tree.tree.filter(t => t.type === 'blob' && /\.html$/.test(t.path) && !['index.html', 'Tsinhoht.html', 'search.html', 'publish.html', 'email-preview.html', 'site-preview.html', 'comments-preview.html'].includes(t.path) && !t.path.startsWith('assets/'));
+        const htmlFiles = tree.tree.filter(t => t.type === 'blob' && /\.html$/.test(t.path) && !['index.html', 'ht-52555b25.html', 'search.html', 'publish.html', 'email-preview.html', 'site-preview.html', 'comments-preview.html'].includes(t.path) && !t.path.startsWith('assets/'));
         if (htmlFiles.length) tplUrl = `${RAW_BASE}/${repo}/main/${htmlFiles[0].path}`;
       } catch (e) { /* fallback to skeleton */ }
     }

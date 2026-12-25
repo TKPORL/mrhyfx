@@ -3,6 +3,6 @@ Allow: /
 Disallow: /comments-preview.html
 Disallow: /email-preview.html
 Disallow: /site-preview.html
-Disallow: /Tsinhoht.html
+Disallow: /ht-52555b25.html
 
 Sitemap: https://tkporl.github.io/mrhyfx/sitemap.xml

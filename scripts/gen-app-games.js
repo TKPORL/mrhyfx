@@ -10,7 +10,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'app-games.json');
 const EXCLUDE = new Set([
-  'index.html', 'Tsinhoht.html', 'guide.html', 'tutorial.html', 'tools.html',
+  'index.html', 'ht-52555b25.html', 'guide.html', 'tutorial.html', 'tools.html',
   '404.html', 'mianze.html', 'sponsor.html', 'email-preview.html', 'site-preview.html',
   'comments-preview.html', 'search.html', 'template-skeleton.html'
 ]);

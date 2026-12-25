@@ -21,7 +21,7 @@ const SRC_PREFIX = 'https://tkporl.github.io/mrhyfx/';
 const DST_PREFIX = 'https://tkporl.github.io/hyfxdyx/';
 
 // 这些文件整页原样复制、不做地址改写（后台页里的 /mrhyfx/assets/ 工具链要原样）
-const SKIP_REWRITE = new Set(['Tsinhoht.html']);
+const SKIP_REWRITE = new Set(['ht-52555b25.html']);
 
 const ROOT_STATIC = new Set(['logo.webp', 'favicon.webp', 'favicon1.webp', 'robots.txt', 'sitemap.xml', 'style.css']);
 const EXT_OK = /\.(png|jpg|jpeg|gif|webp|svg)$/i;

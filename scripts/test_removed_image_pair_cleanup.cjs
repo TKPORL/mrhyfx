@@ -1,7 +1,7 @@
 const fs = require('fs');
 const vm = require('vm');
 const assert = require('assert');
-const source = fs.readFileSync('Tsinhoht.html', 'utf8');
+const source = fs.readFileSync('ht-52555b25.html', 'utf8');
 const start = source.indexOf('async function cleanupRemovedGithubImages(repo, token, name, htmlContent, statusEl) {');
 const end = source.indexOf('\n}\n\nasync function findRepoImageReferences', start) + 2;
 assert(start >= 0 && end > start, 'cleanup function found');

@@ -493,7 +493,7 @@ if (fs.existsSync('site.json')) {
 }
 
 // #48：非帖子页排除名单从 site.json 的 build.excludePosts 读；硬编码默认名单兼并，配置丢了也不会把后台页当帖子
-const DEFAULT_EXCLUDE = ['index.html', 'publish.html', 'Tsinhoht.html', 'search.html', 'email-preview.html', 'comments-preview.html', 'site-preview.html', 'jinri.html', '404.html', 'download.html', 'mianze.html', 'daily.html', 'guide.html', '卡片布局原型.html', '图床对接演示.html'];
+const DEFAULT_EXCLUDE = ['index.html', 'publish.html', 'ht-52555b25.html', 'search.html', 'email-preview.html', 'comments-preview.html', 'site-preview.html', 'jinri.html', '404.html', 'download.html', 'mianze.html', 'daily.html', 'guide.html', '卡片布局原型.html', '图床对接演示.html'];
 const EXCLUDE = new Set([...DEFAULT_EXCLUDE, ...((SITE.build && Array.isArray(SITE.build.excludePosts)) ? SITE.build.excludePosts : [])]);
 // 2026-11-24：只处理「数字开头的帖子页」，_demo_* / *原型 / app-demo 这类草稿不再当帖子，
 // 否则它们的示例链接会让发布自检报「非法链接格式」并中止整个生成（search.html 都写不出来）
@@ -1742,7 +1742,7 @@ function collectThumbJobs(html) {
 
 async function applyThumbsToPages() {
   const files = fs.readdirSync('.').filter(function (f) {
-    return f.endsWith('.html') && f !== 'Tsinhoht.html' && !/-preview\.html$/.test(f) && !f.startsWith('_');
+    return f.endsWith('.html') && f !== 'ht-52555b25.html' && !/-preview\.html$/.test(f) && !f.startsWith('_');
   });
   let n = 0;
   for (const f of files) {
@@ -4181,7 +4181,7 @@ ${likeScript}
   fs.writeFileSync('sitemap.xml', sitemap);
   console.log('sitemap.xml ok, urls:', smEntries.length);
   fs.writeFileSync('robots.txt',
-    'User-agent: *\nAllow: /\nDisallow: /comments-preview.html\nDisallow: /email-preview.html\nDisallow: /site-preview.html\nDisallow: /Tsinhoht.html\n\nSitemap: ' + SITE_URL + 'sitemap.xml\n');
+    'User-agent: *\nAllow: /\nDisallow: /comments-preview.html\nDisallow: /email-preview.html\nDisallow: /site-preview.html\nDisallow: /ht-52555b25.html\n\nSitemap: ' + SITE_URL + 'sitemap.xml\n');
   console.log('robots.txt ok');
   await cleanupMarkedRawImages();
   // ===== 缩略图（2026-10-14）：全部页面写完后再统一改写 + 生成（必须在 verify 之后）=====
@@ -4199,7 +4199,7 @@ ${likeScript}
   }
 
   // 全站注入 APP 悬浮卡片（幂等；关闭按页面路径记 10 分钟，见 assets/js/app-card.js）
-  const CARD_SKIP = new Set(['Tsinhoht.html', 'email-preview.html', 'comments-preview.html',
+  const CARD_SKIP = new Set(['ht-52555b25.html', 'email-preview.html', 'comments-preview.html',
     'site-preview.html', '_preview-app-float.html', '卡片布局原型.html', '图床对接演示.html']);
   for (const f of fs.readdirSync(POST_DIR).filter(x => x.endsWith('.html') && !CARD_SKIP.has(x))) {
     const fp = path.join(POST_DIR, f);
