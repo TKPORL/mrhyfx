@@ -2863,6 +2863,9 @@ async function uploadGameImages(repo, token, name, cards, statusEl, targetRepo) 
   const bed = bedCfg();   // null=GitHub 模式；配置不完整会直接抛错（发布时可见原因）
   const paths = [];
   const usedNames = new Set();
+  // 2026-12-26：GitHub 模式改为「所有图 + 标记攒成一批，一次 atomicCommit 建树提交」
+  //   原来每张图 1 次 PUT、标记再 1~2 次 PUT（213 张图 = 400+ 条提交），GitHub 提交记录被刷满
+  const batch = [];
   // 图床模式：按帖子文件名建目录（帖子序号 31.html → 图床目录 31/）；
   // 注意图床返回的外链始终是 /file/xxx，不含目录名，目录只体现在图床后台的文件列表归类。
   const folder = bed ? bedFolder(name) : '';
@@ -2901,15 +2904,17 @@ async function uploadGameImages(repo, token, name, cards, statusEl, targetRepo) 
         rawName = rawName.slice(0, dot) + '_' + rawName.slice(dot);
       }
       usedNames.add(rawName);
-      await putFile(imgRepo, token, `assets/${name}/${rawName}`, b64, '发布: 上传图片 ' + rawName, statusEl, '图片');
-      if (isMain) {
-        try { await markUploadedImage(repo, token, name, rawName, statusEl); }
-        catch (markerError) { if (statusEl) show(statusEl, '图片已上传，但新图标记失败；系统不会自动删除它：' + markerError.message, 'warn'); }
-      }
+      batch.push({ path: `assets/${name}/${rawName}`, content: b64 });
+      if (isMain) markerEntries(name, rawName).forEach(x => batch.push(x));
       const pageUrl = imgPageUrl(imgRepo, name, rawName);
       cardPaths.push(pageUrl);
     }
     paths.push(cardPaths);
+  }
+  if (batch.length) {
+    const imgCount = batch.filter(x => !/\.mrhx-/.test(x.path)).length;
+    if (statusEl) show(statusEl, `正在批量上传 ${imgCount} 张图片（一次提交，稍等）…`, 'info');
+    await atomicCommit(imgRepo, token, batch, `发布: 上传图片 ${name}（${imgCount} 张）`, statusEl, '图片');
   }
   return paths;
 }
@@ -2962,13 +2967,13 @@ async function fileToWebpBase64(f) {
   } finally { URL.revokeObjectURL(url); }
 }
 
-async function markUploadedImage(repo, token, name, rawName, statusEl) {
-  const markerPath = `assets/${name}/${rawName}.mrhx-new-upload`;
-  await putFile(repo, token, markerPath, btoa('new-upload\n'), '发布: 标记新上传图片 ' + rawName, statusEl, '图片标记');
+// 2026-12-26：新图标记改为「返回要写进同一批提交的文件」，不再每张图单独 putFile 一次提交
+function markerEntries(name, rawName) {
+  const out = [{ path: `assets/${name}/${rawName}.mrhx-new-upload`, content: btoa('new-upload\n') }];
   if (/\.(?:png|jpe?g|bmp|tiff)$/i.test(rawName)) {
-    const compressMarker = `assets/${name}/${rawName}.mrhx-delete-after-webp`;
-    await putFile(repo, token, compressMarker, btoa('new-upload\n'), '发布: 标记新图片压缩后清理 ' + rawName, statusEl, '图片标记');
+    out.push({ path: `assets/${name}/${rawName}.mrhx-delete-after-webp`, content: btoa('new-upload\n') });
   }
+  return out;
 }
 
 async function uploadCardNow(card, replaceIndex) {
@@ -2984,30 +2989,35 @@ async function uploadCardNow(card, replaceIndex) {
   const st = $('status');
   try {
     if (bed) await show(st, '', 'info');
-    for (const f of files) {
-      if (bed) {
+    if (bed) {
+      for (const f of files) {
         const url = await uploadToImgBed(f, bed.base, bed.pass, st, '立即上传', bedFolder(name));
         lines.push(/^https?:\/\//.test(url) ? url : bed.base + url);
-      } else {
-        const token = $('token').value.trim(), repo = $('repo').value.trim();
-        if (!token) { toast('GitHub 模式需要先填 Token'); return; }
-        if (!repo) { toast('GitHub 模式需要先填仓库名'); return; }
-        // 2026-12-13：立即上传同样按「该帖图片在哪个仓」来决定（已登记的帖沿用原仓，新帖走活跃仓）
-        const pickNow = await pickImgRepo(repo, token, name);
-        const imgRepo = pickNow.repo;
+      }
+    } else {
+      const token = $('token').value.trim(), repo = $('repo').value.trim();
+      if (!token) { toast('GitHub 模式需要先填 Token'); return; }
+      if (!repo) { toast('GitHub 模式需要先填仓库名'); return; }
+      // 2026-12-13：立即上传同样按「该帖图片在哪个仓」来决定（已登记的帖沿用原仓，新帖走活跃仓）
+      const pickNow = await pickImgRepo(repo, token, name);
+      const imgRepo = pickNow.repo;
+      // 2026-12-26：一次上传多张 → 攒成一批一次提交（原来一张一提交）
+      const batch = [];
+      const added = [];
+      for (const f of files) {
         // 优先浏览器端转 webp（上传即压缩版，链接直接 .webp）；不支持或动图回退原格式 + 轮询升级兜底
         const webpB64 = await fileToWebpBase64(f);
         let b64, rawName;
         if (webpB64) { b64 = webpB64; rawName = randomAlnum(10) + '.webp'; }
         else { const ext = (f.name.match(/\.([a-zA-Z0-9]+)$/) || [])[1] || 'png'; rawName = randomAlnum(10) + '.' + ext; b64 = await fileToBase64(f); }
-        await putFile(imgRepo, token, `assets/${name}/${rawName}`, b64, '发布: 上传图片 ' + rawName, st, '图片');
-        if (imgRepo === repo) {
-          try { await markUploadedImage(repo, token, name, rawName, st); }
-          catch (markerError) { show(st, '图片已上传，但新图标记失败；系统不会自动删除它：' + markerError.message, 'warn'); }
-        }
-        const pageUrl = imgPageUrl(imgRepo, name, rawName);
-        lines.push(pageUrl);
-        if (!webpB64) scheduleWebpUpgrade(card, pageUrl);
+        batch.push({ path: `assets/${name}/${rawName}`, content: b64 });
+        if (imgRepo === repo) markerEntries(name, rawName).forEach(x => batch.push(x));
+        added.push({ pageUrl: imgPageUrl(imgRepo, name, rawName), webp: !!webpB64 });
+      }
+      await atomicCommit(imgRepo, token, batch, `发布: 上传图片 ${name}（${files.length} 张）`, st, '图片');
+      for (const a of added) {
+        lines.push(a.pageUrl);
+        if (!a.webp) scheduleWebpUpgrade(card, a.pageUrl);
       }
     }
   } catch (e) {
@@ -3262,7 +3272,8 @@ async function atomicCommit(repo, token, files, msg, statusEl, step) {
       const commitSha = (await commit.json()).sha;
       const ref = await fetch(`${api}/git/refs/heads/main`, { method: 'PATCH', headers: auth, body: JSON.stringify({ sha: commitSha, force: false }) });
       if (ref.ok) {
-        if (statusEl) show(statusEl, `[${step}] ${files.map(f => f.path).join(' + ')} 已合并为一次提交 ✓`, 'ok');
+        const label = files.length > 4 ? (files.length + ' 个文件') : files.map(f => f.path).join(' + ');
+        if (statusEl) show(statusEl, `[${step}] ${label} 已合并为一次提交 ✓`, 'ok');
         return commitSha;
       }
       if (ref.status === 422) {
