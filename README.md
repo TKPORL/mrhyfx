@@ -17,7 +17,7 @@
 - `guide.html` 新手指南 · `tools.html` 游戏 / 解压工具 · `download.html` 网盘不限速教程
 - `daily.html` 往期合集 · `search.html` 站内搜索 · `sponsor.html` 赞助 · `mianze.html` 免责声明
 
-截至 2026 年 12 月：112 期，8084 款游戏（持续更新）。
+截至 2026 年 12 月：112 期，8095 款游戏（持续更新）。
 
 ## 下载方式
 
