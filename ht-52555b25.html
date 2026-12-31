@@ -5414,6 +5414,8 @@ $('pubForm').onclick = async () => {
     const count = $('fCount').value.trim();
     const token = $('token').value.trim();
     const repo = $('repo').value.trim();
+    // 2026-12-31：发布前先把三个链接框（含自定义链接）里混进的分享文案清成纯链接、补 ?pwd=
+    if (typeof window.mrhxCleanAllLinks === 'function') window.mrhxCleanAllLinks();
     // 发布前体检：卡片自身有问题就不上传，避免半成品上线后再靠人工补救
     const cardProblems = validateCards();
     if (cardProblems.length) { showCardProblems(cardProblems); return; }
@@ -5975,6 +5977,79 @@ document.addEventListener('input', function (e) {
     if (!loaded) { loaded = true; load(); }
   };
   if (window.appAdminBoot && $id('appRepo')) { /* 等页签打开时触发 */ }
+})();
+</script>
+<script>
+/* 2026-12-31 站长：下载链接框粘贴「整段网盘分享文案」时自动只保留链接；
+   百度网盘链接缺 pwd 且文案里带「提取码:xxxx」→ 自动补成 ?pwd=xxxx。 */
+(function(){
+  var SEL = '.g-linkB,.g-linkM,.clurl';
+  function trimTail(u){
+    var t = String(u || '');
+    while (/[)\]}>.,;:!?'"，。、；：！？）】]$/.test(t)) t = t.slice(0, -1);
+    return t;
+  }
+  function extractUrl(text){
+    var m = String(text || '').match(/https?:\/\/[A-Za-z0-9\-._~:\/?#[\]\@!$&'()*+,;=%]+/i);
+    return m ? trimTail(m[0]) : '';
+  }
+  function findCode(text){
+    var m = String(text || '').match(/(?:提取码|提取密码|访问码|访问密码)\s*[:：=]?\s*([A-Za-z0-9]{3,10})/);
+    return m ? m[1] : '';
+  }
+  function withPwd(url, code){
+    if (!code) return url;
+    if (!/^https?:\/\/pan\.baidu\.com\//i.test(url)) return url;
+    if (/[?&]pwd=/.test(url)) return url;
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'pwd=' + encodeURIComponent(code);
+  }
+  function cleanLink(raw){
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    var url = extractUrl(s);
+    if (!url) return s;
+    return withPwd(url, findCode(s));
+  }
+  function isLinkField(el){
+    return !!(el && el.matches && el.matches(SEL));
+  }
+  function apply(el, text, silent){
+    var before = String(el.value || '').trim();
+    var cleaned = cleanLink(text);
+    if (!cleaned || cleaned === before) return false;
+    el.value = cleaned;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    if (!silent && typeof toast === 'function') toast('已从分享文案中提取链接' + (/[?&]pwd=/.test(cleaned) && !/[?&]pwd=/.test(before) ? '，并补上提取码' : ''));
+    return true;
+  }
+  document.addEventListener('paste', function(e){
+    var el = e.target;
+    if (!isLinkField(el)) return;
+    var text = (e.clipboardData || window.clipboardData).getData('text') || '';
+    if (!text) return;
+    var cleaned = cleanLink(text);
+    if (!cleaned || cleaned === text.trim()) return;
+    e.preventDefault();
+    apply(el, text);
+  }, true);
+  document.addEventListener('change', function(e){
+    var el = e.target;
+    if (!isLinkField(el)) return;
+    var v = String(el.value || '');
+    var cleaned = cleanLink(v);
+    if (cleaned && cleaned !== v.trim()) { el.value = cleaned; el.dispatchEvent(new Event('input', { bubbles: true })); }
+  }, true);
+  window.mrhxCleanLink = cleanLink;
+  window.mrhxCleanAllLinks = function(){
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.game ' + SEL), function(el){
+      var v = String(el.value || '');
+      if (!v.trim()) return;
+      var cleaned = cleanLink(v);
+      if (cleaned && cleaned !== v.trim()) { el.value = cleaned; el.dispatchEvent(new Event('input', { bubbles: true })); n++; }
+    });
+    return n;
+  };
 })();
 </script>
 </body>
