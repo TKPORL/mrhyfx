@@ -385,3 +385,19 @@
     });
   })();
 })();
+
+
+/* ===== 2027-01-01 站长：图片缓存 Service Worker 注册 =====
+   同目录 sw.js 由 /mrhyfx/nav.js 推导出 /mrhyfx/sw.js（备用站同理 /hyfxdyx/sw.js）。
+   不支持 SW 的环境（http/旧浏览器/微信内部分内核）静默跳过，不影响任何功能。 */
+(function () {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    var src = document.currentScript && document.currentScript.src;
+    if (!src) return;
+    // nav.js 的地址是 .../assets/js/nav.js?v=xxx → 站点根 = 去掉 assets/js/nav.js 这一段
+    var base = src.split('?')[0].replace(/assets\/js\/nav\.js.*$/, '');
+    if (!base) return;
+    navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(function () {});
+  } catch (e) {}
+})();

@@ -23,7 +23,7 @@ const DST_PREFIX = 'https://tkporl.github.io/hyfxdyx/';
 // 这些文件整页原样复制、不做地址改写（后台页里的 /mrhyfx/assets/ 工具链要原样）
 const SKIP_REWRITE = new Set(['ht-52555b25.html']);
 
-const ROOT_STATIC = new Set(['logo.webp', 'favicon.webp', 'favicon1.webp', 'robots.txt', 'sitemap.xml', 'style.css', 'llms.txt']);
+const ROOT_STATIC = new Set(['logo.webp', 'favicon.webp', 'favicon1.webp', 'robots.txt', 'sitemap.xml', 'style.css', 'llms.txt', 'sw.js']);
 // 2026-12-26：hyfxdyx 仓库自己的 README.md（不在主站白名单里）镜像时清目录前先留住、写完放回，
 //   否则每次镜像都会被「清空 clone 目录」删掉。
 const KEEP_FROM_REMOTE = ['README.md'];
