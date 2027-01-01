@@ -3934,6 +3934,39 @@ function applySearchFilter() {
 }
 
 
+// 2027-01-01：帖子管理「点进来一片空白 / 共 0 条 / 满屏文件名」的根因修复。
+//   ① raw.githubusercontent.com 偶尔超时或 429 → 原来 .catch(()=>({})) 静默吃成空对象，
+//     titles/counts/icons 全空 → 列表只显示文件名、访问 0、图片走外链（站长截图现象）。
+//   ② 改成统一走窗口里的 ghJson()：raw 失败自动换 jsDelivr 镜像再试；仍失败就重试；
+//     2 次还拿不到 → 明确报错并保留上一个好列表，不再渲染半残列表。
+async function ghJson(repo, path, fallback, tries) {
+  const urls = [
+    `${RAW_BASE}/${repo}/main/${path}`,
+    `https://cdn.jsdelivr.net/gh/${repo}@main/${path}`
+  ];
+  const n = tries || 2;
+  for (let k = 0; k < n; k++) {
+    for (let u = 0; u < urls.length; u++) {
+      try {
+        const sep = urls[u].indexOf('?') >= 0 ? '&' : '?';
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 10000);
+        let r;
+        try {
+          r = await fetch(urls[u] + sep + 't=' + Date.now() + '_' + k, { cache: 'no-store', signal: ctrl.signal });
+        } finally { clearTimeout(tm); }
+        if (r.ok) {
+          const txt = await r.text();
+          if (!txt.trim()) throw new Error('empty');
+          return JSON.parse(txt);
+        }
+      } catch (e) { /* 换下一条路 */ }
+    }
+    if (k < n - 1) await new Promise(res => setTimeout(res, 600));
+  }
+  return { __ghFail: true, fallback: fallback };
+}
+
 async function loadPosts() {
   const token = $('token').value.trim();
   const repo = $('repo').value.trim();
@@ -3941,15 +3974,22 @@ async function loadPosts() {
   if (!token || !repo.includes('/')) { box.innerHTML = '<p style="color:#c93a3f;font-size:13px">请先在「发布帖子」页签填写 Token 和仓库。</p>'; return; }
   show(stM, '正在读取帖子列表…', 'info');
   try {
-    const tree = await fetch(`https://api.github.com/repos/${repo}/git/trees/main?recursive=1`,
-      { headers: { 'Authorization': 'token ' + token } }).then(r => r.json());
+    const treeRes = await fetch(`https://api.github.com/repos/${repo}/git/trees/main?recursive=1`,
+      { headers: { 'Authorization': 'token ' + token } });
+    if (!treeRes.ok) throw new Error('读取仓库文件列表失败 HTTP ' + treeRes.status + '（Token 过期或网络不通，稍后重试）');
+    const tree = await treeRes.json();
+    if (!tree || !Array.isArray(tree.tree)) throw new Error('仓库文件列表返回异常，稍后重试');
     const posts = tree.tree.filter(t => t.type === 'blob' && /\.html$/.test(t.path) && !['index.html', 'ht-52555b25.html', 'search.html', 'publish.html', 'email-preview.html'].includes(t.path));
-    const titles = await fetch(`${RAW_BASE}/${repo}/main/titles.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    const counts = await fetch(`${RAW_BASE}/${repo}/main/counts.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    const pins = await fetch(`${RAW_BASE}/${repo}/main/pins.json`).then(r => r.ok ? r.json() : []).catch(() => []);
-    const icons = await fetch(`${RAW_BASE}/${repo}/main/icons.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    const timestamps = await fetch(`${RAW_BASE}/${repo}/main/timestamps.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    const gameIndex = await fetch(`${RAW_BASE}/${repo}/main/game_index.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    // 这 6 个 json 走 ghJson（raw 失败自动换 jsDelivr 镜像），拿不到就报错保住旧列表
+    const jTitles = await ghJson(repo, 'titles.json', {});
+    const jCounts = await ghJson(repo, 'counts.json', {});
+    const jPins = await ghJson(repo, 'pins.json', []);
+    const jIcons = await ghJson(repo, 'icons.json', {});
+    const jTs = await ghJson(repo, 'timestamps.json', {});
+    const jGi = await ghJson(repo, 'game_index.json', {});
+    const bad = [['titles.json', jTitles], ['counts.json', jCounts], ['pins.json', jPins], ['icons.json', jIcons], ['timestamps.json', jTs], ['game_index.json', jGi]].filter(x => x[1] && x[1].__ghFail);
+    if (bad.length) throw new Error('读取 ' + bad.map(x => x[0]).join('、') + ' 失败（raw 与 jsDelivr 都不通），已保留上次列表，请稍后点「刷新列表」');
+    const titles = jTitles, counts = jCounts, pins = Array.isArray(jPins) ? jPins : [], icons = jIcons, timestamps = jTs, gameIndex = jGi;
     let views = {};
     const sbUrl = sbBase(), sbAnon = $('sbAnon').value.trim(), sbSecret = $('sbSecret').value.trim();
     if (sbUrl && sbAnon && sbSecret) {
