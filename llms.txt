@@ -20,6 +20,7 @@
 - 往期合集：https://tkporl.github.io/mrhyfx/daily.html
 - 免责声明：https://tkporl.github.io/mrhyfx/mianze.html
 - 赞助：https://tkporl.github.io/mrhyfx/sponsor.html
+- 站长留言：https://tkporl.github.io/mrhyfx/letter.html
 - 安卓 APP：https://tkporl.github.io/mrhyfx-app/ （安装包走 version.json 里的网盘链接）
 
 ## 索引文件
