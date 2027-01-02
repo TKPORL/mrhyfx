@@ -3419,16 +3419,30 @@ function relTime(iso){
     for (var ti = 0; ti < t.length && pi < p.length; ti++) { if (t[ti] === p[pi]) pi++; }
     return pi === p.length;
   }
+  // 2027-01-02（站长）：搜索结果分层——「同名 / 标题含查询词」永远排最前，同层再按发布日期新→旧；
+  //   其次才是介绍命中 → 顺子命中 → 放宽匹配（如「兰斯10」删字命中「赫雷斯…v1.030」）。
+  //   以前放宽命中和真正命中同分（4），互相穿插着排，不相干的排到真结果前面。
+  function _isSubseq(t0, v) {
+    var pi = 0;
+    for (var ti = 0; ti < t0.length && pi < v.length; ti++) { if (t0[ti] === v[pi]) pi++; }
+    return pi === v.length;
+  }
   function matchScore(g) {
     var nt = normQ(g.title), ni = normQ(g.intro);
     var best = 4;
     for (var i = 0; i < kwSet.length; i++) {
       var v = kwSet[i];
-      if (nt === v) return 0;
-      if (nt.indexOf(v) > -1) best = Math.min(best, 1);
-      else if (ni.indexOf(v) > -1) best = Math.min(best, 2);
+      if (nt === v || nt.indexOf(v) > -1) return 0;   // 同名 / 标题含查询词：同一层，靠日期分先后
+      if (ni.indexOf(v) > -1) best = Math.min(best, 1);   // 介绍命中
+      else if (v.length >= 2 && _isSubseq(nt, v)) best = Math.min(best, 2);  // 顺子命中（兰斯10 → 兰斯系列合集）
     }
     return best;
+  }
+  function _hitTs(x) { var t = Date.parse((x && x.d) || ''); return isNaN(t) ? 0 : t; }
+  function cmpHits(a, b) {
+    var sa = matchScore(a), sb = matchScore(b);
+    if (sa !== sb) return sa - sb;
+    return _hitTs(b) - _hitTs(a);   // 同层：新的在前
   }
   saveHist(q);
   var hw = document.getElementById('histWrap');
@@ -3507,7 +3521,7 @@ function relTime(iso){
       return fuzzyMatch(g.title, kw) || fuzzyMatch(g.intro, kw) || fuzzyMatch(g.plat, kw);
     });
     if (_hits.length) {
-      _hits.sort(function (a, b) { return matchScore(a) - matchScore(b); });
+      _hits.sort(cmpHits);
       _hits.forEach(function (g) { g._exact = matchScore(g) <= 1; });
     }
     // 2026-10-19：0 结果兜底——字符乱序匹配（用户记错字序也能搜到），命中提示「已放宽匹配」
@@ -3649,7 +3663,7 @@ function relTime(iso){
       });
     }
     function paint(hits) {
-      hits.sort(function (a, b) { return matchScore(a) - matchScore(b); });
+      hits.sort(cmpHits);
       hits.forEach(function (g) { g._exact = matchScore(g) <= 1; g._partial = true; });
       _partialTries = 0;  // 新一轮搜索重新给重试机会
       _hits = hits;
