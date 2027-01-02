@@ -455,6 +455,46 @@ function parseDownload() {
   return { title: '网盘不限速', blocks };
 }
 
+/// 2027-01-02：站长留言（letter.html）→ APP 原生页。
+///   letter.html 结构固定：.letter-lead > p（导语）+ section > h2 / h3 / p + p.sign（落款）
+function parseLetter() {
+  const html = fs.readFileSync(path.join(ROOT, 'letter.html'), 'utf8');
+  const wrap = elementAt(html, html.indexOf('<div class="wrap"'), 'div');
+  const body = wrap ? wrap.inner : html;
+  const blocks = [];
+  const h1m = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(body);
+  const title = h1m ? clean(h1m[1]) : '站长留言';
+  // 导语（.letter-lead 里的 p）
+  const lead = firstByClass(body, 'letter-lead');
+  if (lead) {
+    for (const m of lead.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)) {
+      const x = clean(m[1]);
+      if (x) blocks.push({ t: 'p', x });
+    }
+  }
+  // 章节
+  const secRe = /<section\b[^>]*>([\s\S]*?)<\/section>/gi;
+  let sm;
+  while ((sm = secRe.exec(body))) {
+    const sec = sm[1];
+    const h2 = clean((/<h2[^>]*>([\s\S]*?)<\/h2>/i.exec(sec) || [])[1] || '');
+    if (h2) blocks.push({ t: 'h2', x: h2 });
+    // 内层按顺序扫 h3 / p
+    const re = /<(h3|p)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+    let m;
+    while ((m = re.exec(sec))) {
+      const x = clean(m[2]);
+      if (!x) continue;
+      if (m[1].toLowerCase() === 'h3') blocks.push({ t: 'h3', x });
+      else blocks.push({ t: 'p', x });
+    }
+  }
+  // 落款
+  const sign = (/<p class="sign"[^>]*>([\s\S]*?)<\/p>/i.exec(body) || [])[1];
+  if (sign) blocks.push({ t: 'sign', x: clean(sign) });
+  return { title, blocks };
+}
+
 function main() {
   const tools = parseTools();
   const toolIcons = toolIconMap(tools);
@@ -472,6 +512,7 @@ function main() {
       guide,
       tools,
       download: parseDownload(),
+      letter: parseLetter(),   // 2027-01-02：站长留言（APP 原生页）
     },
   };
   const out = path.join(ROOT, 'app-articles.json');

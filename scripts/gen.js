@@ -106,6 +106,9 @@ const NAV_MENU = (() => {
   // 2026-11-24（站长）：小白指南+解压教程合并为「新手指南」，放赞助后面
   items.push({ label: '新手指南', url: 'guide.html',
     ic: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M8 8h8"/><path d="M8 12h5"/>' });
+  // 2027-01-02（站长）：站长来信——手写信；桌面横排实测还有约 300px 余量，桌面/手机都显示
+  items.push({ label: '站长留言', url: 'letter.html',
+    ic: '<path d="M4 6h16v12H4Z"/><path d="m4 7 8 6 8-6"/>' });
   items.push({ label: 'Tsinho游戏库APP', url: 'https://tkporl.github.io/mrhyfx-app/',
     ic: '<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/>' });
   if (all) items.push({ label: '全部黄油', url: all.url,
@@ -351,7 +354,8 @@ const annLinesHtml = lines => lines
 const ANN_TOOLS = [
   { name: '新手指南', url: 'guide.html' },
   { name: '游戏/解压工具', url: 'tools.html' },
-  { name: '网盘不限速教程', url: 'download.html' }
+  { name: '网盘不限速教程', url: 'download.html' },
+  { name: '站长留言', url: 'letter.html' }   // 2027-01-02：桌面/手机公告弹窗里都能点（桌面横排放不下）
 ];
 const annToolsHtml = () => ANN_TOOLS.map(t =>
   `<a class="mrhx-ann-tool" href="${esc(t.url)}">${esc(t.name)}</a>`).join('');
@@ -493,7 +497,7 @@ if (fs.existsSync('site.json')) {
 }
 
 // #48：非帖子页排除名单从 site.json 的 build.excludePosts 读；硬编码默认名单兼并，配置丢了也不会把后台页当帖子
-const DEFAULT_EXCLUDE = ['index.html', 'publish.html', 'ht-52555b25.html', 'search.html', 'email-preview.html', 'comments-preview.html', 'site-preview.html', 'jinri.html', '404.html', 'download.html', 'mianze.html', 'daily.html', 'guide.html', '卡片布局原型.html', '图床对接演示.html'];
+const DEFAULT_EXCLUDE = ['index.html', 'publish.html', 'ht-52555b25.html', 'search.html', 'email-preview.html', 'comments-preview.html', 'site-preview.html', 'jinri.html', '404.html', 'download.html', 'mianze.html', 'daily.html', 'guide.html', 'letter.html', '卡片布局原型.html', '图床对接演示.html'];
 const EXCLUDE = new Set([...DEFAULT_EXCLUDE, ...((SITE.build && Array.isArray(SITE.build.excludePosts)) ? SITE.build.excludePosts : [])]);
 // 2026-11-24：只处理「数字开头的帖子页」，_demo_* / *原型 / app-demo 这类草稿不再当帖子，
 // 否则它们的示例链接会让发布自检报「非法链接格式」并中止整个生成（search.html 都写不出来）
@@ -2944,7 +2948,8 @@ ${SMOOTH_SCRIPTS}
       { file: 'guide.html',    current: 'guide.html' },
       { file: 'tools.html',    current: 'tools.html' },
       { file: 'download.html', current: 'download.html' },
-      { file: 'mianze.html',   current: 'mianze.html' }
+      { file: 'mianze.html',   current: 'mianze.html' },
+      { file: 'letter.html',   current: 'letter.html' }
     ];
     const headerBlock = current => `<!--mrhx-header-start--><header>\n${navHeaderHtml(current)}\n</header><!--mrhx-header-end-->`;
     standalone.forEach(({ file, current }) => {
@@ -4209,7 +4214,8 @@ ${likeScript}
     { file: 'download.html', pri: '0.6' },
     { file: 'daily.html', pri: '0.5' },
     { file: 'sponsor.html', pri: '0.4' },
-    { file: 'mianze.html', pri: '0.3' }
+    { file: 'mianze.html', pri: '0.3' },
+    { file: 'letter.html', pri: '0.5' }
   ]) {
     if (fs.existsSync(sp.file)) smEntries.push({ loc: SITE_URL + sp.file, pri: sp.pri, mod: today });
   }
@@ -4255,6 +4261,7 @@ ${likeScript}
 - 往期合集：${SITE_URL}daily.html
 - 免责声明：${SITE_URL}mianze.html
 - 赞助：${SITE_URL}sponsor.html
+- 站长留言：${SITE_URL}letter.html
 - 安卓 APP：https://tkporl.github.io/mrhyfx-app/ （安装包走 version.json 里的网盘链接）
 
 ## 索引文件

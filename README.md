@@ -16,6 +16,7 @@
 - 求助贴 `qzt.html`：网友求的游戏与补档进度（帖内评论区留言）
 - `guide.html` 新手指南 · `tools.html` 游戏 / 解压工具 · `download.html` 网盘不限速教程
 - `daily.html` 往期合集 · `search.html` 站内搜索 · `sponsor.html` 赞助 · `mianze.html` 免责声明
+- `letter.html` 站长留言（写给每位来到 Tsinho 黄油站的朋友的一封信）
 
 截至 2027 年 1 月：114 期，8528 款游戏（持续更新）。
 
