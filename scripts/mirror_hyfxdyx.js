@@ -35,10 +35,13 @@ function argOf(name) {
 }
 
 // 白名单：根 html / 根 json（除 package*.json）/ 根小静态 / 几个资源目录
+// 2027-01-02：app-games.json / app-version.json / app-hot.json / app-added.json 只给 APP 用，
+//   备用站既没有 app-details/ 分片、也没有任何页面读它们 → 不带，省掉每镜像一次白推的 6MB。
+const APP_ONLY_JSON = new Set(['app-games.json', 'app-version.json', 'app-hot.json', 'app-added.json']);
 function isWanted(rel) {
   if (!rel.includes('/')) {
     if (rel.endsWith('.html')) return true;
-    if (rel.endsWith('.json') && rel !== 'package.json' && rel !== 'package-lock.json') return true;
+    if (rel.endsWith('.json') && rel !== 'package.json' && rel !== 'package-lock.json' && !APP_ONLY_JSON.has(rel)) return true;
     return ROOT_STATIC.has(rel);
   }
   if (rel === 'assets/template-skeleton.html') return true;
@@ -81,7 +84,12 @@ function rewrite(name, text) {
   }
   if (name.endsWith('.html') || name === 'sitemap.xml') {
     let n = 0;
-    const out = text.replace(PAGE_RE, function () { n++; return DST_PREFIX; });
+    let out = text.replace(PAGE_RE, function () { n++; return DST_PREFIX; });
+    // 2027-01-02：备用站镜像里导航的「备用站」链接会被上面改回 hyfxdyx 自己（点了只是刷新本页）。
+    //   站内这个入口的语义应是「切回主站」：只把「…/hyfxdyx/ + 备用站 文字」的那一个锚点改回主站。
+    if (name.endsWith('.html')) {
+      out = out.replace(/(<a href=")https:\/\/tkporl\.github\.io\/hyfxdyx\/(" target="_blank" rel="noreferrer">)((?:<svg[\s\S]*?<\/svg>)?备用站<\/a>)/g, '$1' + SRC_PREFIX + '$2$3');
+    }
     return { text: out, n };
   }
   return { text, n: 0 };

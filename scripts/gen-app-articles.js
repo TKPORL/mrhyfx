@@ -168,6 +168,31 @@ function blocksFromCard(cardHtml, toolIcons) {
     if (!m) break;
     push(m.index, 'tip', { t: 'tip', x: inline(m[1]) });
   }
+  // 2027-01-02：新版 guide 的三类内容旧解析器没认——
+  //   div.key「一句话」摘要、div.tip 提示块、p.pwdlist 常用解压码清单（全是 <code>）
+  re = /<div\s+class="key"[^>]*>([\s\S]*?)<\/div>/gi;
+  while (true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    const x = inline(m[1]);
+    if (x) push(m.index, 'key', { t: 'key', x });
+  }
+  re = /<div\s+class="tip"[^>]*>([\s\S]*?)<\/div>/gi;
+  while (true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    const x = inline(m[1]);
+    if (x) push(m.index, 'tip', { t: 'tip', x });
+  }
+  re = /<p\s+class="pwdlist"[^>]*>([\s\S]*?)<\/p>/gi;
+  while (true) {
+    const m = re.exec(cardHtml);
+    if (!m) break;
+    const codes = [...m[1].matchAll(/<code[^>]*>([\s\S]*?)<\/code>/gi)]
+      .map((x) => clean(x[1]))
+      .filter(Boolean);
+    if (codes.length) push(m.index, 'chips', { t: 'chips', items: codes });
+  }
   re = /<ul\b[^>]*>([\s\S]*?)<\/ul>/gi;
   while (true) {
     const m = re.exec(cardHtml);

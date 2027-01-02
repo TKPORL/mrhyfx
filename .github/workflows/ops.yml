@@ -56,6 +56,10 @@ jobs:
           QQ_SMTP_PASS: ${{ secrets.QQ_SMTP_PASS }}
           SITE_NAME: ${{ secrets.SITE_NAME }}
           MAIL_TO: ${{ secrets.ADMIN_EMAIL }}
+          # 2027-01-02：report 含双引号，直接写进 run 的 "${{ }}" 会被 shell 拆成多段 → JSON.parse 必炸，
+          #   daily-ops 连续 15 天在「告警邮件」这步报红（健康时本该静默 exit 0，故障时也发不出去）。
+          #   改走 env 传参，shell 不再解析 JSON 内容。
+          HEALTH_REPORT: ${{ steps.health.outputs.report }}
         run: |
           if [ -z "$MAIL_TO" ]; then echo "ADMIN_EMAIL 未配置，改用发件邮箱"; export MAIL_TO="$QQ_SMTP_USER"; fi
-          node scripts/send_mail_alert.js "${{ steps.health.outputs.report }}"
+          node scripts/send_mail_alert.js "$HEALTH_REPORT"

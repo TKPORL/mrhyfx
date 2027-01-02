@@ -24,6 +24,20 @@ function strip(s) {
   return String(s || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 }
+// 2027-01-02：说明（intro）保留换行——旧逻辑 \s+ → ' ' 把段落全压成一行（站长反馈「说明没有换行」）。
+//   只把 HTML 标签换成分隔、压掉行内多空格，不动 \n。
+function stripLines(s) {
+  return String(s || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li)>/gi, '\n')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n[ \t]+/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
 function dateOf(file) {
   const k = String(file).replace(/\.html$/i, '');
   let m = /^(\d{4})(\d{2})(\d{2})/.exec(k);          // 20261023
@@ -80,6 +94,7 @@ function parseBlock(block, file, seq) {
 
   const noteM = /<div class="note mm-editor"[^>]*>([\s\S]*?)<\/div>/.exec(block);
   const note = strip(noteM ? noteM[1] : '');
+  const noteLines = stripLines(noteM ? noteM[1] : '');   // 2027-01-02：保留换行版（intro 用）
 
   const tags = [];
   const bracketRe = /【([^】]+)】/g;
@@ -114,7 +129,7 @@ function parseBlock(block, file, seq) {
     platform,
     size,
     tags: [...new Set(tags)].slice(0, 6),
-    intro: (note || title).slice(0, 1200),
+    intro: (noteLines || note || title).slice(0, 1200),
     linkPc: links[0] ? links[0].url : '',
     linkMobile: links[1] ? links[1].url : (links[0] ? links[0].url : ''),
     links,
@@ -220,12 +235,21 @@ async function main() {
     return 0;
   });
 
-  const updated = new Date().toISOString();
-  // 列表只留轻量字段（不含长文本），详情走 app-details/<页面>.json 分片
+  // 2027-01-02：内容没变就别换 updated——旧逻辑每次都 new Date()，一天十几次 auto-gen
+  //   每次都让 app-version.json 变 → APP 每次启动都判定「有更新」重下 3.3MB 的 app-games.json。
   const light = games.map(g => ({
     id: g.id, title: g.title, cover: g.cover, platform: g.platform,
     size: g.size, tags: g.tags, date: g.date, source: g.source, page: g.page, qztRank: g.qztRank || 0,
   }));
+  let prevUpdated = '';
+  try {
+    const old = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    if (old && typeof old.updated === 'string') {
+      if (JSON.stringify(old.games) === JSON.stringify(light) && old.count === light.length) prevUpdated = old.updated;
+    }
+  } catch (e) {}
+  const updated = prevUpdated || new Date().toISOString();
+  // 列表只留轻量字段（不含长文本），详情走 app-details/<页面>.json 分片
   const payload = { updated, count: light.length, games: light };
   fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n');
 
